@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From Natural Language to Real Action with the GitHub Copilot App | Microsoft AI Genius</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="light-theme.css">
+    <script src="theme-toggle.js"></script>
+</head>
+<body>
+    <div style="position:fixed;top:1rem;right:1rem;z-index:1000;">
+        <button class="theme-toggle" onclick="toggleTheme()">☀️ Light</button>
+    </div>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <img src="assets/ai-genius-logo-dark.png" alt="Microsoft AI Genius" class="hero-logo logo-dark">
+                <img src="assets/ai-genius-logo-light.png" alt="Microsoft AI Genius" class="hero-logo logo-light">
+                <div class="hero-badge">Hands-on Labs · GitHub Copilot</div>
+                <h1>From Natural Language to Real Action with the <span class="accent">GitHub Copilot App</span></h1>
+                <div class="hero-cta">
+                    <a href="#labs" class="btn btn-primary">🚀 Browse Labs</a>
+                    <a href="https://github.com/binarytrails-ai/ai-genius-copilot-app" class="btn btn-secondary" target="_blank">⭐ GitHub Repo</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="color-bar"></div>
+
+    <section class="labs" id="labs">
+        <div class="container">
+            <h2 class="section-title">Labs</h2>
+            <!-- <p class="section-subtitle">Grow a React todo app from a basic list into something smarter, one plain-language request at a time. Each lab builds on the last.</p> -->
+            <div class="workshop-grid">
+                <a href="step.html?step=lab-01" class="workshop-card">
+                    <span class="card-badge">🧭 Lab 1 · Beginner</span>
+                    <div class="card-title">Meet the Copilot App: From Issue to Merged PR</div>
+                    <p class="card-desc">Take natural-language quick add from a GitHub issue through a plan, code, tests and manual checks to a merged pull request, and see how many tokens it used.</p>
+                    <div class="card-meta">
+                        <span class="card-tag">~45 min</span>
+                        <span class="card-tag">Plan mode</span>
+                        <span class="card-tag">Pull requests</span>
+                    </div>
+                    <span class="card-arrow">→</span>
+                </a>
+                <a href="step.html?step=lab-02" class="workshop-card accent-green">
+                    <span class="card-badge">🛡️ Lab 2 · Intermediate</span>
+                    <div class="card-title">Context, Guardrails &amp; Multi-Agent Delivery</div>
+                    <p class="card-desc">Add instructions with /init, make Playwright tests a must-pass rule, load skills, then build a Focus board with several agents working in parallel.</p>
+                    <div class="card-meta">
+                        <span class="card-tag">~50 min</span>
+                        <span class="card-tag">Skills</span>
+                        <span class="card-tag">/fleet</span>
+                    </div>
+                    <span class="card-arrow">→</span>
+                </a>
+                <a href="step.html?step=lab-03" class="workshop-card accent-yellow">
+                    <span class="card-badge">⚙️ Lab 3 · Intermediate</span>
+                    <div class="card-title">Automate the Busywork</div>
+                    <p class="card-desc">Schedule a weekly issue-triage automation, check its output and cost, and explore which other workflows are worth handing to Copilot.</p>
+                    <div class="card-meta">
+                        <span class="card-tag">~20 min</span>
+                        <span class="card-tag">Automations</span>
+                        <span class="card-tag">Autopilot</span>
+                    </div>
+                    <span class="card-arrow">→</span>
+                </a>
+            </div>
+            <div class="get-started">
+                <a href="step.html?step=readme" class="btn btn-secondary">📚 Workshop Overview</a>
+                <a href="step.html?step=00-prereqs" class="btn btn-secondary">🛠️ Prerequisites &amp; Setup</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">What You'll Learn</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔁</div>
+                    <h3>Issue to Merged PR</h3>
+                    <p>Run the whole loop in the GitHub Copilot app: issue, plan, build, test, validate, pull request and merge.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🗺️</div>
+                    <h3>Plan Mode &amp; Agents</h3>
+                    <p>Agree a plan before any code is written, then let several agents build it in parallel while you review.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Guardrails &amp; Skills</h3>
+                    <p>Teach Copilot your rules with instructions and skills, and make tests a must-pass part of done.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⏱️</div>
+                    <h3>Automations &amp; Cost</h3>
+                    <p>Schedule recurring agent work and keep an eye on tokens, AI credits and context.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <img src="assets/ai-genius-logo-dark.png" alt="Microsoft AI Genius" class="footer-logo logo-dark">
+            <img src="assets/ai-genius-logo-light.png" alt="Microsoft AI Genius" class="footer-logo logo-light">
+            <div class="footer-links">
+                <a href="https://github.com/binarytrails-ai/ai-genius-copilot-app" target="_blank">GitHub Repository</a>
+                <a href="https://code.visualstudio.com/docs/copilot/overview" target="_blank">Copilot Docs</a>
+                <a href="https://github.com/github/awesome-copilot" target="_blank">Awesome Copilot</a>
+            </div>
+            <p class="footer-credit">Microsoft AI Genius Season 7</p>
+        </div>
+    </footer>
+</body>
+</html>

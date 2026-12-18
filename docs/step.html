@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" data-default-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From Natural Language to Real Action with the GitHub Copilot App | Microsoft AI Genius</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="step.css">
+    <link rel="stylesheet" href="light-theme.css">
+    <script src="theme-toggle.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <a href="index.html" class="header-brand">
+                <img src="assets/ai-genius-logo-dark.png" alt="Microsoft AI Genius" class="header-logo logo-dark">
+                <img src="assets/ai-genius-logo-light.png" alt="Microsoft AI Genius" class="header-logo logo-light">
+                <span class="header-title">From Natural Language to Real Action with the GitHub Copilot App</span>
+            </a>
+            <div class="header-actions">
+                <button class="menu-btn" id="menuBtn" aria-controls="sidebar" aria-expanded="false">☰ Labs</button>
+                <button class="theme-toggle" onclick="toggleTheme()">☀️ Light</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-title">Workshop</div>
+            <div class="progress">
+                <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+                <div class="progress-label" id="progressLabel"></div>
+            </div>
+            <nav id="stepNav"></nav>
+        </aside>
+
+        <main class="main">
+            <div class="title-band">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <a href="index.html">Home</a><span>/</span>
+                    <a href="index.html#labs">Labs</a><span>/</span>
+                    <span class="current" id="crumbCurrent"></span>
+                </nav>
+                <h1 class="page-title" id="pageTitle"></h1>
+                <p class="page-summary" id="pageSummary"></p>
+                <div class="chips" id="pageChips"></div>
+            </div>
+            <div class="content">
+                <div id="markdownContent"><div class="loading">Loading content</div></div>
+                <div class="complete-row" id="completeRow" hidden>
+                    <p id="completeText"></p>
+                    <button class="complete-btn" id="completeBtn"></button>
+                </div>
+                <nav class="nav-footer" id="navFooter"></nav>
+            </div>
+        </main>
+
+        <aside class="toc" id="toc" aria-label="On this page"></aside>
+    </div>
+
+    <script>
+        // Sidebar entries. Page title, summary, level and duration come from each markdown file
+        // (its first "# " heading and optional front matter: summary / level / duration).
+        // Keep in sync with the files in workshop/ and the lab cards in index.html.
+        const steps = [
+            { id: 'readme', file: 'workshop/README.md', title: 'Workshop Overview', number: '≡' },
+            { id: '00-prereqs', file: 'workshop/00-prereqs.md', title: 'Prerequisites & setup', number: '00' },
+            { id: 'lab-01', file: 'workshop/lab-01.md', title: 'Lab 1 — Issue to merged PR', number: 'L1' },
+            { id: 'lab-02', file: 'workshop/lab-02.md', title: 'Lab 2 — Guardrails & agents', number: 'L2' },
+            { id: 'lab-03', file: 'workshop/lab-03.md', title: 'Lab 3 — Automations', number: 'L3' },
+        ];
+
+        const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:';
+        const GITHUB_RAW_BASE = isLocal ? '../' : 'https://raw.githubusercontent.com/binarytrails-ai/ai-genius-copilot-app/main/';
+        const PROGRESS_KEY = 'ai-genius-completed';
+
+        let currentIndex = 0;
+        const $ = (id) => document.getElementById(id);
+        const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+        // ---------- progress ----------
+        function getCompleted() {
+            try { return new Set(JSON.parse(localStorage.getItem(PROGRESS_KEY)) || []); } catch { return new Set(); }
+        }
+        function setCompleted(set) { localStorage.setItem(PROGRESS_KEY, JSON.stringify([...set])); }
+
+        function renderProgress() {
+            const done = getCompleted();
+            const count = steps.filter(s => done.has(s.id)).length;
+            $('progressFill').style.width = `${(count / steps.length) * 100}%`;
+            $('progressLabel').textContent = `${count} of ${steps.length} complete`;
+        }
+
+        // ---------- navigation ----------
+        function buildSidebar() {
+            const done = getCompleted();
+            $('stepNav').innerHTML = steps.map((step, i) => `
+                <a href="?step=${step.id}" class="step-link ${i === currentIndex ? 'active' : ''} ${done.has(step.id) ? 'done' : ''}"${i === currentIndex ? ' aria-current="page"' : ''}>
+                    <span class="step-number">${done.has(step.id) ? '✓' : step.number}</span>
+                    <span>${esc(step.title)}</span>
+                </a>`).join('');
+            renderProgress();
+        }
+
+        function buildFooterNav() {
+            const prev = steps[currentIndex - 1];
+            const next = steps[currentIndex + 1];
+            $('navFooter').innerHTML =
+                (prev ? `<a class="nav-card prev" href="?step=${prev.id}"><small>← Previous</small><span>${esc(prev.title)}</span></a>` : '') +
+                (next ? `<a class="nav-card next" href="?step=${next.id}"><small>Next →</small><span>${esc(next.title)}</span></a>` : '');
+        }
+
+        function navigate(direction) {
+            const i = currentIndex + direction;
+            if (i >= 0 && i < steps.length) window.location.href = `?step=${steps[i].id}`;
+        }
+
+        function getStepFromURL() {
+            return new URLSearchParams(window.location.search).get('step') || 'readme';
+        }
+
+        // ---------- markdown ----------
+        function parseFrontMatter(md) {
+            const meta = {};
+            const m = md.match(/^---\n([\s\S]*?)\n---\n?/);
+            if (!m) return { meta, body: md };
+            m[1].split('\n').forEach(line => {
+                const kv = line.match(/^(\w+):\s*(.*)$/);
+                if (kv) meta[kv[1].toLowerCase()] = kv[2].replace(/^["']|["']$/g, '').trim();
+            });
+            return { meta, body: md.slice(m[0].length) };
+        }
+
+        const CALLOUT_ICONS = {
+            NOTE: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.2v4M8 4.8v.1" stroke-linecap="round"/></svg>',
+            TIP: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5.5 10.5a4.5 4.5 0 1 1 5 0V12h-5z"/><path d="M6.5 14.5h3"/></svg>',
+            IMPORTANT: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="1.5" y="2" width="13" height="10" rx="2"/><path d="M8 4.8v3.4M8 10v.1"/></svg>',
+            WARNING: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8 15 14H1z"/><path d="M8 6.5v3.5M8 12v.1"/></svg>',
+            CAUTION: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 1.5h5.6l3.7 3.7v5.6l-3.7 3.7H5.2l-3.7-3.7V5.2z"/><path d="M8 4.8v3.6M8 10.8v.1"/></svg>',
+        };
+
+        function processMarkdown(md, callouts) {
+            // GitHub alerts -> placeholders, rendered as boxed callouts after marked runs
+            md = md.replace(/^> ?\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\][ \t]*\n((?:>.*(?:\n|$))*)/gim, (match, type, content) => {
+                type = type.toUpperCase();
+                const body = marked.parse(content.replace(/^> ?/gm, '').trim());
+                const label = type.charAt(0) + type.slice(1).toLowerCase();
+                callouts.push(`<div class="callout callout-${type.toLowerCase()}"><div class="callout-title">${CALLOUT_ICONS[type]}${label}</div><div class="callout-body">${body}</div></div>`);
+                return `\n<!--CALLOUT-${callouts.length - 1}-->\n\n`;
+            });
+
+            // Internal .md links (inline or reference-style) -> step.html links
+            md = md.replace(/(\]\(|\]:\s*)(?:\.\/)?(?:workshop\/)?((?:\d+-[\w-]+|lab-\d+|README))\.md(?=[)\s]|$)/gim, (match, prefix, name) => {
+                const found = steps.find(s => s.file === `workshop/${name}.md`);
+                return found ? prefix + 'step.html?step=' + found.id : match;
+            });
+            return md;
+        }
+
+        function slugify(text, used) {
+            let slug = text.toLowerCase().replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-') || 'section';
+            let s = slug, n = 2;
+            while (used.has(s)) s = `${slug}-${n++}`;
+            used.add(s);
+            return s;
+        }
+
+        function enhanceContent(root) {
+            // Heading anchors + "In this lab" list
+            const used = new Set();
+            root.querySelectorAll('h2, h3').forEach(h => { h.id = slugify(h.textContent, used); });
+            const h2s = [...root.querySelectorAll('h2')];
+            const toc = $('toc');
+            toc.innerHTML = h2s.length
+                ? `<div class="toc-title">In this ${steps[currentIndex].id.startsWith('lab') ? 'lab' : 'page'}</div>` +
+                  h2s.map(h => `<a href="#${h.id}" title="${esc(h.textContent)}">${esc(h.textContent)}</a>`).join('')
+                : '';
+            setupScrollSpy(h2s);
+
+            // Copy buttons on code blocks
+            root.querySelectorAll('pre').forEach(pre => {
+                const wrap = document.createElement('div');
+                wrap.className = 'code-block';
+                pre.replaceWith(wrap);
+                wrap.appendChild(pre);
+                const btn = document.createElement('button');
+                btn.className = 'copy-btn';
+                btn.type = 'button';
+                btn.textContent = 'Copy';
+                btn.addEventListener('click', async () => {
+                    try {
+                        await navigator.clipboard.writeText(pre.innerText.replace(/\n$/, ''));
+                        btn.textContent = 'Copied'; btn.classList.add('copied');
+                        setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1500);
+                    } catch { btn.textContent = 'Press Ctrl+C'; }
+                });
+                wrap.appendChild(btn);
+            });
+
+            // External links open in a new tab
+            root.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+        }
+
+        let spyHandler;
+        function setupScrollSpy(headings) {
+            if (spyHandler) window.removeEventListener('scroll', spyHandler);
+            const links = [...$('toc').querySelectorAll('a')];
+            if (!headings.length) return;
+            spyHandler = () => {
+                const offset = 90;
+                let active = 0;
+                headings.forEach((h, i) => { if (h.getBoundingClientRect().top - offset <= 0) active = i; });
+                if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) active = headings.length - 1;
+                links.forEach((a, i) => a.classList.toggle('active', i === active));
+            };
+            window.addEventListener('scroll', spyHandler, { passive: true });
+            spyHandler();
+        }
+
+        // ---------- title band + completion ----------
+        function renderHeader(step, title, meta) {
+            const done = getCompleted().has(step.id);
+            $('crumbCurrent').textContent = step.title;
+            $('pageTitle').textContent = title;
+            $('pageSummary').textContent = meta.summary || '';
+            $('pageSummary').hidden = !meta.summary;
+            $('pageChips').innerHTML =
+                (meta.level ? `<span class="chip">${esc(meta.level)}</span>` : '') +
+                (meta.duration ? `<span class="chip">⏱ ${esc(meta.duration)}</span>` : '') +
+                (done ? `<span class="chip done">✓ Completed</span>` : '');
+            document.title = `${title} | Microsoft AI Genius`;
+        }
+
+        function renderCompleteRow(step, title, meta) {
+            const done = getCompleted().has(step.id);
+            $('completeRow').hidden = false;
+            $('completeText').textContent = done ? `You've completed "${step.title}".` : `Finished "${step.title}"? Mark it complete to track your progress.`;
+            const btn = $('completeBtn');
+            btn.textContent = done ? '✓ Completed' : 'Mark as complete';
+            btn.classList.toggle('done', done);
+            btn.onclick = () => {
+                const set = getCompleted();
+                if (set.has(step.id)) set.delete(step.id); else set.add(step.id);
+                setCompleted(set);
+                buildSidebar();
+                renderHeader(step, title, meta);
+                renderCompleteRow(step, title, meta);
+                if (set.has(step.id) && steps.every(s => set.has(s.id)) && typeof confetti === 'function') {
+                    confetti({ particleCount: 120, spread: 75, origin: { y: 0.7 } });
+                }
+            };
+        }
+
+        async function loadStep(stepId) {
+            const step = steps.find(s => s.id === stepId) || steps[0];
+            currentIndex = steps.indexOf(step);
+            buildSidebar();
+            buildFooterNav();
+            renderHeader(step, step.title, {});
+
+            const contentEl = $('markdownContent');
+            try {
+                const res = await fetch(GITHUB_RAW_BASE + step.file);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                let md = (await res.text()).replace(/\r\n?/g, '\n');
+                const parsed = parseFrontMatter(md);
+                const meta = parsed.meta;
+                md = parsed.body;
+
+                // First "# " heading becomes the page title in the title band
+                let title = step.title;
+                md = md.replace(/^#\s+(.+)\n?/m, (m, t) => { title = t.trim(); return ''; });
+
+                const callouts = [];
+                md = processMarkdown(md, callouts);
+                const stepDir = step.file.substring(0, step.file.lastIndexOf('/') + 1);
+                md = md.replace(/!\[([^\]]*)\]\((?!https?:\/\/|\/\/)([^)]+)\)/g, (m, alt, path) =>
+                    `![${alt}](${GITHUB_RAW_BASE}${stepDir}${path.replace(/^\.\//, '')})`);
+
+                let html = marked.parse(md);
+                html = html.replace(/<!--CALLOUT-(\d+)-->/g, (m, i) => callouts[+i]);
+                contentEl.innerHTML = `<div class="markdown">${html}</div>`;
+
+                renderHeader(step, title, meta);
+                renderCompleteRow(step, title, meta);
+                enhanceContent(contentEl);
+                if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+            } catch (err) {
+                contentEl.innerHTML = `
+                    <div class="markdown">
+                        <p>Could not load content. Please check the <a href="https://github.com/binarytrails-ai/ai-genius-copilot-app" target="_blank" rel="noopener">GitHub repository</a> directly.</p>
+                        <p style="color: var(--doc-muted); font-size: 0.875rem;">Error: ${esc(err.message)}</p>
+                    </div>`;
+            }
+        }
+
+        // Mobile sidebar toggle
+        $('menuBtn').addEventListener('click', () => {
+            const open = $('sidebar').classList.toggle('open');
+            $('menuBtn').setAttribute('aria-expanded', open);
+        });
+
+        // Keyboard navigation (← / →), ignored while typing
+        document.addEventListener('keydown', (e) => {
+            if (e.target.closest('input, textarea, select, [contenteditable]') || e.altKey || e.ctrlKey || e.metaKey) return;
+            if (e.key === 'ArrowLeft') navigate(-1);
+            if (e.key === 'ArrowRight') navigate(1);
+        });
+
+        loadStep(getStepFromURL());
+    </script>
+</body>
+</html>

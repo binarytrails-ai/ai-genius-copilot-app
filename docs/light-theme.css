@@ -1,0 +1,51 @@
+/* Microsoft AI Genius — light theme (from the Light PPT template) */
+html[data-theme="light"] {
+    --bg-dark: #F7F8FA;
+    --bg-card: #ffffff;
+    --bg-code: #F0F1F4;
+    --neon-cyan: #0070C0;
+    --neon-magenta: #D83B01;
+    --neon-purple: #B88600;
+    --ms-green: #5E8C00;
+    --text-primary: #111111;
+    --text-secondary: #505058;
+    --border-color: #DCDDE2;
+    --success-green: #2E7D32;
+    --warning-yellow: #9A6B00;
+    --btn-text: #ffffff;
+    --bg-image: url('assets/bg-light.jpg');
+    --bg-fade: linear-gradient(90deg, #F7F8FA 0%, #F7F8FA 38%, rgba(247,248,250,0.55) 62%, rgba(247,248,250,0) 100%);
+}
+
+html[data-theme="light"] .header {
+    background: rgba(255,255,255,0.95);
+}
+
+html[data-theme="light"] .workshop-card:hover,
+html[data-theme="light"] .feature-card:hover {
+    box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+}
+
+html[data-theme="light"] .btn-primary:hover {
+    box-shadow: 0 10px 30px rgba(0,112,192,0.3);
+}
+
+.theme-toggle {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    cursor: pointer;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.theme-toggle:hover {
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+}
