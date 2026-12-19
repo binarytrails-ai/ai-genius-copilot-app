@@ -1,0 +1,39 @@
+{
+  "name": "Zava Brew",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "16gb",
+    "storage": "32gb"
+  },
+  "containerEnv": {
+    "ASPIRE_ALLOW_UNSECURED_TRANSPORT": "true"
+  },
+  "postCreateCommand": "npm ci && npx playwright install --with-deps chromium",
+  "forwardPorts": [5173, 3000],
+  "portsAttributes": {
+    "5173": {
+      "label": "Kiosk",
+      "onAutoForward": "openBrowser"
+    },
+    "3000": {
+      "label": "API",
+      "onAutoForward": "silent"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "GitHub.copilot",
+        "GitHub.copilot-chat",
+        "GitHub.vscode-pull-request-github",
+        "vitest.explorer",
+        "ms-playwright.playwright",
+        "qwtel.sqlite-viewer",
+        "usernamehw.errorlens",
+        "eamodio.gitlens",
+        "DavidAnson.vscode-markdownlint"
+      ]
+    }
+  }
+}
