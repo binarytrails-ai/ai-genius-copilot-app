@@ -1,49 +1,38 @@
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { render, screen, within } from '@testing-library/react';
 import App from './App';
 
-describe('App', () => {
-  it('adds, completes and deletes a task', async () => {
-    const user = userEvent.setup();
+afterEach(() => {
+  window.history.pushState({}, '', '/');
+});
+
+describe('App routing', () => {
+  it('renders the kiosk shell at /', () => {
+    window.history.pushState({}, '', '/');
     render(<App />);
 
-    await user.type(screen.getByLabelText('New task'), 'Water the plants{Enter}');
-    const checkbox = screen.getByRole('checkbox', { name: 'Water the plants' });
-    expect(screen.getByText('1 task left')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'What can we make you?' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Zava Brew' })).toBeInTheDocument();
 
-    await user.click(checkbox);
-    expect(checkbox).toBeChecked();
-    expect(screen.getByText('0 tasks left')).toBeInTheDocument();
+    const categories = screen.getByRole('list', { name: 'Menu categories' });
+    expect(within(categories).getAllByRole('listitem')).toHaveLength(4);
 
-    await user.click(screen.getByRole('button', { name: 'Delete Water the plants' }));
-    expect(screen.queryByText('Water the plants')).not.toBeInTheDocument();
+    const cart = screen.getByRole('complementary', { name: 'Your order' });
+    expect(within(cart).getByText('$0.00')).toBeInTheDocument();
+    expect(within(cart).getByRole('button', { name: 'Place order' })).toBeDisabled();
   });
 
-  it('filters active and done tasks', async () => {
-    const user = userEvent.setup();
+  it('renders the barista board at /board', () => {
+    window.history.pushState({}, '', '/board');
     render(<App />);
-    const input = screen.getByLabelText('New task');
-    await user.type(input, 'First{Enter}');
-    await user.type(input, 'Second{Enter}');
-    await user.click(screen.getByRole('checkbox', { name: 'First' }));
 
-    await user.click(screen.getByRole('button', { name: 'Active' }));
-    expect(screen.queryByText('First')).not.toBeInTheDocument();
-    expect(screen.getByText('Second')).toBeInTheDocument();
-
-    await user.click(screen.getByRole('button', { name: 'Done' }));
-    expect(screen.getByText('First')).toBeInTheDocument();
-    expect(screen.queryByText('Second')).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Barista board' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Orders will appear here' })).toBeInTheDocument();
   });
 
-  it('keeps tasks after a reload', async () => {
-    const user = userEvent.setup();
-    const { unmount } = render(<App />);
-    await user.type(screen.getByLabelText('New task'), 'Persist me{Enter}');
-    unmount();
-
+  it('treats a trailing slash on /board/ as the board', () => {
+    window.history.pushState({}, '', '/board/');
     render(<App />);
-    expect(screen.getByText('Persist me')).toBeInTheDocument();
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Barista board' })).toBeInTheDocument();
   });
 });

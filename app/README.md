@@ -1,6 +1,6 @@
-# Genius Todo — starter app
+# Zava Brew — kiosk app
 
-A small React + Vite + TypeScript todo app used in the **From Natural Language to Real Action with the GitHub Copilot App** labs.
+The React + Vite + TypeScript front end for Zava Brew, a self-order coffee kiosk. Customers order at `/`, and baristas watch the queue at `/board`. It runs fully offline: fonts come from `@fontsource` and every illustration is inline SVG.
 
 | Command | What it does |
 |---------|--------------|
@@ -12,6 +12,12 @@ A small React + Vite + TypeScript todo app used in the **From Natural Language t
 
 ## Where things live
 
-- `src/tasks.ts` — the `Task` model and pure state helpers (reducer, filters, persistence)
-- `src/App.tsx` — the UI
-- `src/*.test.ts(x)` — tests, run in CI on every pull request
+- `src/styles/tokens.css` — design tokens (colour, type, space, radius, shadow, motion). Components use only these.
+- `src/styles/global.css` — base styles, the focus ring and the skip link
+- `src/components/ui/` — `Button`, `Card`, `Chip`, `QuantityStepper` and `Price`
+- `src/components/brand/` — the Zava Brew wordmark and cup mark
+- `src/components/icons/` — inline SVG UI icons
+- `src/illustrations/` — flat category illustrations (coffee, tea, cold drinks, food)
+- `src/pages/` — the kiosk shell (`/`) and the barista board placeholder (`/board`)
+- `src/lib/money.ts` — formats integer cents as AUD
+- `src/**/*.test.ts(x)` — tests, run in CI on every pull request

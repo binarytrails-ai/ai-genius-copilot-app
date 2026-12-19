@@ -1,0 +1,84 @@
+.zb-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--zb-space-2);
+  min-height: var(--zb-target-touch);
+  min-width: var(--zb-target-touch);
+  padding-inline: var(--zb-space-6);
+  border: 2px solid transparent;
+  border-radius: var(--zb-radius-pill);
+  font-family: var(--zb-font-body);
+  font-size: var(--zb-text-md);
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color var(--zb-duration-fast) var(--zb-ease-out),
+    border-color var(--zb-duration-fast) var(--zb-ease-out),
+    color var(--zb-duration-fast) var(--zb-ease-out);
+}
+
+.zb-button svg {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+}
+
+.zb-button--lg {
+  min-height: var(--zb-target-kiosk);
+  padding-inline: var(--zb-space-8);
+  font-size: var(--zb-text-lg);
+}
+
+.zb-button--block {
+  width: 100%;
+}
+
+.zb-button--primary {
+  background: var(--zb-terracotta-strong);
+  color: var(--zb-on-terracotta);
+}
+
+.zb-button--primary:hover:not(:disabled) {
+  background: var(--zb-terracotta-hover);
+}
+
+.zb-button--secondary {
+  background: transparent;
+  border-color: var(--zb-espresso);
+  color: var(--zb-espresso);
+}
+
+.zb-button--secondary:hover:not(:disabled) {
+  background: var(--zb-espresso-hover);
+}
+
+.zb-button--ghost {
+  background: transparent;
+  color: var(--zb-espresso);
+}
+
+.zb-button--ghost:hover:not(:disabled) {
+  background: var(--zb-espresso-hover);
+}
+
+.zb-button:disabled {
+  cursor: not-allowed;
+  background: var(--zb-oat);
+  border-color: transparent;
+  color: var(--zb-mocha);
+}
+
+.zb-button:active:not(:disabled) {
+  @media (prefers-reduced-motion: no-preference) {
+    scale: 0.97;
+  }
+}
+
+.zb-button {
+  @media (prefers-reduced-motion: no-preference) {
+    transition-property: background-color, border-color, color, scale;
+  }
+}

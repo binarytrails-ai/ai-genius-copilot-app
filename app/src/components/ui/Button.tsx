@@ -1,0 +1,34 @@
+import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import './Button.css';
+
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost';
+export type ButtonSize = 'md' | 'lg';
+
+export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  icon?: ReactNode;
+  block?: boolean;
+}
+
+export function Button({
+  variant = 'primary',
+  size = 'md',
+  icon,
+  block = false,
+  type = 'button',
+  className,
+  children,
+  ...rest
+}: ButtonProps) {
+  const classes = ['zb-button', `zb-button--${variant}`, `zb-button--${size}`];
+  if (block) classes.push('zb-button--block');
+  if (className) classes.push(className);
+
+  return (
+    <button type={type} className={classes.join(' ')} {...rest}>
+      {icon}
+      {children}
+    </button>
+  );
+}
