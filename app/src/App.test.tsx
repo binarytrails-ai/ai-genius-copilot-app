@@ -1,20 +1,27 @@
 import { render, screen, within } from '@testing-library/react';
 import App from './App';
 
+beforeEach(() => {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async () => new Response(JSON.stringify({ coffee: [{ id: 1, name: 'Flat white', category: 'coffee', description: 'Silky.', priceCents: 480, available: true }] }))),
+  );
+});
+
 afterEach(() => {
+  vi.unstubAllGlobals();
   window.history.pushState({}, '', '/');
 });
 
 describe('App routing', () => {
-  it('renders the kiosk shell at /', () => {
+  it('renders the kiosk shell at /', async () => {
     window.history.pushState({}, '', '/');
     render(<App />);
 
     expect(screen.getByRole('heading', { level: 1, name: 'What can we make you?' })).toBeInTheDocument();
     expect(screen.getByRole('img', { name: 'Zava Brew' })).toBeInTheDocument();
 
-    const categories = screen.getByRole('list', { name: 'Menu categories' });
-    expect(within(categories).getAllByRole('listitem')).toHaveLength(4);
+    expect(await screen.findByRole('tab', { name: 'Coffee' })).toBeInTheDocument();
 
     const cart = screen.getByRole('complementary', { name: 'Your order' });
     expect(within(cart).getByText('$0.00')).toBeInTheDocument();
