@@ -1,13 +1,29 @@
+import { useState } from 'react';
+import type { CreateOrderResponse } from '@zava-brew/shared';
 import { Wordmark } from '../components/brand/Wordmark';
-import { CartIcon } from '../components/icons';
-import { Button } from '../components/ui/Button';
-import { Price } from '../components/ui/Price';
-import { LoyaltySlot } from '../features/loyalty';
+import { CartRail } from '../features/cart/CartRail';
+import { OrderConfirmation } from '../features/cart/OrderConfirmation';
+import { useCart } from '../features/cart/useCart';
 import { MenuGrid } from '../features/menu/MenuGrid';
 import { SpecialsSlot } from '../features/specials';
 import './Kiosk.css';
 
 export function Kiosk() {
+  const cartState = useCart();
+  const [order, setOrder] = useState<CreateOrderResponse | null>(null);
+
+  if (order) {
+    return (
+      <OrderConfirmation
+        order={order}
+        onReset={() => {
+          cartState.clear();
+          setOrder(null);
+        }}
+      />
+    );
+  }
+
   return (
     <div className="kiosk">
       <a className="skip-link" href="#menu">
@@ -25,28 +41,10 @@ export function Kiosk() {
 
           <SpecialsSlot />
 
-          <MenuGrid />
+          <MenuGrid onAdd={cartState.add} />
         </main>
 
-        <aside className="kiosk__cart" aria-labelledby="cart-heading">
-          <div className="kiosk__cart-inner">
-            <h2 id="cart-heading">Your order</h2>
-            <div className="kiosk__cart-empty">
-              <CartIcon className="kiosk__cart-icon" />
-              <p>Nothing here yet. Add a drink to get started.</p>
-            </div>
-            <LoyaltySlot />
-            <dl className="kiosk__total">
-              <dt>Total</dt>
-              <dd>
-                <Price cents={0} />
-              </dd>
-            </dl>
-            <Button variant="primary" size="lg" block disabled>
-              Place order
-            </Button>
-          </div>
-        </aside>
+        <CartRail cartState={cartState} onPlaced={setOrder} />
       </div>
     </div>
   );
