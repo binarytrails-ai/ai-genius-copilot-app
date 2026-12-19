@@ -2,8 +2,8 @@
 :root {
   color-scheme: light;
 
-  /* Colour: cool neutrals with one deep blue accent */
-  --zb-bg: #F4F6F9;            /* page background */
+  /* Colour: soft warm-white neutrals with one deep blue accent */
+  --zb-bg: #FAF9F6;            /* page background: a touch of warmth */
   --zb-surface: #FCFDFE;       /* cards, cart rail, sheet */
   --zb-line: #E2E7EE;          /* dividers, skeletons, subtle fills */
   --zb-ink: #18212D;           /* primary text, outlines */
@@ -11,6 +11,9 @@
   --zb-accent: #3B74D9;        /* accents, illustration fills */
   --zb-accent-strong: #1D4FB8; /* primary button fill */
   --zb-on-accent: #FCFDFE;
+  --zb-accent-tint: #EAF0FC;      /* soft action fill (menu card Add) */
+  --zb-accent-tint-line: #D5E2FA; /* edge of the soft action */
+  --zb-accent-ink: #2855B8;       /* text and icon on the soft action: 6:1 on the tint */
   --zb-sage: #5F9483;          /* dietary tag accent, tea art */
   --zb-sage-ink: #1E4236;      /* text on sage tints */
   --zb-sky: #7FA6D6;           /* cold drinks art, loyalty highlights */
@@ -27,12 +30,12 @@
   --zb-header-band: color-mix(in srgb, var(--zb-line) 45%, var(--zb-bg));
   --zb-scrim: color-mix(in srgb, var(--zb-ink) 45%, transparent);
   --zb-tab-track: #F0F1F3;
-  --zb-soft-panel: color-mix(in srgb, var(--zb-line) 35%, var(--zb-surface));
+  --zb-soft-panel: #F8F7F4;    /* empty and error panels: warm neutral, sits with --zb-bg */
 
-  /* Menu art backgrounds: soft, per category */
-  --zb-art-coffee: #F0F1F2;
-  --zb-art-tea: color-mix(in srgb, var(--zb-sage) 18%, var(--zb-surface));
-  --zb-art-cold: color-mix(in srgb, var(--zb-sky) 22%, var(--zb-surface));
+  /* Menu art backgrounds: one soft tint per category, so each has its own identity */
+  --zb-art-coffee: #F0EAE3;  /* warm milk */
+  --zb-art-tea: #E2EDE8;     /* soft sage */
+  --zb-art-cold: #E4EEFA;    /* pale ice blue */
 
   /* Typography */
   --zb-font-display: "Archivo Variable", "Inter", system-ui, sans-serif;
@@ -61,9 +64,13 @@
   --zb-space-8: 2rem;
   --zb-space-12: 3rem;
 
-  /* Elevation (cool-tinted, soft). Corners are square everywhere: there are no radius tokens. */
+  /* Elevation (cool-tinted, soft) */
   --zb-shadow-sm: 0 1px 2px rgb(24 33 45 / 0.06), 0 2px 8px rgb(24 33 45 / 0.06);
   --zb-shadow-md: 0 2px 4px rgb(24 33 45 / 0.08), 0 8px 24px rgb(24 33 45 / 0.10);
+  --zb-shadow-card: 0 2px 8px rgb(20 30 45 / 0.05); /* resting product card: barely there */
+
+  /* Corners: square by default; only product cards are softened */
+  --zb-radius-card: 10px;
 
   /* Motion */
   --zb-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);

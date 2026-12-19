@@ -2,7 +2,8 @@
   container-type: inline-size;
   background: var(--zb-surface);
   border: 1px solid var(--zb-line);
-  box-shadow: var(--zb-shadow-sm);
+  /* --card-shadow lets a card variant soften its resting shadow without fighting the hover rule. */
+  box-shadow: var(--card-shadow, var(--zb-shadow-sm));
   padding: var(--zb-space-4);
 }
 
