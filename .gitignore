@@ -52,3 +52,6 @@ target/
 
 # TypeScript build info
 *.tsbuildinfo
+
+# Zava Brew local database
+server/data/

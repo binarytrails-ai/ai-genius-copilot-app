@@ -12,7 +12,9 @@ Participants create their own copy with **Use this template** (tick **Include al
 ## Repository structure
 
 ```
-├── app/                 # Genius Todo — the React + Vite + TypeScript app used in the labs
+├── app/                 # Zava Brew kiosk (/) and barista board (/board): React + Vite + TypeScript
+├── server/              # Zava Brew API: Hono on Node 24 with node:sqlite
+├── shared/              # Types and pure logic shared by app/ and server/
 ├── workshop/            # Lab content (markdown, rendered by the site)
 │   ├── README.md        # Workshop overview
 │   ├── 00-prereqs.md
@@ -22,7 +24,7 @@ Participants create their own copy with **Use this template** (tick **Include al
 │   ├── step.html        # Lab viewer (renders workshop/ markdown)
 │   └── assets/          # AI Genius logos, backgrounds, favicon
 ├── .github/
-│   ├── workflows/ci.yml       # Typecheck, test and build the app on every PR
+│   ├── workflows/ci.yml       # Typecheck, test and build the workspaces on every PR
 │   ├── workflows/deploy.yml   # Publish docs/ to GitHub Pages (this repo only)
 │   ├── instructions/          # Authoring rules for workshop/ and docs/
 │   └── ISSUE_TEMPLATE/        # Feature request template used in the labs
@@ -33,11 +35,15 @@ The `lab-02-start` branch contains the reference result of Lab 1, so anyone who 
 
 ## Run the app locally
 
+You need Node 24 or later (see `.nvmrc`). Run everything from the repository root:
+
 ```bash
-cd app
 npm install
-npm run dev      # http://localhost:5173
-npm test
+npm run dev        # API on http://localhost:3000, kiosk on http://localhost:5173 (proxies /api)
+npm test           # Vitest across shared/, server/ and app/
+npm run typecheck
+npm run build
+npm run db:reset   # Delete and re-create the local SQLite database in server/data/
 ```
 
 ## Run the workshop site locally
