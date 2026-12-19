@@ -29,8 +29,8 @@ describe('Kiosk cart and ordering', () => {
     const cart = screen.getByRole('complementary', { name: 'Your order' });
     expect(within(cart).getByRole('button', { name: 'Place order' })).toBeDisabled();
 
-    await user.click(await screen.findByRole('button', { name: 'Add Flat white to order' }));
-    await user.click(screen.getByRole('button', { name: 'Add Long black to order' }));
+    await user.click(await screen.findByRole('button', { name: 'Add Flat white' }));
+    await user.click(screen.getByRole('button', { name: 'Add Long black' }));
     await user.click(within(cart).getByRole('button', { name: 'Add one Flat white' }));
 
     expect(within(cart).getByText('Flat white quantity 2. 3 items in your order, $15.50.')).toBeInTheDocument();
@@ -58,7 +58,7 @@ describe('Kiosk cart and ordering', () => {
     const user = userEvent.setup();
     mockFetch(() => new Response('{}'));
     render(<Kiosk />);
-    await user.click(await screen.findByRole('button', { name: 'Add Flat white to order' }));
+    await user.click(await screen.findByRole('button', { name: 'Add Flat white' }));
     await user.click(screen.getByRole('button', { name: 'Remove one Flat white' }));
     expect(screen.queryByRole('list', { name: 'Items in your order' })).not.toBeInTheDocument();
   });
@@ -72,7 +72,7 @@ describe('Kiosk cart and ordering', () => {
         }),
     );
     render(<Kiosk />);
-    await user.click(await screen.findByRole('button', { name: 'Add Flat white to order' }));
+    await user.click(await screen.findByRole('button', { name: 'Add Flat white' }));
     await user.click(screen.getByRole('button', { name: 'Place order' }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Menu item 1 does not exist.');
