@@ -40,9 +40,13 @@
   height: 18px;
 }
 
-.menu-grid__tab:hover {
-  background: var(--zb-ink-hover);
-  color: var(--zb-ink);
+/* Unselected tabs stay transparent in every state, so the raised white segment is the only
+   filled one. Hover only darkens the text, and only where a real pointer can hover: on a
+   touch kiosk a sticky hover fill would read as a second selection. */
+@media (hover: hover) {
+  .menu-grid__tab:hover {
+    color: var(--zb-ink);
+  }
 }
 
 /* Selection never changes the tab's size: a raised white segment marks it. */
@@ -87,6 +91,8 @@
 /* Menu card: built on Card (which makes it the size container). */
 .menu-card {
   --menu-tint: var(--zb-art-coffee);
+  --card-shadow: var(--zb-shadow-card);
+  border-radius: var(--zb-radius-card); /* overflow: clip below rounds the art panel's top corners too */
   display: grid;
   grid-template-rows: auto auto 1fr auto;
   gap: var(--zb-space-2);
@@ -149,8 +155,28 @@
 
 /* Stays right-aligned when the footer wraps, and holds its width when the label swaps to "Added". */
 .menu-card__add.zb-button {
+  position: relative;
   min-width: 6.5rem;
+  min-height: 40px;
   margin-inline-start: auto;
+  padding: var(--zb-space-3) var(--zb-space-4);
+  border: 1px solid var(--zb-accent-tint-line);
+  border-radius: 8px;
+  background: var(--zb-accent-tint);
+  color: var(--zb-accent-ink);
+  font-weight: 600;
+}
+
+/* The button draws at 40 px but still takes taps across the 44 px minimum. */
+.menu-card__add.zb-button::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+}
+
+.menu-card__add.zb-button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--zb-accent-tint-line) 70%, var(--zb-accent-tint));
+  border-color: color-mix(in srgb, var(--zb-accent-ink) 30%, var(--zb-accent-tint-line));
 }
 
 .menu-card__add[data-added] {
@@ -175,8 +201,9 @@
   align-content: start;
   padding: var(--zb-space-4);
   border: 1px solid var(--zb-line);
+  border-radius: var(--zb-radius-card);
   background: var(--zb-surface);
-  box-shadow: var(--zb-shadow-sm);
+  box-shadow: var(--zb-shadow-card);
   overflow: clip;
 
   @media (prefers-reduced-motion: no-preference) {
