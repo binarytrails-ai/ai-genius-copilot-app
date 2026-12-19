@@ -32,6 +32,20 @@
   font-size: var(--zb-text-xl);
 }
 
+.zb-wordmark--xl {
+  gap: var(--zb-space-3);
+}
+
+.zb-wordmark--xl .zb-wordmark__mark {
+  width: 72px;
+  height: 72px;
+}
+
+/* Between text-xl and text-2xl: large, but a step below the page h1. */
+.zb-wordmark--xl .zb-wordmark__text {
+  font-size: 2.25rem;
+}
+
 .zb-wordmark--ink {
   color: var(--zb-ink);
 }

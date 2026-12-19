@@ -6,19 +6,11 @@
 
 .kiosk__header {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--zb-space-2) var(--zb-space-6);
+  justify-content: center;
   padding: var(--zb-space-6);
   border-block-end: 1px solid var(--zb-line);
   background: var(--zb-header-band);
-}
-
-.kiosk__tagline {
-  color: var(--zb-ink);
-  font-size: var(--zb-text-md);
-  font-weight: 500;
 }
 
 .kiosk__layout {
@@ -105,6 +97,16 @@
 
   .kiosk__header {
     padding: var(--zb-space-4);
+  }
+
+  /* Step the wordmark down to its lg size on small screens. */
+  .kiosk__header .zb-wordmark__mark {
+    width: 56px;
+    height: 56px;
+  }
+
+  .kiosk__header .zb-wordmark__text {
+    font-size: var(--zb-text-xl);
   }
 
   .kiosk__layout {

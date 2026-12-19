@@ -44,7 +44,7 @@
 
 .cart-line__price {
   color: var(--zb-ink-muted);
-  font-size: var(--zb-text-sm);
+  font-size: var(--zb-text-md);
 }
 
 .cart-error {

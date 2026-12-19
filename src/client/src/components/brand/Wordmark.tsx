@@ -3,7 +3,7 @@ import './Wordmark.css';
 
 export interface WordmarkProps {
   tone?: 'ink' | 'light';
-  size?: 'md' | 'lg';
+  size?: 'md' | 'lg' | 'xl';
 }
 
 /** The Zava Brew lockup: cup mark plus the name set in the display face (Archivo). */

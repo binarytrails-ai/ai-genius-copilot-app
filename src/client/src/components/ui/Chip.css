@@ -3,7 +3,7 @@
   align-items: center;
   min-height: 1.75rem;
   padding-inline: var(--zb-space-3);
-  font-size: var(--zb-text-xs);
+  font-size: var(--zb-text-sm);
   font-weight: 600;
   letter-spacing: 0.02em;
   line-height: 1;

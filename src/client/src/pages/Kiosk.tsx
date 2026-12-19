@@ -31,8 +31,7 @@ export function Kiosk() {
         Skip to menu
       </a>
       <header className="kiosk__header">
-        <Wordmark size="lg" />
-        <p className="kiosk__tagline">Order here, grab it at the bar</p>
+        <Wordmark size="xl" />
       </header>
 
       <div className="kiosk__layout">
