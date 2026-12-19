@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { priceOrder } from './pricing.ts';
+import { applyRules, priceOrder } from './pricing.ts';
 import type { MenuItem } from './types.ts';
 
 const item = (id: number, priceCents: number): MenuItem => ({
@@ -38,5 +38,22 @@ describe('priceOrder', () => {
 
   it('throws for an unknown item', () => {
     expect(() => priceOrder([{ itemId: 99, quantity: 1 }], menu)).toThrow('99');
+  });
+});
+
+describe('applyRules', () => {
+  const order = priceOrder([{ itemId: 1, quantity: 2 }], menu);
+
+  it('returns the order unchanged with no rules', () => {
+    expect(applyRules(order, [])).toEqual(order);
+    expect(applyRules(order)).toEqual(order);
+  });
+
+  it('applies rules in sequence', () => {
+    const minus = (id: string, cents: number) => ({
+      id,
+      apply: (o: typeof order) => ({ ...o, totalCents: o.totalCents - cents }),
+    });
+    expect(applyRules(order, [minus('a', 100), minus('b', 40)]).totalCents).toBe(order.totalCents - 140);
   });
 });

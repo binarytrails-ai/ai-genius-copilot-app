@@ -24,3 +24,14 @@ export function priceOrder(lines: NewOrder['lines'], menu: readonly MenuItem[]):
   });
   return { lines: priced, totalCents: priced.reduce((sum, line) => sum + line.lineTotalCents, 0) };
 }
+
+/** Adjusts a priced order, e.g. a discount. Rules must be pure and return a new order with consistent totals. */
+export interface PricingRule {
+  id: string;
+  apply(order: PricedOrder): PricedOrder;
+}
+
+/** Runs the rules over a priced order in sequence. With no rules the order is returned unchanged. */
+export function applyRules(order: PricedOrder, rules: readonly PricingRule[] = []): PricedOrder {
+  return rules.reduce((current, rule) => rule.apply(current), order);
+}
