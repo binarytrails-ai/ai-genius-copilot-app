@@ -13,7 +13,7 @@ body:
     id: scope
     attributes:
       label: Scope / files
-      description: What to build and where (app/, server/, shared/, docs/).
+      description: What to build and where (src/client/, src/api/, src/shared/, docs/).
     validations:
       required: true
   - type: textarea

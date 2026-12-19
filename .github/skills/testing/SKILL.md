@@ -1,6 +1,6 @@
 ---
 name: testing
-description: How to write and run tests in Zava Brew with Vitest — unit tests for shared/ logic, API tests with an in-memory SQLite database, and React component tests with Testing Library. Use when adding a feature, fixing a bug, or when tests or type checks fail.
+description: How to write and run tests in Zava Brew with Vitest — unit tests for src/shared/ logic, API tests with an in-memory SQLite database, and React component tests with Testing Library. Use when adding a feature, fixing a bug, or when tests or type checks fail.
 ---
 
 # Testing Zava Brew
@@ -11,9 +11,9 @@ Every behaviour change ships with tests. Run `npm test` and `npm run typecheck` 
 
 | Layer | Location | Approach |
 |---|---|---|
-| Pure logic (cart, pricing, order parsing, loyalty) | `shared/src/**/*.test.ts` | Plain Vitest unit tests. This is where most tests belong. |
-| API routes | `server/src/**/*.test.ts` | `createApp(openDb(':memory:'))` then `app.request()`. No real server, no network. |
-| UI components and screens | `app/src/**/*.test.tsx` | Vitest + `@testing-library/react` + `@testing-library/user-event` in `jsdom`. |
+| Pure logic (cart, pricing, order parsing, loyalty) | `src/shared/src/**/*.test.ts` | Plain Vitest unit tests. This is where most tests belong. |
+| API routes | `src/api/src/**/*.test.ts` | `createApp(openDb(':memory:'))` then `app.request()`. No real server, no network. |
+| UI components and screens | `src/client/src/**/*.test.tsx` | Vitest + `@testing-library/react` + `@testing-library/user-event` in `jsdom`. |
 
 ## Shared logic
 
@@ -44,7 +44,7 @@ expect(res.status).toBe(201);
 
 - Query by role, label or visible text (`getByRole('button', { name: /add flat white/i })`), never by class name or test ID unless there's no accessible alternative. If you can't find an element by role, fix its accessibility first.
 - Drive interactions with `userEvent`, not `fireEvent`.
-- Mock `fetch` at the boundary (`vi.stubGlobal('fetch', …)`) with realistic responses from `shared/` types. Cover the loading, error and empty states, not just the loaded state.
+- Mock `fetch` at the boundary (`vi.stubGlobal('fetch', …)`) with realistic responses from `src/shared/` types. Cover the loading, error and empty states, not just the loaded state.
 - Don't use snapshot tests.
 
 ## When a test fails

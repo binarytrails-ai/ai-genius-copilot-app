@@ -1,0 +1,241 @@
+.menu-grid__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Category tabs: a pill track with the selected tab raised on it. */
+.menu-grid__tabs {
+  display: flex;
+  gap: var(--zb-space-2);
+  width: fit-content;
+  max-width: 100%;
+  margin-block-end: var(--zb-space-6);
+  padding: var(--zb-space-1);
+  background: var(--zb-line);
+  overflow-x: auto;
+}
+
+.menu-grid__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--zb-space-2);
+  min-height: var(--zb-target-kiosk);
+  min-width: var(--zb-target-min);
+  padding: var(--zb-space-2) var(--zb-space-6);
+  border: 0;
+  background: transparent;
+  color: var(--zb-ink-muted);
+  font: inherit;
+  font-size: var(--zb-text-md);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color var(--zb-duration-fast) var(--zb-ease-out),
+    color var(--zb-duration-fast) var(--zb-ease-out),
+    box-shadow var(--zb-duration-fast) var(--zb-ease-out);
+}
+
+.menu-grid__tab-glyph {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+
+.menu-grid__tab:hover {
+  color: var(--zb-ink);
+}
+
+.menu-grid__tab[aria-selected='true'] {
+  background: var(--zb-surface);
+  color: var(--zb-ink);
+  box-shadow: var(--zb-shadow-sm);
+}
+
+.menu-grid__tab:focus-visible,
+[role='tabpanel']:focus-visible {
+  outline: 3px solid var(--zb-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 479.98px) {
+  .menu-grid__tabs {
+    gap: var(--zb-space-1);
+  }
+
+  .menu-grid__tab {
+    gap: var(--zb-space-1);
+    padding-inline: var(--zb-space-3);
+  }
+
+  .menu-grid__tab-glyph {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.menu-grid__items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--zb-space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Menu card: built on Card (which makes it the size container). */
+.menu-card {
+  --menu-tint: var(--zb-line);
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: var(--zb-space-2);
+  overflow: clip;
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* backwards, not both: a held fill would pin translate and block Card's hover lift */
+    animation: zb-rise var(--zb-duration-base) var(--zb-ease-out) backwards;
+    animation-delay: calc(var(--i, 0) * 30ms);
+  }
+}
+
+.menu-card--coffee { --menu-tint: var(--zb-line); }
+.menu-card--tea { --menu-tint: var(--zb-sage-tint); }
+.menu-card--cold { --menu-tint: var(--zb-sky-tint); }
+
+/* Full-bleed art panel: pull out to the card edges. */
+.menu-card__art {
+  display: grid;
+  place-items: center;
+  margin: calc(-1 * var(--zb-space-4)) calc(-1 * var(--zb-space-4)) var(--zb-space-2);
+  padding: var(--zb-space-6) var(--zb-space-4);
+  background: var(--menu-tint);
+}
+
+.menu-card__art svg {
+  width: 104px;
+  height: 104px;
+}
+
+.menu-card__name {
+  font-size: var(--zb-text-lg);
+}
+
+.menu-card__desc {
+  color: var(--zb-ink-muted);
+  font-size: var(--zb-text-sm);
+}
+
+.menu-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--zb-space-3);
+  margin-block-start: var(--zb-space-2);
+}
+
+.menu-card__price {
+  font-size: var(--zb-text-md);
+  color: var(--zb-ink);
+}
+
+/* Container sizes are the card's content box (card width minus its padding). */
+@container (min-width: 220px) {
+  .menu-card__art svg {
+    width: 128px;
+    height: 128px;
+  }
+}
+
+@container (max-width: 199.98px) {
+  .menu-card__name {
+    font-size: var(--zb-text-md);
+  }
+
+  .menu-card__footer .zb-button {
+    width: 100%;
+  }
+}
+
+/* Loading skeleton: card-shaped, fades in once, never loops. */
+.menu-skeleton {
+  display: grid;
+  gap: var(--zb-space-3);
+  align-content: start;
+  padding: var(--zb-space-4);
+  background: var(--zb-surface);
+  box-shadow: var(--zb-shadow-sm);
+  overflow: clip;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: zb-fade var(--zb-duration-base) var(--zb-ease-out) both;
+  }
+}
+
+.menu-skeleton > span,
+.menu-skeleton__footer > span {
+  display: block;
+  background: var(--zb-line);
+}
+
+.menu-skeleton__art {
+  height: 176px;
+  margin: calc(-1 * var(--zb-space-4)) calc(-1 * var(--zb-space-4)) var(--zb-space-2);
+}
+
+.menu-skeleton__line {
+  height: 0.875rem;
+  width: 85%;
+}
+
+.menu-skeleton__line--title {
+  height: 1.375rem;
+  width: 60%;
+}
+
+.menu-skeleton > .menu-skeleton__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block-start: var(--zb-space-2);
+  background: none;
+}
+
+.menu-skeleton__line--price {
+  width: 3.5rem;
+  height: 1.125rem;
+}
+
+.menu-skeleton__footer > .menu-skeleton__pill {
+  width: 6rem;
+  height: var(--zb-target-touch);
+}
+
+/* Empty and error states. */
+.menu-grid__message {
+  display: grid;
+  justify-items: center;
+  gap: var(--zb-space-3);
+  padding: var(--zb-space-12) var(--zb-space-8);
+  border: 2px dashed var(--zb-line);
+  color: var(--zb-ink-muted);
+  text-align: center;
+}
+
+.menu-grid__message h2 {
+  color: var(--zb-ink);
+}
+
+.menu-grid__message .zb-button {
+  margin-block-start: var(--zb-space-2);
+}
+
+.menu-grid__message-art {
+  width: 96px;
+  height: 96px;
+}

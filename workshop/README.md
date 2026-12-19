@@ -5,7 +5,7 @@ duration: ~2.5 hr
 
 # From Natural Language to Real Action with the GitHub Copilot App
 
-In this workshop you'll use the **GitHub Copilot app** to grow **Genius Todo**, a small React + TypeScript todo app, from a basic list into something smarter, describing what you want in plain language and staying in control of every change.
+In this workshop you'll use the **GitHub Copilot app** to grow **Zava Brew**, a small React + TypeScript self-order coffee kiosk and barista board, describing what you want in plain language and staying in control of every change.
 
 ## What you'll build
 

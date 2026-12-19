@@ -1,5 +1,5 @@
 ---
-summary: Get your GitHub account, Copilot plan and the GitHub Copilot app ready, and create your own copy of the Genius Todo repository.
+summary: Get your GitHub account, Copilot plan and the GitHub Copilot app ready, and create your own copy of the Zava Brew repository.
 duration: ~10 min
 ---
 
@@ -12,8 +12,11 @@ Do this before the workshop starts, so you can spend the session building instea
 - [ ] **A GitHub account** — [sign up](https://github.com/signup) or use an existing account.
 - [ ] **An active GitHub Copilot plan** — [Copilot Free or a paid plan](https://github.com/features/copilot/plans). If your organization provides Copilot, sign in with that account.
 - [ ] **A computer running macOS, Windows or Linux.**
-- [ ] **Node.js 20 or later** — the todo app and its tests run on Node. Check with `node --version`; install the LTS release from [nodejs.org](https://nodejs.org) if needed.
+- [ ] **Node.js 24 or later** — the app and its tests run on Node. Check with `node --version`; install the LTS release from [nodejs.org](https://nodejs.org) if needed.
 - [ ] **Git** — check with `git --version`; install from [git-scm.com](https://git-scm.com) if it's missing.
+
+> [!NOTE]
+> **Optional: the Aspire CLI.** The labs only need `npm run dev`. If you'd also like to run the app with [Aspire](https://aspire.dev), which adds a dashboard with logs and health for the API and the kiosk, install its CLI with `npm install -g @microsoft/aspire-cli` (no .NET needed). Check with `aspire --version`.
 
 > [!IMPORTANT]
 > **Copilot Business or Enterprise:** your administrator must enable the **GitHub Copilot app** (and **Copilot CLI**) policies before agent sessions will work. Ask them before the workshop.
@@ -29,11 +32,11 @@ Do this before the workshop starts, so you can spend the session building instea
 
 ## Create your copy of the repository
 
-The labs use a small React todo app called **Genius Todo**. You'll file issues and open pull requests against it, so you need your own copy.
+The labs use **Zava Brew**, a small React + TypeScript self-order coffee kiosk and barista board. You'll file issues and open pull requests against it, so you need your own copy.
 
 1. Open [binarytrails-ai/ai-genius-copilot-app](https://github.com/binarytrails-ai/ai-genius-copilot-app) and select **Use this template** → **Create a new repository**.
 2. Tick **Include all branches** — Lab 2 has a ready-made starting point on the `lab-02-start` branch.
-3. Choose your account as the owner, name it `genius-todo`, make it **Public**, and select **Create repository**.
+3. Choose your account as the owner, name it `zava-brew`, make it **Public**, and select **Create repository**.
 
 > [!TIP]
 > Use **Use this template**, not **Fork**: issues are turned off on forks by default, and the labs rely on issues.
@@ -41,7 +44,7 @@ The labs use a small React todo app called **Genius Todo**. You'll file issues a
 ## Open the repository in the app
 
 1. In the app sidebar, select **+** next to **Sessions** and choose **Clone repository**.
-2. Pick your `genius-todo` repository and a folder to clone it into.
+2. Pick your `zava-brew` repository and a folder to clone it into.
 3. The project now appears under **Projects** in the sidebar.
 
 ## Choose a model
@@ -61,8 +64,8 @@ A chat isn't tied to a repository and can't edit files; that's what sessions are
 ## Ready?
 
 - [ ] Signed in to the GitHub Copilot app
-- [ ] `genius-todo` created from the template, with all branches
+- [ ] `zava-brew` created from the template, with all branches
 - [ ] Repository cloned and visible under **Projects**
-- [ ] `node --version` shows 20 or later
+- [ ] `node --version` shows 24 or later
 
 Continue to [Lab 1](./lab-01.md).

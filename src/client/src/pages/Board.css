@@ -1,0 +1,85 @@
+.board {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--zb-ink);
+  color: var(--zb-surface);
+}
+
+.board__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--zb-space-4) var(--zb-space-8);
+  padding: var(--zb-space-6) var(--zb-space-8);
+  border-block-end: 1px solid var(--zb-board-lane);
+}
+
+.board__title {
+  font-size: var(--zb-text-xl);
+  color: var(--zb-line);
+}
+
+.board__main {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: var(--zb-space-8);
+}
+
+.board__empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--zb-space-4);
+  max-width: 36rem;
+  padding: var(--zb-space-12) var(--zb-space-8);
+  background: var(--zb-board-lane);
+  text-align: center;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: zb-rise var(--zb-duration-base) var(--zb-ease-out) both;
+  }
+}
+
+.board__empty h2 {
+  font-size: var(--zb-text-2xl);
+}
+
+.board__empty p {
+  color: var(--zb-board-muted);
+  font-size: var(--zb-text-lg);
+}
+
+.board__empty-art {
+  width: 128px;
+  height: 128px;
+}
+
+/* The coffee cup is ink-filled; swap its palette so it reads on the dark ink board. */
+.board__empty-art {
+  --zb-illo-ink: var(--zb-line);
+  --zb-illo-line: var(--zb-board-muted);
+}
+
+@media (max-width: 899.98px) {
+  .board__header {
+    padding: var(--zb-space-4);
+  }
+
+  .board__title {
+    font-size: var(--zb-text-lg);
+  }
+
+  .board__main {
+    padding: var(--zb-space-4);
+  }
+
+  .board__empty {
+    padding: var(--zb-space-8) var(--zb-space-4);
+  }
+
+  .board__empty h2 {
+    font-size: var(--zb-text-xl);
+  }
+}

@@ -1,0 +1,83 @@
+.confirmation {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--zb-space-6);
+  padding: var(--zb-space-8);
+  background: var(--zb-bg);
+  text-align: center;
+}
+
+.confirmation__cup {
+  width: 120px;
+  height: 120px;
+}
+
+.confirmation__cup .zb-steam {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Plays a few times, then rests on its full, visible frame. */
+    animation: zb-steam 2.4s ease-in-out 3;
+  }
+}
+
+.confirmation__heading {
+  font-family: var(--zb-font-display);
+  font-stretch: var(--zb-display-stretch);
+  font-size: var(--zb-text-2xl);
+}
+
+.confirmation__heading:focus {
+  outline: none;
+}
+
+.confirmation__number {
+  display: block;
+  font-size: clamp(5rem, 16vw, 9rem);
+  line-height: 1;
+  color: var(--zb-accent-strong);
+}
+
+.confirmation__lines {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--zb-space-2);
+  max-width: 40rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.confirmation__lines li {
+  padding: var(--zb-space-2) var(--zb-space-4);
+  background: var(--zb-line);
+  color: var(--zb-ink);
+  font-weight: 500;
+}
+
+.confirmation__qty {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.confirmation__total {
+  max-width: 32ch;
+  margin: 0;
+  color: var(--zb-ink-muted);
+  font-size: var(--zb-text-lg);
+}
+
+@keyframes zb-steam {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.35;
+    transform: translateY(-3px);
+  }
+}

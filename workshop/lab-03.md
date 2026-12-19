@@ -26,10 +26,10 @@ Every automation can also be run on demand with its ▶ (play) button.
 2. Describe it:
 
    ```text
-   Every Monday at 9:00, review the open issues in my genius-todo repository that were created in the last week. Produce a summary table ranked by severity and priority, with a one-line suggested next step for each. Do not change, label or close any issues.
+   Every Monday at 9:00, review the open issues in my zava-brew repository that were created in the last week. Produce a summary table ranked by severity and priority, with a one-line suggested next step for each. Do not change, label or close any issues.
    ```
 
-3. Check the form Copilot fills in: project `genius-todo`, **Autopilot** mode, the **Auto** model and a weekly schedule. Keep it **Personal** and **Local** for now.
+3. Check the form Copilot fills in: project `zava-brew`, **Autopilot** mode, the **Auto** model and a weekly schedule. Keep it **Personal** and **Local** for now.
 4. Create it, then select ▶ to run it immediately.
 
 ## Step 2 — Inspect the run
@@ -54,7 +54,7 @@ Pick one from this list and create it the same way.
 | **Daily stand-up notes** | Weekdays 8:45 | Summarises yesterday's sessions, merged PRs and open reviews — `/chronicle standup` does this on demand |
 | **Accessibility audit** | Weekly | Checks the todo app for missing labels, contrast and keyboard traps, and files an issue for each finding |
 | **CI failure fixer** | Daily | Finds pull requests with failing checks and runs `/pr-fix-checks` on them |
-| **Dependency updates** | Weekly | Updates npm packages in `app/`, runs all tests, and opens one PR only if everything passes |
+| **Dependency updates** | Weekly | Updates npm packages in `src/client/`, runs all tests, and opens one PR only if everything passes |
 | **Stale issue sweep** | Monthly | Lists issues with no activity for 60 days and suggests closing or re-scoping each |
 | **Release notes** | Before each release | Drafts release notes from pull requests merged since the last tag |
 | **Flaky test hunter** | Nightly | Runs the Playwright suite several times and reports tests that pass and fail inconsistently |
@@ -76,7 +76,7 @@ The stage is stored as a **label**, so the board survives restarts and anyone lo
 
 ### 4.1 Seed a backlog
 
-In a new session in `genius-todo`, ask Copilot to file some work:
+In a new session in `zava-brew`, ask Copilot to file some work:
 
 ```text
 Create four GitHub issues in this repository, each with a short description and acceptance criteria:
@@ -94,7 +94,7 @@ Create four GitHub issues in this repository, each with a short description and 
    Run npm install in .github/extensions/software-factory
    ```
 
-2. Start a **new session** in `genius-todo` so the extension loads, then ask:
+2. Start a **new session** in `zava-brew` so the extension loads, then ask:
 
    ```text
    Open the Software Factory canvas

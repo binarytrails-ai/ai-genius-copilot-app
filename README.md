@@ -1,6 +1,6 @@
 # From Natural Language to Real Action with the GitHub Copilot App
 
-A Microsoft AI Genius hands-on workshop. In three labs you use the **GitHub Copilot app** to grow **Genius Todo**, a small React + TypeScript app, from a basic list into something smarter: natural-language quick add, a Focus board built by several agents, and automations that handle the busywork.
+A Microsoft AI Genius hands-on workshop. In three labs you use the **GitHub Copilot app** to grow **Zava Brew**, a small React + TypeScript self-order coffee kiosk and barista board, with plans, tests, several agents working in parallel, and automations that handle the busywork.
 
 ## Start the workshop
 
@@ -12,9 +12,11 @@ Participants create their own copy with **Use this template** (tick **Include al
 ## Repository structure
 
 ```
-├── app/                 # Zava Brew kiosk (/) and barista board (/board): React + Vite + TypeScript
-├── server/              # Zava Brew API: Hono on Node 24 with node:sqlite
-├── shared/              # Types and pure logic shared by app/ and server/
+├── src/
+│   ├── client/          # Zava Brew kiosk (/) and barista board (/board): React + Vite + TypeScript
+│   ├── api/             # Zava Brew API: Hono on Node 24 with node:sqlite
+│   └── shared/          # Types and pure logic shared by client/ and api/
+├── aspire-apphost/      # Optional Aspire AppHost (TypeScript) that runs src/client/ and src/api/ together
 ├── workshop/            # Lab content (markdown, rendered by the site)
 │   ├── README.md        # Workshop overview
 │   ├── 00-prereqs.md
@@ -27,7 +29,6 @@ Participants create their own copy with **Use this template** (tick **Include al
 │   ├── workflows/ci.yml       # Typecheck, test and build the workspaces on every PR
 │   ├── workflows/deploy.yml   # Publish docs/ to GitHub Pages (this repo only)
 │   ├── instructions/          # Authoring rules for workshop/ and docs/
-│   ├── extensions/software-factory/  # Copilot app canvas used in Lab 3 (issue triage → PR board)
 │   └── ISSUE_TEMPLATE/        # Feature request template used in the labs
 └── LICENSE
 ```
@@ -41,11 +42,23 @@ You need Node 24 or later (see `.nvmrc`). Run everything from the repository roo
 ```bash
 npm install
 npm run dev        # API on http://localhost:3000, kiosk on http://localhost:5173 (proxies /api)
-npm test           # Vitest across shared/, server/ and app/
+npm test           # Vitest across src/shared/, src/api/ and src/client/
 npm run typecheck
 npm run build
-npm run db:reset   # Delete and re-create the local SQLite database in server/data/
+npm run db:reset   # Delete and re-create the local SQLite database in src/api/data/
 ```
+
+### Run it with Aspire (optional)
+
+[Aspire](https://aspire.dev) runs the API and the kiosk together and gives you a dashboard with their status, logs and health. The AppHost is TypeScript (`aspire-apphost/apphost.mts`), so you don't need .NET.
+
+```bash
+npm install -g @microsoft/aspire-cli   # once
+npm install                            # once, at the repository root
+npm run aspire:start                   # or: aspire start
+```
+
+The terminal prints the dashboard link. Aspire picks the ports, so open the kiosk from the `web` resource in the dashboard. The `sqlite-sqliteweb` resource opens a browser view of the database (`src/api/data/zava-brew.db`, the same file `npm run dev` uses). It runs in a container, so it needs Docker or Podman. Stop it with Ctrl+C (or `aspire stop` if you used `aspire start`). Stop any `npm run dev` first: Vite won't run two dev servers for the same project.
 
 ## Run the workshop site locally
 

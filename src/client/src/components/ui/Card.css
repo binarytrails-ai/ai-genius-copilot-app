@@ -1,0 +1,24 @@
+.zb-card {
+  container-type: inline-size;
+  background: var(--zb-surface);
+  box-shadow: var(--zb-shadow-sm);
+  padding: var(--zb-space-4);
+}
+
+.zb-card--interactive {
+  transition: box-shadow var(--zb-duration-fast) var(--zb-ease-out);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition-property: box-shadow, translate;
+  }
+}
+
+@media (hover: hover) {
+  .zb-card--interactive:hover {
+    box-shadow: var(--zb-shadow-md);
+
+    @media (prefers-reduced-motion: no-preference) {
+      translate: 0 -2px;
+    }
+  }
+}

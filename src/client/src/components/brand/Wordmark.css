@@ -1,0 +1,41 @@
+.zb-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--zb-space-2);
+}
+
+.zb-wordmark__mark {
+  width: 40px;
+  height: 40px;
+}
+
+.zb-wordmark__text {
+  font-family: var(--zb-font-display);
+  font-stretch: var(--zb-display-stretch);
+  font-size: var(--zb-text-lg);
+  font-weight: var(--zb-display-weight);
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.zb-wordmark__text em {
+  font-style: normal;
+  font-weight: 400;
+}
+
+.zb-wordmark--lg .zb-wordmark__mark {
+  width: 56px;
+  height: 56px;
+}
+
+.zb-wordmark--lg .zb-wordmark__text {
+  font-size: var(--zb-text-xl);
+}
+
+.zb-wordmark--ink {
+  color: var(--zb-ink);
+}
+
+.zb-wordmark--light {
+  color: var(--zb-surface);
+}

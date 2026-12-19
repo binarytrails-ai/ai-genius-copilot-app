@@ -13,7 +13,7 @@ In Lab 1 you guided Copilot step by step. Now you'll set it up to work well on i
 You need the result of Lab 1 (natural-language quick add merged into `main`).
 
 > [!TIP]
-> **Didn't finish Lab 1?** Your copy includes a `lab-02-start` branch with Lab 1 already done. In a session in your project, send: *"Check out the lab-02-start branch, install dependencies in app/ and run the tests."* Then work from that branch.
+> **Didn't finish Lab 1?** Your copy includes a `lab-02-start` branch with Lab 1 already done. In a session in your project, send: *"Check out the lab-02-start branch, install dependencies in src/client/ and run the tests."* Then work from that branch.
 
 ## Step 1 — Generate project instructions with `/init`
 
@@ -22,7 +22,7 @@ Instructions are read by every session before it starts work, so you stop repeat
 Start a new session in your project and run:
 
 ```text
-/init create concise rules for this React + TypeScript todo app in app/: how it is structured, how to run and test it, and our conventions
+/init create concise rules for this React + TypeScript todo app in src/client/: how it is structured, how to run and test it, and our conventions
 ```
 
 > [!NOTE]
@@ -35,7 +35,7 @@ Open the file it creates (in the **Changes** tab) and trim anything vague or wro
 Repository-wide rules belong in `.github/copilot-instructions.md`. Rules that only apply to some files go in path-specific instruction files. Ask Copilot:
 
 ```text
-Create .github/instructions/react.instructions.md that applies only to app/src/**/*.tsx. Rules: function components and hooks only; keep state logic in pure functions in app/src/*.ts, not in components; every interactive element needs an accessible name; no inline styles.
+Create .github/instructions/react.instructions.md that applies only to src/client/src/**/*.tsx. Rules: function components and hooks only; keep state logic in pure functions in src/client/src/*.ts, not in components; every interactive element needs an accessible name; no inline styles.
 ```
 
 > [!TIP]
@@ -47,7 +47,7 @@ Instructions say *what good looks like*; tests prove it. Add end-to-end tests wi
 
 ```text
 Add Playwright end-to-end tests for the todo app:
-- put them in app/e2e, with an npm script "test:e2e" that starts the dev server and runs Chromium only
+- put them in src/client/e2e, with an npm script "test:e2e" that starts the dev server and runs Chromium only
 - cover adding, completing, filtering and deleting a task, and the natural-language quick add
 - add a job to .github/workflows/ci.yml that installs the Chromium browser and runs test:e2e
 Then run both npm test and npm run test:e2e and fix anything that fails.
@@ -58,7 +58,7 @@ Now make it a rule. Add this to `.github/copilot-instructions.md` (ask Copilot, 
 ```text
 ## Definition of done
 - Every change ships with tests: unit tests for logic, Playwright tests for user-facing flows.
-- `npm run typecheck`, `npm test` and `npm run test:e2e` in app/ must all pass before opening a pull request.
+- `npm run typecheck`, `npm test` and `npm run test:e2e` in src/client/ must all pass before opening a pull request.
 - Do not add new dependencies without asking first.
 ```
 

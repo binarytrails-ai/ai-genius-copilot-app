@@ -1,18 +1,18 @@
 ---
 name: zava-brew-design
-description: Visual design system for the Zava Brew coffee kiosk and barista board. Use for any UI, layout, styling, colour, typography, illustration, icon or animation work in app/, including new components, screens, loading/empty/error states and visual polish.
+description: Visual design system for the Zava Brew coffee kiosk and barista board. Use for any UI, layout, styling, colour, typography, illustration, icon or animation work in src/client/, including new components, screens, loading/empty/error states and visual polish.
 ---
 
 # Zava Brew design system
 
-The kiosk should feel like a **warm, modern neighbourhood café**: cream paper, espresso ink, a terracotta accent, generous space and friendly illustrations. It runs on a large touch screen in a busy shop, so clarity beats decoration.
+The kiosk should feel **calm, crisp and modern**: cool off-white surfaces, slate ink, one deep blue accent, square corners, generous space and friendly illustrations. It runs on a large touch screen in a busy shop, so clarity beats decoration.
 
-Exact token values are in [references/tokens.md](references/tokens.md). Use the tokens; never hard-code a colour, radius or shadow in a component.
+Exact token values are in [references/tokens.md](references/tokens.md). Use the tokens; never hard-code a colour or shadow in a component, and never round a corner.
 
 ## Principles
 
 1. **Food first.** Menu cards lead with the illustration and the drink name. The price is clear but secondary.
-2. **One accent.** Terracotta marks the primary action on screen (Add, Place order). Everything else is espresso on cream.
+2. **One accent.** Blue (`--zb-accent-strong`) marks the primary action on screen (Add, Place order). Everything else is ink on cool neutrals.
 3. **Touch sized.** Hit targets are at least 44×44 px, ideally 56 px for kiosk buttons. Leave 8 px or more between adjacent targets.
 4. **Calm motion.** Motion confirms an action (item added, order placed); it never loops for attention.
 5. **Offline by default.** No remote assets of any kind.
@@ -25,12 +25,13 @@ Exact token values are in [references/tokens.md](references/tokens.md). Use the 
 
 ## Typography
 
-- Headings use **Fraunces** (a soft serif); body and UI text use **Inter**. Both load from `@fontsource/*` packages imported in `app/src/main.tsx`, never from Google Fonts.
+- Headings, the wordmark, totals and order numbers use **Archivo** (a crisp grotesque) at `--zb-display-weight` (700) and `--zb-display-stretch` (112%, slightly wide, using its width axis). Body and UI text use **Inter**. Both load from `@fontsource*` packages imported in `src/client/src/main.tsx` (`@fontsource-variable/archivo/wdth.css`, `@fontsource/inter`), never from Google Fonts.
+- Don't bring back soft or warm display serifs such as Fraunces: they fight the square, cool look.
 - Use the type scale in the tokens file. Prices use `font-variant-numeric: tabular-nums` so columns line up.
 
 ## Illustration and icons
 
-- Each menu item has a simple **inline SVG illustration** (cup, glass, pastry) in `app/src/illustrations/`, drawn with the palette tokens and `currentColor` where practical.
+- Each menu item has a simple **inline SVG illustration** (cup, glass, pastry) in `src/client/src/illustrations/`, drawn with the palette tokens and `currentColor` where practical.
 - Use a flat style: two or three fills, no gradients, rounded line caps.
 - UI icons (plus, minus, cart, close) are small inline SVG components with `aria-hidden="true"`. The control that contains them carries the accessible name; icon-only buttons need an `aria-label`.
 - Icons need at least 3:1 contrast against their background.
@@ -38,13 +39,13 @@ Exact token values are in [references/tokens.md](references/tokens.md). Use the 
 
 ## Components
 
-Build these once in `app/src/components/ui/` and reuse them:
+Build these once in `src/client/src/components/ui/` and reuse them:
 
 | Component | Notes |
 |---|---|
-| `Button` | Variants `primary` (terracotta), `secondary` (espresso outline) and `ghost`. Visible `:focus-visible` ring using `--zb-focus`. |
-| `Card` | Cream-raised surface, `--zb-radius-lg`, `--zb-shadow-sm`; lifts to `--zb-shadow-md` on hover only on devices with `(hover: hover)`. |
-| `Chip` | Dietary and attribute tags (V, GF, DF, Oat). Sage background for dietary tags. |
+| `Button` | Square. Variants `primary` (blue), `secondary` (ink outline) and `ghost`. Visible `:focus-visible` ring using `--zb-focus`. |
+| `Card` | `--zb-surface`, square corners, `--zb-shadow-sm`; lifts to `--zb-shadow-md` on hover only on devices with `(hover: hover)`. |
+| `Chip` | Dietary and attribute tags (V, GF, DF, Oat). Square; sage tint for dietary tags. |
 | `QuantityStepper` | A − / count / + group. The count is announced to screen readers through an `aria-live="polite"` region. |
 
 ## States
@@ -79,14 +80,15 @@ Every data-driven view designs all four states: **loading** (skeleton cards, not
 
 ## Avoid
 
+- Warm palettes (cream, browns, terracotta) and rounded or pill-shaped corners: the look is cool and square.
 - The generic AI-app look: purple or blue gradients, glassmorphism, neon glows, oversized drop shadows.
-- Pure black (`#000`) text or pure white (`#fff`) backgrounds. Use espresso and cream.
+- Pure black (`#000`) text or pure white (`#fff`) backgrounds. Use `--zb-ink` and `--zb-bg` / `--zb-surface`.
 - Centred walls of text, tiny grey labels, and placeholder Lorem ipsum.
 - Libraries for things CSS can do (animation libraries, CSS-in-JS runtimes, icon fonts).
 
 ## Before you finish
 
-- [ ] Only tokens are used (no stray hex values in components)
+- [ ] Only tokens are used (no stray hex values in components), and no `border-radius` anywhere
 - [ ] Keyboard-only walkthrough works, and focus is always visible
 - [ ] Text contrast is AA or better against its actual background
 - [ ] The view looks right at 1280 px and at 768 px wide

@@ -5,23 +5,29 @@
   "type": "module",
   "description": "Zava Brew: a self-order coffee kiosk and barista board",
   "workspaces": [
-    "shared",
-    "server",
-    "app"
+    "src/shared",
+    "src/api",
+    "src/client"
   ],
   "engines": {
     "node": ">=24"
   },
   "scripts": {
-    "dev": "concurrently --kill-others-on-fail --names api,web --prefix-colors yellow,cyan \"npm:dev -w server\" \"npm:dev -w app\"",
-    "start": "npm run start -w server",
+    "dev": "concurrently --kill-others-on-fail --names api,web --prefix-colors yellow,cyan \"npm:dev -w src/api\" \"npm:dev -w src/client\"",
+    "start": "npm run start -w src/api",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
     "typecheck": "npm run typecheck --workspaces",
     "build": "npm run build --workspaces",
-    "db:reset": "npm run db:reset -w server"
+    "db:reset": "npm run db:reset -w src/api",
+    "aspire:start": "npm --prefix aspire-apphost run aspire:start",
+    "aspire:build": "npm --prefix aspire-apphost run aspire:build",
+    "aspire:dev": "npm --prefix aspire-apphost run aspire:dev"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@types/node": "^24.0.0",
     "concurrently": "^10.1.0",
     "typescript": "^7.0.2",

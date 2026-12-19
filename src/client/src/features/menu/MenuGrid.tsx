@@ -1,0 +1,186 @@
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
+import { MENU_CATEGORIES, type MenuCategory, type MenuItem, type MenuResponse } from '@zava-brew/shared';
+import { fetchMenu } from '../../api/menu';
+import { CupMark } from '../../components/brand/CupMark';
+import { ColdGlyph, CoffeeGlyph, PlusIcon, TeaGlyph } from '../../components/icons';
+import { Button } from '../../components/ui/Button';
+import { Card } from '../../components/ui/Card';
+import { Price } from '../../components/ui/Price';
+import { CoffeeIllustration, illustrationFor } from '../../illustrations';
+import './MenuGrid.css';
+
+const CATEGORY_NAMES: Record<MenuCategory, string> = {
+  coffee: 'Coffee',
+  tea: 'Tea & hot choc',
+  cold: 'Iced drinks',
+};
+
+const CATEGORY_GLYPHS: Record<MenuCategory, typeof CoffeeGlyph> = {
+  coffee: CoffeeGlyph,
+  tea: TeaGlyph,
+  cold: ColdGlyph,
+};
+
+type State =
+  | { status: 'loading' }
+  | { status: 'error' }
+  | { status: 'ready'; menu: MenuResponse };
+
+export interface MenuGridProps {
+  onAdd?: (item: MenuItem) => void;
+}
+
+export function MenuGrid({ onAdd }: MenuGridProps) {
+  const [state, setState] = useState<State>({ status: 'loading' });
+  const [active, setActive] = useState<MenuCategory | null>(null);
+  const tabRefs = useRef<Partial<Record<MenuCategory, HTMLButtonElement | null>>>({});
+
+  const load = useCallback((signal?: AbortSignal) => {
+    setState({ status: 'loading' });
+    fetchMenu(signal).then(
+      (menu) => setState({ status: 'ready', menu }),
+      () => {
+        if (!signal?.aborted) setState({ status: 'error' });
+      },
+    );
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    load(controller.signal);
+    return () => controller.abort();
+  }, [load]);
+
+  if (state.status === 'loading') {
+    return (
+      <div className="menu-grid" aria-busy="true">
+        <p className="menu-grid__sr" role="status">
+          Getting the menu ready…
+        </p>
+        <ul className="menu-grid__items" aria-hidden="true">
+          {Array.from({ length: 6 }, (_, i) => (
+            <li key={i} className="menu-skeleton">
+              <span className="menu-skeleton__art" />
+              <span className="menu-skeleton__line menu-skeleton__line--title" />
+              <span className="menu-skeleton__line" />
+              <span className="menu-skeleton__footer">
+                <span className="menu-skeleton__line menu-skeleton__line--price" />
+                <span className="menu-skeleton__pill" />
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
+  if (state.status === 'error') {
+    return (
+      <div className="menu-grid__message" role="alert">
+        <CupMark className="menu-grid__message-art" />
+        <h2>Hmm, the menu’s not showing up</h2>
+        <p>Give it another go, or come and order at the counter. We’re happy to help.</p>
+        <Button variant="primary" onClick={() => load()}>
+          Try again
+        </Button>
+      </div>
+    );
+  }
+
+  const categories = MENU_CATEGORIES.filter((c) => (state.menu[c]?.length ?? 0) > 0);
+  if (categories.length === 0) {
+    return (
+      <div className="menu-grid__message">
+        <CoffeeIllustration className="menu-grid__message-art" />
+        <h2>The menu’s having a little break</h2>
+        <p>Come and order at the counter for now. We’ll sort you out.</p>
+      </div>
+    );
+  }
+
+  const current = active && categories.includes(active) ? active : categories[0]!;
+  const items = state.menu[current] ?? [];
+
+  const onKeyDown = (event: KeyboardEvent) => {
+    const index = categories.indexOf(current);
+    let next: number;
+    switch (event.key) {
+      case 'ArrowRight':
+        next = (index + 1) % categories.length;
+        break;
+      case 'ArrowLeft':
+        next = (index - 1 + categories.length) % categories.length;
+        break;
+      case 'Home':
+        next = 0;
+        break;
+      case 'End':
+        next = categories.length - 1;
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+    const target = categories[next]!;
+    setActive(target);
+    tabRefs.current[target]?.focus();
+  };
+
+  return (
+    <div className="menu-grid">
+      <div role="tablist" aria-label="Menu categories" className="menu-grid__tabs" onKeyDown={onKeyDown}>
+        {categories.map((category) => {
+          const Glyph = CATEGORY_GLYPHS[category];
+          return (
+          <button
+            key={category}
+            ref={(el) => {
+              tabRefs.current[category] = el;
+            }}
+            role="tab"
+            type="button"
+            id={`tab-${category}`}
+            aria-selected={category === current}
+            aria-controls="menu-panel"
+            tabIndex={category === current ? 0 : -1}
+            className="menu-grid__tab"
+            onClick={() => setActive(category)}
+          >
+            <Glyph className="menu-grid__tab-glyph" />
+            {CATEGORY_NAMES[category]}
+          </button>
+          );
+        })}
+      </div>
+
+      <div role="tabpanel" id="menu-panel" aria-labelledby={`tab-${current}`} tabIndex={0}>
+        <ul className="menu-grid__items" key={current}>
+          {items.map((item, index) => {
+            const Illustration = illustrationFor(item);
+            return (
+              <Card
+                as="li"
+                interactive
+                key={item.id}
+                className={`menu-card menu-card--${item.category}`}
+                style={{ '--i': index } as CSSProperties}
+              >
+                <div className="menu-card__art">
+                  <Illustration />
+                </div>
+                <h3 className="menu-card__name">{item.name}</h3>
+                {item.description && <p className="menu-card__desc">{item.description}</p>}
+                <footer className="menu-card__footer">
+                  <Price cents={item.priceCents} className="menu-card__price" />
+                  <Button variant="primary" icon={<PlusIcon />} aria-label={`Add ${item.name}`} onClick={() => onAdd?.(item)}>
+                    Add
+                  </Button>
+                </footer>
+              </Card>
+            );
+          })}
+        </ul>
+      </div>
+    </div>
+  );
+}

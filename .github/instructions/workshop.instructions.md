@@ -4,7 +4,7 @@ applyTo: "workshop/**,docs/**,README.md"
 
 # Workshop authoring guidelines
 
-These rules apply to the workshop site (`docs/`) and lab content (`workshop/`), not to the todo app in `app/`.
+These rules apply to the workshop site (`docs/`) and lab content (`workshop/`), not to the todo app in `src/client/`.
 
 ## Agent notes
 

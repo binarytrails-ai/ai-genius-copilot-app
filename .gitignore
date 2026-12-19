@@ -54,4 +54,12 @@ target/
 *.tsbuildinfo
 
 # Zava Brew local database
-server/data/
+src/api/data/
+
+# Playwright output
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Aspire local state
+.aspire/

@@ -41,10 +41,10 @@ In the prompt box, type `#` to reference an issue, `@` to reference a file and `
 
 ## Step 0 — Get to know the codebase
 
-Start a session in your `genius-todo` project (**Interactive** mode, **Current checkout**) and send:
+Start a session in your `zava-brew` project (**Interactive** mode, **Current checkout**) and send:
 
 ```text
-Explain this repository to me in a few bullet points: what the app in app/ does, how state is managed, and how it is tested. Then install the dependencies in app/, run the tests, start the dev server and open the app in the integrated browser.
+Explain this repository to me in a few bullet points: what the app in src/client/ does, how state is managed, and how it is tested. Then install the dependencies in src/client/, run the tests, start the dev server and open the app in the integrated browser.
 ```
 
 Approve the commands as Copilot asks. Add a couple of tasks in the integrated browser to see the starting point.
@@ -93,13 +93,13 @@ Let Copilot implement the plan, approving actions as it asks. Then open the righ
 Ask for one refinement using an `@` file reference, for example:
 
 ```text
-In @app/src/parseTask.ts, add a short comment above each regular expression explaining what it matches.
+In @src/client/src/parseTask.ts, add a short comment above each regular expression explaining what it matches.
 ```
 
 ## Step 4 — Run the tests
 
 ```text
-Run the type check and the full test suite in app/. If anything fails, fix it and run them again. Then tell me which new tests you added and which edge cases they cover.
+Run the type check and the full test suite in src/client/. If anything fails, fix it and run them again. Then tell me which new tests you added and which edge cases they cover.
 ```
 
 You should see the original tests plus new parser and component tests, all passing.
