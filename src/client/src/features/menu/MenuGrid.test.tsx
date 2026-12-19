@@ -1,7 +1,7 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { MenuResponse } from '@zava-brew/shared';
-import { MenuGrid } from './MenuGrid';
+import { ADDED_FEEDBACK_MS, MenuGrid } from './MenuGrid';
 
 const menu: MenuResponse = {
   coffee: [
@@ -73,5 +73,31 @@ describe('MenuGrid', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Add Flat white' }));
     expect(onAdd).toHaveBeenCalledWith(menu.coffee![0]);
+  });
+
+  it('confirms an Add briefly without changing the button name', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+      mockFetch(json(menu));
+      const onAdd = vi.fn();
+      render(<MenuGrid onAdd={onAdd} />);
+
+      const add = await screen.findByRole('button', { name: 'Add Flat white' });
+      expect(add).not.toHaveAttribute('data-added');
+
+      await user.click(add);
+      expect(onAdd).toHaveBeenCalledTimes(1);
+      expect(screen.getByRole('button', { name: 'Add Flat white' })).toHaveAttribute('data-added');
+
+      // A second tap still adds, and restarts the confirmation.
+      await user.click(add);
+      expect(onAdd).toHaveBeenCalledTimes(2);
+
+      act(() => vi.advanceTimersByTime(ADDED_FEEDBACK_MS));
+      expect(screen.getByRole('button', { name: 'Add Flat white' })).not.toHaveAttribute('data-added');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

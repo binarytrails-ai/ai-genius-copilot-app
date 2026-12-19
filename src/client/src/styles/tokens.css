@@ -26,6 +26,13 @@
   --zb-sky-tint: color-mix(in srgb, var(--zb-sky) 30%, var(--zb-bg));
   --zb-header-band: color-mix(in srgb, var(--zb-line) 45%, var(--zb-bg));
   --zb-scrim: color-mix(in srgb, var(--zb-ink) 45%, transparent);
+  --zb-tab-track: #F0F1F3;
+  --zb-soft-panel: color-mix(in srgb, var(--zb-line) 35%, var(--zb-surface));
+
+  /* Menu art backgrounds: soft, per category */
+  --zb-art-coffee: #F0F1F2;
+  --zb-art-tea: color-mix(in srgb, var(--zb-sage) 18%, var(--zb-surface));
+  --zb-art-cold: color-mix(in srgb, var(--zb-sky) 22%, var(--zb-surface));
 
   /* Typography */
   --zb-font-display: "Archivo Variable", "Inter", system-ui, sans-serif;
@@ -38,6 +45,12 @@
   --zb-text-lg: 1.375rem;
   --zb-text-xl: 1.875rem;
   --zb-text-2xl: 2.5rem;
+  /* Kiosk menu scale: page heading, section heading, card title, body, card description */
+  --zb-text-heading: 2rem;
+  --zb-text-section: 1.5rem;
+  --zb-text-title: 1.125rem;
+  --zb-text-body: 1rem;
+  --zb-text-desc: 0.875rem;
 
   /* Spacing (8px scale) */
   --zb-space-1: 0.25rem;
@@ -63,8 +76,8 @@
   --zb-target-kiosk: 56px;
 
   /* Layout */
-  --zb-cart-width: 360px;
-  --zb-content-max: 1440px;
+  --zb-cart-width: 340px;
+  --zb-content-max: 1360px;
 }
 
 @keyframes zb-rise {

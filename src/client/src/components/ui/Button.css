@@ -29,6 +29,14 @@
   height: 1.25em;
 }
 
+/* Compact: card actions. Still meets the 44 px minimum target. */
+.zb-button--sm {
+  min-height: var(--zb-target-min);
+  min-width: var(--zb-target-min);
+  padding-inline: var(--zb-space-4);
+  font-size: var(--zb-text-sm);
+}
+
 .zb-button--lg {
   min-height: var(--zb-target-kiosk);
   padding-inline: var(--zb-space-8);
@@ -72,6 +80,18 @@
   background: var(--zb-line);
   border-color: transparent;
   color: var(--zb-ink-muted);
+}
+
+/* Forced colours drop backgrounds, so give a disabled button a visible edge there. */
+@media (forced-colors: active) {
+  .zb-button {
+    border-color: ButtonText;
+  }
+
+  .zb-button:disabled {
+    border-color: GrayText;
+    color: GrayText;
+  }
 }
 
 .zb-button:active:not(:disabled) {
