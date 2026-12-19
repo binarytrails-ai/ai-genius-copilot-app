@@ -6,6 +6,7 @@ export function CupMark(props: SVGProps<SVGSVGElement>) {
     <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false" {...props}>
       <path
         d="M17 6c-2 2.5 2 4.5 0 7M24 5c-2 2.5 2 4.5 0 7M31 6c-2 2.5 2 4.5 0 7"
+        className="zb-steam"
         fill="none"
         strokeWidth="2.5"
         strokeLinecap="round"
