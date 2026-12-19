@@ -54,6 +54,13 @@ Then open http://localhost:8000/docs/.
 
 The site deploys to GitHub Pages on every push to `main` that changes `docs/` or `workshop/`. In the repository settings, set **Pages → Source** to **GitHub Actions**, and tick **Template repository** under **General** so participants can use **Use this template**.
 
+## Copilot customisations
+
+Agents working on this repository pick these up automatically:
+
+- `.github/copilot-instructions.md`: project conventions and commands
+- `.github/skills/`: `zava-brew-design`, `api-conventions` and `testing` (project skills), plus vendored copies of [`impeccable`](https://impeccable.style) and [`modern-web-guidance`](https://developer.chrome.com/docs/modern-web-guidance) (Apache-2.0)
+
 ## License
 
 This project is licensed under the terms of the MIT open source license. See [LICENSE](./LICENSE) for the full terms.
