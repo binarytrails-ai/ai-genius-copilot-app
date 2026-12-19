@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
+import { memo, useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { MENU_CATEGORIES, type MenuCategory, type MenuItem, type MenuResponse } from '@zava-brew/shared';
 import { fetchMenu } from '../../api/menu';
 import { CupMark } from '../../components/brand/CupMark';
@@ -30,31 +30,36 @@ export interface MenuGridProps {
   onAdd?: (item: MenuItem) => void;
 }
 
-export function MenuGrid({ onAdd }: MenuGridProps) {
+/** Memoised so cart changes in the page don't re-render every card; keep `onAdd` stable. */
+export const MenuGrid = memo(function MenuGrid({ onAdd }: MenuGridProps) {
   const [state, setState] = useState<State>({ status: 'loading' });
   const [active, setActive] = useState<MenuCategory | null>(null);
   const tabRefs = useRef<Partial<Record<MenuCategory, HTMLButtonElement | null>>>({});
 
-  const load = useCallback((signal?: AbortSignal) => {
+  const request = useRef<AbortController | null>(null);
+
+  // Each load (first or retry) cancels the one before it, and unmounting cancels the last.
+  const load = useCallback(() => {
+    request.current?.abort();
+    const { signal } = (request.current = new AbortController());
     setState({ status: 'loading' });
     fetchMenu(signal).then(
       (menu) => setState({ status: 'ready', menu }),
       () => {
-        if (!signal?.aborted) setState({ status: 'error' });
+        if (!signal.aborted) setState({ status: 'error' });
       },
     );
   }, []);
 
   useEffect(() => {
-    const controller = new AbortController();
-    load(controller.signal);
-    return () => controller.abort();
+    load();
+    return () => request.current?.abort();
   }, [load]);
 
   if (state.status === 'loading') {
     return (
       <div className="menu-grid" aria-busy="true">
-        <p className="menu-grid__sr" role="status">
+        <p className="visually-hidden" role="status">
           Getting the menu ready…
         </p>
         <ul className="menu-grid__items" aria-hidden="true">
@@ -80,7 +85,7 @@ export function MenuGrid({ onAdd }: MenuGridProps) {
         <CupMark className="menu-grid__message-art" />
         <h2>Hmm, the menu’s not showing up</h2>
         <p>Give it another go, or come and order at the counter. We’re happy to help.</p>
-        <Button variant="primary" onClick={() => load()}>
+        <Button variant="primary" onClick={load}>
           Try again
         </Button>
       </div>
@@ -132,23 +137,23 @@ export function MenuGrid({ onAdd }: MenuGridProps) {
         {categories.map((category) => {
           const Glyph = CATEGORY_GLYPHS[category];
           return (
-          <button
-            key={category}
-            ref={(el) => {
-              tabRefs.current[category] = el;
-            }}
-            role="tab"
-            type="button"
-            id={`tab-${category}`}
-            aria-selected={category === current}
-            aria-controls="menu-panel"
-            tabIndex={category === current ? 0 : -1}
-            className="menu-grid__tab"
-            onClick={() => setActive(category)}
-          >
-            <Glyph className="menu-grid__tab-glyph" />
-            {CATEGORY_NAMES[category]}
-          </button>
+            <button
+              key={category}
+              ref={(el) => {
+                tabRefs.current[category] = el;
+              }}
+              role="tab"
+              type="button"
+              id={`tab-${category}`}
+              aria-selected={category === current}
+              aria-controls="menu-panel"
+              tabIndex={category === current ? 0 : -1}
+              className="menu-grid__tab"
+              onClick={() => setActive(category)}
+            >
+              <Glyph className="menu-grid__tab-glyph" />
+              {CATEGORY_NAMES[category]}
+            </button>
           );
         })}
       </div>
@@ -183,4 +188,4 @@ export function MenuGrid({ onAdd }: MenuGridProps) {
       </div>
     </div>
   );
-}
+});

@@ -51,13 +51,10 @@
   font-size: var(--zb-text-lg);
 }
 
+/* The coffee cup is ink-filled; swap its palette so it reads on the dark ink board. */
 .board__empty-art {
   width: 128px;
   height: 128px;
-}
-
-/* The coffee cup is ink-filled; swap its palette so it reads on the dark ink board. */
-.board__empty-art {
   --zb-illo-ink: var(--zb-line);
   --zb-illo-line: var(--zb-board-muted);
 }

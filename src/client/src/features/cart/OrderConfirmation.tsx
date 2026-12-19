@@ -8,11 +8,11 @@ import './OrderConfirmation.css';
 export interface OrderConfirmationProps {
   order: CreateOrderResponse;
   /** What was ordered, for a short summary. */
-  lines?: Cart;
+  lines: Cart;
   onReset: () => void;
 }
 
-export function OrderConfirmation({ order, lines = [], onReset }: OrderConfirmationProps) {
+export function OrderConfirmation({ order, lines, onReset }: OrderConfirmationProps) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => heading.current?.focus(), []);
 

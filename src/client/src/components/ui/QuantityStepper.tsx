@@ -1,3 +1,4 @@
+import { MAX_LINE_QUANTITY } from '@zava-brew/shared';
 import { MinusIcon, PlusIcon } from '../icons';
 import './QuantityStepper.css';
 
@@ -10,7 +11,7 @@ export interface QuantityStepperProps {
   max?: number;
 }
 
-export function QuantityStepper({ itemName, value, onChange, min = 0, max = 20 }: QuantityStepperProps) {
+export function QuantityStepper({ itemName, value, onChange, min = 0, max = MAX_LINE_QUANTITY }: QuantityStepperProps) {
   const canDecrease = value > min;
   const canIncrease = value < max;
 

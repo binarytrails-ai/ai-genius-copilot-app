@@ -8,18 +8,16 @@ import { QuantityStepper } from '../../components/ui/QuantityStepper';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { LoyaltySlot } from '../loyalty';
 import { placeOrder } from './placeOrder';
-import type { CartState } from './useCart';
+import { itemsLabel, type CartState } from './useCart';
 import './CartRail.css';
 
 /** Below this width the cart becomes a summary bar that opens a bottom sheet. Matches Kiosk.css. */
-export const COMPACT_CART_QUERY = '(max-width: 899.98px)';
+const COMPACT_CART_QUERY = '(max-width: 899.98px)';
 
 export interface CartRailProps {
   cartState: CartState;
   onPlaced: (order: CreateOrderResponse) => void;
 }
-
-const itemsLabel = (count: number) => `${count} ${count === 1 ? 'item' : 'items'}`;
 
 /** A small count that pops once when it changes (the key remounts it, replaying @starting-style). */
 function CountBadge({ count }: { count: number }) {
@@ -70,17 +68,6 @@ export function CartRail({ cartState, onPlaced }: CartRailProps) {
     };
   }, [compact]);
 
-  if (!compact) {
-    return (
-      <aside className="kiosk__cart" aria-label="Your order">
-        <Announcer text={announcement} />
-        <div className="kiosk__cart-inner">
-          <CartPanel cartState={cartState} onPlaced={onPlaced} headingLevel={2} />
-        </div>
-      </aside>
-    );
-  }
-
   const openSheet = () => {
     sheet.current?.showModal();
     setSheetOpen(true);
@@ -89,39 +76,42 @@ export function CartRail({ cartState, onPlaced }: CartRailProps) {
   return (
     <aside className="kiosk__cart" aria-label="Your order">
       {/* The page is inert while the sheet is open, so announce from whichever part is live. */}
-      {!sheetOpen && <Announcer text={announcement} />}
-      <div className="cart-bar">
-        <p className="cart-bar__summary">
-          <span className="cart-bar__icon">
-            <CartIcon />
-            <CountBadge count={count} />
-          </span>
-          <span className="cart-bar__text">
-            <span className="cart-bar__label">{count === 0 ? 'Nothing in your order yet' : itemsLabel(count)}</span>
-            {count > 0 && <Price cents={cartTotalCents(cart)} className="cart-bar__total" />}
-          </span>
-        </p>
-        <Button variant="primary" size="lg" aria-haspopup="dialog" onClick={openSheet}>
-          View order
-        </Button>
-      </div>
-
-      <dialog
-        ref={sheet}
-        className="cart-sheet"
-        aria-labelledby="cart-sheet-heading"
-        {...({ closedby: 'any' } as object)}
-      >
-        {sheetOpen && <Announcer text={announcement} />}
-        <span className="cart-sheet__handle" aria-hidden="true" />
-        <CartPanel
-          cartState={cartState}
-          onPlaced={onPlaced}
-          headingLevel={1}
-          headingId="cart-sheet-heading"
-          onClose={() => sheet.current?.close()}
-        />
-      </dialog>
+      {!(compact && sheetOpen) && <Announcer text={announcement} />}
+      {compact ? (
+        <>
+          <div className="cart-bar">
+            <p className="cart-bar__summary">
+              <span className="cart-bar__icon">
+                <CartIcon />
+                <CountBadge count={count} />
+              </span>
+              <span className="cart-bar__text">
+                <span className="cart-bar__label">{count === 0 ? 'Nothing in your order yet' : itemsLabel(count)}</span>
+                {count > 0 && <Price cents={cartTotalCents(cart)} className="cart-bar__total" />}
+              </span>
+            </p>
+            <Button variant="primary" size="lg" aria-haspopup="dialog" onClick={openSheet}>
+              View order
+            </Button>
+          </div>
+    
+          <dialog ref={sheet} className="cart-sheet" aria-labelledby="cart-sheet-heading" closedby="any">
+            {sheetOpen && <Announcer text={announcement} />}
+            <span className="cart-sheet__handle" aria-hidden="true" />
+            <CartPanel
+              cartState={cartState}
+              onPlaced={onPlaced}
+              headingLevel={1}
+              headingId="cart-sheet-heading"
+              onClose={() => sheet.current?.close()}
+            />
+          </dialog>
+        </>
+      ) : (
+        <div className="kiosk__cart-inner">
+          <CartPanel cartState={cartState} onPlaced={onPlaced} headingLevel={2} />
+        </div>
+      )}
     </aside>
   );
 }
@@ -147,7 +137,8 @@ function CartPanel({ cartState, onPlaced, headingLevel, headingId, onClose }: Ca
       const order = await placeOrder({ lines: cart.map(({ itemId, quantity }) => ({ itemId, quantity })) });
       onPlaced(order);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'That didn’t go through. Give it another go, or order at the counter.');
+      // placeOrder always throws an Error with customer-facing wording.
+      setError((err as Error).message);
       setPending(false);
     }
   }

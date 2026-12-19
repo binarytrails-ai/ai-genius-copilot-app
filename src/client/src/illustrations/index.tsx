@@ -1,4 +1,5 @@
 import type { CSSProperties, JSX, SVGProps } from 'react';
+import type { MenuCategory, MenuItem } from '@zava-brew/shared';
 
 type IllustrationProps = SVGProps<SVGSVGElement>;
 
@@ -26,12 +27,12 @@ function Frame({ children, ...props }: IllustrationProps) {
 export function CoffeeIllustration(props: IllustrationProps) {
   return (
     <Frame {...props}>
-      <ellipse cx="46" cy="78" rx="34" ry="6" style={fill('line')} />
+      <ellipse cx="46" cy="78" rx="34" ry="6" style={fill('surface')} />
       <path d="M20 36h52v18a22 22 0 0 1-22 22h-8a22 22 0 0 1-22-22V36Z" style={fill('ink')} />
       <path d="M72 42h4a8 8 0 0 1 0 16h-5" fill="none" strokeWidth="5" style={stroke('ink')} />
-      <ellipse cx="46" cy="36" rx="26" ry="5" style={fill('line')} />
+      <ellipse cx="46" cy="36" rx="26" ry="5" style={fill('surface')} />
       <path d="M40 35c2-3 10-3 12 0" fill="none" strokeWidth="2.5" style={stroke('ink-muted')} />
-      <path d="M38 14c-3 4 3 7 0 12M52 12c-3 4 3 7 0 12" fill="none" strokeWidth="3" style={stroke('line')} />
+      <path d="M38 14c-3 4 3 7 0 12M52 12c-3 4 3 7 0 12" fill="none" strokeWidth="3" style={stroke('ink-muted')} />
     </Frame>
   );
 }
@@ -72,9 +73,9 @@ export function FlatWhiteIllustration(props: IllustrationProps) {
   return (
     <Frame {...props}>
       <ellipse cx="46" cy="78" rx="36" ry="6" style={fill('surface')} />
-      <path d="M18 46h56v8a22 20 0 0 1-22 20H40a22 20 0 0 1-22-20v-8Z" style={fill('accent')} />
-      <path d="M74 50h3a7 7 0 0 1 0 14h-5" fill="none" strokeWidth="5" style={stroke('accent')} />
-      <ellipse cx="46" cy="46" rx="28" ry="5" style={fill('line')} />
+      <path d="M18 46h56v8a22 20 0 0 1-22 20H40a22 20 0 0 1-22-20v-8Z" style={fill('ink')} />
+      <path d="M74 50h3a7 7 0 0 1 0 14h-5" fill="none" strokeWidth="5" style={stroke('ink')} />
+      <ellipse cx="46" cy="46" rx="28" ry="5" style={fill('surface')} />
       <path d="M42 45.2c0-2.2 3.2-2.8 4-.4.8-2.4 4-1.8 4 .4 0 2-3 3.4-4 4.2-1-.8-4-2.2-4-4.2Z" style={fill('ink-muted')} />
       <path d="M40 22c-3 4 3 7 0 12M52 20c-3 4 3 7 0 12" fill="none" strokeWidth="3" style={stroke('ink-muted')} />
     </Frame>
@@ -99,9 +100,9 @@ export function CappuccinoIllustration(props: IllustrationProps) {
   return (
     <Frame {...props}>
       <ellipse cx="46" cy="78" rx="34" ry="6" style={fill('surface')} />
-      <path d="M20 40h52v14a22 22 0 0 1-22 22h-8a22 22 0 0 1-22-22V40Z" style={fill('accent')} />
-      <path d="M72 46h4a8 8 0 0 1 0 16h-5" fill="none" strokeWidth="5" style={stroke('accent')} />
-      <path d="M18 41a28 14 0 0 1 56 0Z" style={fill('line')} />
+      <path d="M20 40h52v14a22 22 0 0 1-22 22h-8a22 22 0 0 1-22-22V40Z" style={fill('ink')} />
+      <path d="M72 46h4a8 8 0 0 1 0 16h-5" fill="none" strokeWidth="5" style={stroke('ink')} />
+      <path d="M18 41a28 14 0 0 1 56 0Z" style={fill('surface')} />
       <circle cx="38" cy="34" r="1.8" style={fill('ink-muted')} />
       <circle cx="47" cy="31" r="1.8" style={fill('ink-muted')} />
       <circle cx="55" cy="35" r="1.8" style={fill('ink-muted')} />
@@ -115,9 +116,9 @@ export function LongBlackIllustration(props: IllustrationProps) {
   return (
     <Frame {...props}>
       <ellipse cx="46" cy="80" rx="32" ry="6" style={fill('surface')} />
-      <path d="M22 34h48v22a20 22 0 0 1-20 22h-8a20 22 0 0 1-20-22V34Z" style={fill('accent')} />
-      <path d="M70 40h4a8 8 0 0 1 0 16h-5" fill="none" strokeWidth="5" style={stroke('accent')} />
-      <ellipse cx="46" cy="34" rx="24" ry="5" style={fill('ink')} />
+      <path d="M22 34h48v22a20 22 0 0 1-20 22h-8a20 22 0 0 1-20-22V34Z" style={fill('ink')} />
+      <path d="M70 40h4a8 8 0 0 1 0 16h-5" fill="none" strokeWidth="5" style={stroke('ink')} />
+      <ellipse cx="46" cy="34" rx="24" ry="5" style={fill('ink-muted')} />
       <path d="M38 10c-3 4 3 7 0 12M48 8c-3 4 3 7 0 12M58 10c-3 4 3 7 0 12" fill="none" strokeWidth="3" style={stroke('ink-muted')} />
     </Frame>
   );
@@ -205,15 +206,13 @@ export function ColdBrewIllustration(props: IllustrationProps) {
   );
 }
 
-export const categoryIllustrations = {
+type IllustrationComponent = (props: IllustrationProps) => JSX.Element;
+
+const categoryIllustrations: Record<MenuCategory, IllustrationComponent> = {
   coffee: CoffeeIllustration,
   tea: TeaIllustration,
   cold: ColdIllustration,
-} as const;
-
-export type IllustratedCategory = keyof typeof categoryIllustrations;
-
-type IllustrationComponent = (props: IllustrationProps) => JSX.Element;
+};
 
 /** Art for each seeded menu item, keyed by item id. Unknown items fall back to their category art. */
 const itemIllustrations: Record<number, IllustrationComponent> = {
@@ -241,6 +240,6 @@ const itemIllustrations: Record<number, IllustrationComponent> = {
   22: IcedLatteIllustration, // Iced Chocolate
 };
 
-export function illustrationFor(item: { id: number; category: IllustratedCategory }): IllustrationComponent {
+export function illustrationFor(item: Pick<MenuItem, 'id' | 'category'>): IllustrationComponent {
   return itemIllustrations[item.id] ?? categoryIllustrations[item.category];
 }

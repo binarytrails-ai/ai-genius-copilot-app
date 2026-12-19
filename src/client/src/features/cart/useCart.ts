@@ -12,10 +12,9 @@ export interface CartState {
   clear: () => void;
 }
 
-const summary = (cart: Cart) => {
-  const count = cartCount(cart);
-  return `${count} ${count === 1 ? 'item' : 'items'} in your order, ${formatCents(cartTotalCents(cart))}.`;
-};
+export const itemsLabel = (count: number) => `${count} ${count === 1 ? 'item' : 'items'}`;
+
+const summary = (cart: Cart) => `${itemsLabel(cartCount(cart))} in your order, ${formatCents(cartTotalCents(cart))}.`;
 
 export function useCart(): CartState {
   const [state, setState] = useState<{ cart: Cart; announcement: string }>({ cart: [], announcement: '' });
