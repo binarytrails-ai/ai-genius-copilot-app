@@ -1,0 +1,15 @@
+{
+  "name": "@zava-brew/shared",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Types and pure logic shared by the Zava Brew app and server",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit",
+    "test": "vitest run"
+  }
+}

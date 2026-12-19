@@ -1,4 +1,4 @@
-import { formatCents } from '../../lib/money';
+import { formatCents } from '@zava-brew/shared';
 import './Price.css';
 
 export interface PriceProps {
