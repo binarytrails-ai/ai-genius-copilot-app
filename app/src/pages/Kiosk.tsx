@@ -1,20 +1,11 @@
-import type { CSSProperties } from 'react';
 import { Wordmark } from '../components/brand/Wordmark';
 import { CartIcon } from '../components/icons';
 import { Button } from '../components/ui/Button';
-import { Card } from '../components/ui/Card';
 import { Price } from '../components/ui/Price';
 import { LoyaltySlot } from '../features/loyalty';
+import { MenuGrid } from '../features/menu/MenuGrid';
 import { SpecialsSlot } from '../features/specials';
-import { categoryIllustrations, type IllustratedCategory } from '../illustrations';
 import './Kiosk.css';
-
-const categories: { id: IllustratedCategory; name: string; blurb: string }[] = [
-  { id: 'coffee', name: 'Coffee', blurb: 'Espresso, milk and everything between' },
-  { id: 'tea', name: 'Tea', blurb: 'Loose leaf, chai and herbal' },
-  { id: 'cold', name: 'Cold drinks', blurb: 'Iced, shaken and poured over' },
-  { id: 'food', name: 'Food', blurb: 'Pastries and toasties, baked daily' },
-];
 
 export function Kiosk() {
   return (
@@ -30,22 +21,11 @@ export function Kiosk() {
       <div className="kiosk__layout">
         <main id="menu" className="kiosk__menu" tabIndex={-1} aria-labelledby="menu-heading">
           <h1 id="menu-heading">What can we make you?</h1>
-          <p className="kiosk__lede">Pick a category to start your order.</p>
+          <p className="kiosk__lede">Pick a category, then tap Add.</p>
 
           <SpecialsSlot />
 
-          <ul className="kiosk__categories" aria-label="Menu categories">
-            {categories.map(({ id, name, blurb }, index) => {
-              const Illustration = categoryIllustrations[id];
-              return (
-                <Card as="li" key={id} className="kiosk__category" style={{ '--i': index } as CSSProperties}>
-                  <Illustration className="kiosk__category-art" />
-                  <h2 className="kiosk__category-name">{name}</h2>
-                  <p className="kiosk__category-blurb">{blurb}</p>
-                </Card>
-              );
-            })}
-          </ul>
+          <MenuGrid />
         </main>
 
         <aside className="kiosk__cart" aria-labelledby="cart-heading">
