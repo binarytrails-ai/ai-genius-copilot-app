@@ -4,6 +4,8 @@ import { CartIcon } from '../components/icons';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { Price } from '../components/ui/Price';
+import { LoyaltySlot } from '../features/loyalty';
+import { SpecialsSlot } from '../features/specials';
 import { categoryIllustrations, type IllustratedCategory } from '../illustrations';
 import './Kiosk.css';
 
@@ -30,6 +32,8 @@ export function Kiosk() {
           <h1 id="menu-heading">What can we make you?</h1>
           <p className="kiosk__lede">Pick a category to start your order.</p>
 
+          <SpecialsSlot />
+
           <ul className="kiosk__categories" aria-label="Menu categories">
             {categories.map(({ id, name, blurb }, index) => {
               const Illustration = categoryIllustrations[id];
@@ -51,6 +55,7 @@ export function Kiosk() {
               <CartIcon className="kiosk__cart-icon" />
               <p>Nothing here yet. Add a drink to get started.</p>
             </div>
+            <LoyaltySlot />
             <dl className="kiosk__total">
               <dt>Total</dt>
               <dd>

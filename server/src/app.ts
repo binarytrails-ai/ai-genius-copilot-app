@@ -1,6 +1,7 @@
 import type { DatabaseSync } from 'node:sqlite';
 import { Hono } from 'hono';
 import type { ApiErrorBody, HealthResponse } from '@zava-brew/shared';
+import { registerFeatureRoutes } from './routes/index.ts';
 import { menuRoutes } from './routes/menu.ts';
 import { orderRoutes } from './routes/orders.ts';
 
@@ -15,6 +16,7 @@ export function createApp(db: DatabaseSync) {
 
   app.route('/menu', menuRoutes(db));
   app.route('/orders', orderRoutes(db));
+  registerFeatureRoutes(app, db);
 
   app.notFound((c) =>
     c.json<ApiErrorBody>({ error: { code: 'NOT_FOUND', message: `No route for ${c.req.method} ${c.req.path}.` } }, 404),
