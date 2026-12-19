@@ -27,6 +27,7 @@ Participants create their own copy with **Use this template** (tick **Include al
 │   ├── workflows/ci.yml       # Typecheck, test and build the workspaces on every PR
 │   ├── workflows/deploy.yml   # Publish docs/ to GitHub Pages (this repo only)
 │   ├── instructions/          # Authoring rules for workshop/ and docs/
+│   ├── extensions/software-factory/  # Copilot app canvas used in Lab 3 (issue triage → PR board)
 │   └── ISSUE_TEMPLATE/        # Feature request template used in the labs
 └── LICENSE
 ```
