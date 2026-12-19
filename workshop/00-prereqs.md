@@ -18,6 +18,9 @@ Do this before the workshop starts, so you can spend the session building instea
 > [!NOTE]
 > **Optional: the Aspire CLI.** The labs only need `npm run dev`. If you'd also like to run the app with [Aspire](https://aspire.dev), which adds a dashboard with logs and health for the API and the kiosk, install its CLI with `npm install -g @microsoft/aspire-cli` (no .NET needed). Check with `aspire --version`.
 
+> [!TIP]
+> **Prefer not to install Node locally?** Run the app in a GitHub Codespace. On your copy of the repository, select **Code** → **Codespaces** → **Create codespace on main**. The dev container installs Node 24, the dependencies and Playwright's Chromium for you. When it's ready, run `npm run dev` and open the forwarded **Kiosk** port (5173). The Aspire CLI also works there: `npm install -g @microsoft/aspire-cli`.
+
 > [!IMPORTANT]
 > **Copilot Business or Enterprise:** your administrator must enable the **GitHub Copilot app** (and **Copilot CLI**) policies before agent sessions will work. Ask them before the workshop.
 
