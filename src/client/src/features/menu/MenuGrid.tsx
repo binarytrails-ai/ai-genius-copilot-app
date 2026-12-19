@@ -2,7 +2,7 @@ import { memo, useCallback, useEffect, useRef, useState, type CSSProperties, typ
 import { MENU_CATEGORIES, type MenuCategory, type MenuItem, type MenuResponse } from '@zava-brew/shared';
 import { fetchMenu } from '../../api/menu';
 import { CupMark } from '../../components/brand/CupMark';
-import { ColdGlyph, CoffeeGlyph, PlusIcon, TeaGlyph } from '../../components/icons';
+import { CheckIcon, ColdGlyph, CoffeeGlyph, PlusIcon, TeaGlyph } from '../../components/icons';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { Price } from '../../components/ui/Price';
@@ -28,6 +28,41 @@ type State =
 
 export interface MenuGridProps {
   onAdd?: (item: MenuItem) => void;
+}
+
+/** How long an Add button shows its "Added" confirmation. */
+export const ADDED_FEEDBACK_MS = 1200;
+
+/**
+ * Add button that confirms briefly after a tap. Its accessible name never changes
+ * (the cart's live region announces the result), so only the visible label swaps.
+ */
+function AddButton({ item, onAdd }: { item: MenuItem; onAdd?: (item: MenuItem) => void }) {
+  const [added, setAdded] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const handleClick = () => {
+    onAdd?.(item);
+    setAdded(true);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setAdded(false), ADDED_FEEDBACK_MS);
+  };
+
+  return (
+    <Button
+      variant="primary"
+      size="sm"
+      className="menu-card__add"
+      data-added={added || undefined}
+      icon={added ? <CheckIcon /> : <PlusIcon />}
+      aria-label={`Add ${item.name}`}
+      onClick={handleClick}
+    >
+      {added ? 'Added' : 'Add'}
+    </Button>
+  );
 }
 
 /** Memoised so cart changes in the page don't re-render every card; keep `onAdd` stable. */
@@ -177,9 +212,7 @@ export const MenuGrid = memo(function MenuGrid({ onAdd }: MenuGridProps) {
                 {item.description && <p className="menu-card__desc">{item.description}</p>}
                 <footer className="menu-card__footer">
                   <Price cents={item.priceCents} className="menu-card__price" />
-                  <Button variant="primary" icon={<PlusIcon />} aria-label={`Add ${item.name}`} onClick={() => onAdd?.(item)}>
-                    Add
-                  </Button>
+                  <AddButton item={item} onAdd={onAdd} />
                 </footer>
               </Card>
             );

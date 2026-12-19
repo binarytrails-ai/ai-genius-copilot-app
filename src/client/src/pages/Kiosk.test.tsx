@@ -28,10 +28,14 @@ describe('Kiosk cart and ordering', () => {
     render(<Kiosk />);
     const cart = screen.getByRole('complementary', { name: 'Your order' });
     expect(within(cart).getByRole('button', { name: 'Place order' })).toBeDisabled();
+    // No item count beside the heading while the order is empty.
+    expect(within(cart).getByRole('heading', { level: 2 }).textContent).not.toMatch(/\d/);
 
     await user.click(await screen.findByRole('button', { name: 'Add Flat white' }));
     await user.click(screen.getByRole('button', { name: 'Add Long black' }));
     await user.click(within(cart).getByRole('button', { name: 'Add one Flat white' }));
+
+    expect(within(cart).getByRole('heading', { level: 2, name: /\b3\b/ })).toBeInTheDocument();
 
     expect(within(cart).getByText(/Flat white.*\b2\b.*3 items.*\$15\.50/)).toBeInTheDocument();
     expect(within(cart).getByText('$15.50')).toBeInTheDocument();
@@ -112,7 +116,8 @@ describe('Kiosk cart on narrow screens', () => {
     expect(within(cart).queryByText(/\d+ items?/)).not.toBeInTheDocument();
 
     await user.click(await screen.findByRole('button', { name: 'Add Flat white' }));
-    expect(within(cart).getByText('1 item')).toBeInTheDocument();
+    // The summary bar (outside the sheet) shows the count.
+    expect(within(cart).getAllByText('1 item').filter((el) => !el.closest('dialog'))).toHaveLength(1);
 
     await user.click(within(cart).getByRole('button', { name: 'View order' }));
     const sheet = screen.getByRole('dialog', { name: 'Your order' });

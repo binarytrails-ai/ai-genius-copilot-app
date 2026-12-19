@@ -40,6 +40,7 @@
 
 .cart-line__name {
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .cart-line__price {
@@ -66,9 +67,21 @@
 
 .cart-panel__heading {
   display: inline-flex;
-  align-items: center;
-  gap: var(--zb-space-3);
-  font-size: var(--zb-text-xl);
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--zb-space-2);
+  font-size: var(--zb-text-section);
+}
+
+/* "· 2 items" beside the heading: body face, quieter than the title. */
+.cart-panel__count {
+  color: var(--zb-ink-muted);
+  font-family: var(--zb-font-body);
+  font-size: var(--zb-text-body);
+  font-stretch: normal;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
 }
 
 .cart-panel__close.zb-button {

@@ -5,23 +5,39 @@
 }
 
 .kiosk__header {
+  border-block-end: 1px solid var(--zb-line);
+  background: var(--zb-surface);
+}
+
+/* Lines the wordmark up with the content column; about 76 px tall. */
+.kiosk__header-inner {
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: var(--zb-space-6);
-  border-block-end: 1px solid var(--zb-line);
-  background: var(--zb-header-band);
+  width: 100%;
+  max-width: var(--zb-content-max);
+  min-height: 76px;
+  margin-inline: auto;
+  padding: var(--zb-space-3) var(--zb-space-8);
+}
+
+.kiosk__header .zb-wordmark__mark {
+  width: 44px;
+  height: 44px;
+}
+
+.kiosk__header .zb-wordmark__text {
+  font-size: var(--zb-text-section);
 }
 
 .kiosk__layout {
   flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--zb-cart-width);
-  gap: var(--zb-space-8);
+  gap: var(--zb-space-6);
   width: 100%;
   max-width: var(--zb-content-max);
   margin-inline: auto;
-  padding: var(--zb-space-8) var(--zb-space-6);
+  padding: var(--zb-space-8);
 }
 
 .kiosk__menu {
@@ -32,10 +48,14 @@
   outline: none;
 }
 
+.kiosk__menu h1 {
+  font-size: var(--zb-text-heading);
+}
+
 .kiosk__lede {
-  margin-block: var(--zb-space-2) var(--zb-space-8);
+  margin-block: var(--zb-space-1) var(--zb-space-6);
   color: var(--zb-ink-muted);
-  font-size: var(--zb-text-lg);
+  font-size: var(--zb-text-body);
 }
 
 .kiosk__cart {
@@ -47,7 +67,12 @@
   top: var(--zb-space-6);
   display: grid;
   gap: var(--zb-space-6);
+  /* A long order scrolls inside the panel, so Place order stays reachable. */
+  max-height: calc(100dvh - 2 * var(--zb-space-6));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: var(--zb-space-6);
+  border: 1px solid var(--zb-line);
   background: var(--zb-surface);
   box-shadow: var(--zb-shadow-sm);
 }
@@ -55,16 +80,26 @@
 .kiosk__cart-empty {
   display: grid;
   justify-items: center;
-  gap: var(--zb-space-3);
-  padding: var(--zb-space-8) var(--zb-space-4);
-  border: 2px dashed var(--zb-line);
+  gap: var(--zb-space-2);
+  padding: var(--zb-space-6) var(--zb-space-4);
+  background: var(--zb-soft-panel);
   color: var(--zb-ink-muted);
   text-align: center;
 }
 
+.kiosk__cart-empty-title {
+  color: var(--zb-ink);
+  font-weight: 600;
+}
+
+.kiosk__cart-empty-text {
+  font-size: var(--zb-text-sm);
+}
+
 .kiosk__cart-art {
-  width: 56px;
-  height: 56px;
+  width: 48px;
+  height: 48px;
+  margin-block-end: var(--zb-space-1);
 }
 
 .kiosk__total {
@@ -74,7 +109,7 @@
   margin: 0;
   padding-block-start: var(--zb-space-4);
   border-block-start: 1px solid var(--zb-line);
-  font-size: var(--zb-text-lg);
+  font-size: var(--zb-text-body);
 }
 
 .kiosk__total dt {
@@ -83,12 +118,28 @@
 
 .kiosk__total dd {
   margin: 0;
-  font-size: var(--zb-text-xl);
+  font-size: var(--zb-text-section);
 }
 
 /* Keep the display weight: .zb-price would otherwise drop the total to 600. */
 .kiosk__total .zb-price {
   font-weight: inherit;
+}
+
+/* The amount is remounted (keyed) when it changes, so it settles in briefly. */
+.kiosk__total-amount {
+  display: inline-block;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      opacity var(--zb-duration-fast) var(--zb-ease-out),
+      translate var(--zb-duration-fast) var(--zb-ease-out);
+
+    @starting-style {
+      opacity: 0.4;
+      translate: 0 3px;
+    }
+  }
 }
 
 @media (max-width: 899.98px) {
@@ -97,18 +148,10 @@
     padding-block-end: calc(var(--zb-target-kiosk) + var(--zb-space-8));
   }
 
-  .kiosk__header {
-    padding: var(--zb-space-4);
-  }
-
-  /* Step the wordmark down to its lg size on small screens. */
-  .kiosk__header .zb-wordmark__mark {
-    width: 56px;
-    height: 56px;
-  }
-
-  .kiosk__header .zb-wordmark__text {
-    font-size: var(--zb-text-xl);
+  .kiosk__header-inner {
+    justify-content: center;
+    min-height: 64px;
+    padding: var(--zb-space-2) var(--zb-space-4);
   }
 
   .kiosk__layout {
@@ -117,12 +160,11 @@
     padding: var(--zb-space-6) var(--zb-space-4);
   }
 
-  .kiosk h1 {
-    font-size: var(--zb-text-xl);
+  .kiosk__menu h1 {
+    font-size: var(--zb-text-section);
   }
 
   .kiosk__lede {
-    margin-block-end: var(--zb-space-6);
-    font-size: var(--zb-text-md);
+    margin-block-end: var(--zb-space-4);
   }
 }

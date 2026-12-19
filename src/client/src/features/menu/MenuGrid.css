@@ -1,28 +1,30 @@
-/* Category tabs: a pill track with the selected tab raised on it. */
+/* Category tabs: a segmented control. The selected segment is raised and underlined. */
 .menu-grid__tabs {
   display: flex;
-  gap: var(--zb-space-2);
+  gap: var(--zb-space-1);
   width: fit-content;
   max-width: 100%;
   margin-block-end: var(--zb-space-6);
   padding: var(--zb-space-1);
-  background: var(--zb-line);
+  background: var(--zb-tab-track);
   overflow-x: auto;
 }
 
 .menu-grid__tab {
+  position: relative;
+  flex: none;
   display: inline-flex;
   align-items: center;
   gap: var(--zb-space-2);
-  min-height: var(--zb-target-kiosk);
+  min-height: var(--zb-target-touch);
   min-width: var(--zb-target-min);
   padding: var(--zb-space-2) var(--zb-space-6);
   border: 0;
   background: transparent;
   color: var(--zb-ink-muted);
   font: inherit;
-  font-size: var(--zb-text-md);
-  font-weight: 600;
+  font-size: var(--zb-text-sm);
+  font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
   touch-action: manipulation;
@@ -34,18 +36,30 @@
 
 .menu-grid__tab-glyph {
   flex: none;
-  width: 22px;
-  height: 22px;
+  width: 18px;
+  height: 18px;
 }
 
 .menu-grid__tab:hover {
+  background: var(--zb-ink-hover);
   color: var(--zb-ink);
 }
 
+/* Selection never changes the tab's size: a raised white segment marks it. */
 .menu-grid__tab[aria-selected='true'] {
   background: var(--zb-surface);
   color: var(--zb-ink);
   box-shadow: var(--zb-shadow-sm);
+
+  /* Forced colours remove the background and shadow, so only there add an underline as the indicator. */
+  @media (forced-colors: active) {
+    &::after {
+      content: '';
+      position: absolute;
+      inset: auto var(--zb-space-3) 0;
+      border-block-end: 3px solid CanvasText;
+    }
+  }
 }
 
 .menu-grid__tab:focus-visible,
@@ -54,24 +68,16 @@
 }
 
 @media (max-width: 479.98px) {
-  .menu-grid__tabs {
-    gap: var(--zb-space-1);
-  }
-
   .menu-grid__tab {
     gap: var(--zb-space-1);
     padding-inline: var(--zb-space-3);
   }
-
-  .menu-grid__tab-glyph {
-    width: 20px;
-    height: 20px;
-  }
 }
 
 .menu-grid__items {
+  /* Up to three equal columns; fewer when a column would drop below 220 px. */
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(max(220px, (100% - 2 * var(--zb-space-6)) / 3), 1fr));
   gap: var(--zb-space-6);
   margin: 0;
   padding: 0;
@@ -80,7 +86,7 @@
 
 /* Menu card: built on Card (which makes it the size container). */
 .menu-card {
-  --menu-tint: var(--zb-line);
+  --menu-tint: var(--zb-art-coffee);
   display: grid;
   grid-template-rows: auto auto 1fr auto;
   gap: var(--zb-space-2);
@@ -93,64 +99,72 @@
   }
 }
 
-.menu-card--coffee { --menu-tint: var(--zb-line); }
-.menu-card--tea { --menu-tint: var(--zb-sage-tint); }
-.menu-card--cold { --menu-tint: var(--zb-sky-tint); }
+.menu-card--coffee { --menu-tint: var(--zb-art-coffee); }
+.menu-card--tea { --menu-tint: var(--zb-art-tea); }
+.menu-card--cold { --menu-tint: var(--zb-art-cold); }
 
 /* Full-bleed art panel: pull out to the card edges. */
 .menu-card__art {
   display: grid;
   place-items: center;
+  block-size: 130px;
   margin: calc(-1 * var(--zb-space-4)) calc(-1 * var(--zb-space-4)) var(--zb-space-2);
-  padding: var(--zb-space-6) var(--zb-space-4);
+  padding: var(--zb-space-3);
   background: var(--menu-tint);
 }
 
 .menu-card__art svg {
-  width: 104px;
-  height: 104px;
+  width: 96px;
+  height: 96px;
 }
 
 .menu-card__name {
-  font-size: var(--zb-text-lg);
+  font-size: var(--zb-text-title);
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 .menu-card__desc {
   color: var(--zb-ink-muted);
-  font-size: var(--zb-text-sm);
+  font-size: var(--zb-text-desc);
+  line-height: 1.5;
 }
 
+/* Always the last row, so every footer in a grid row lines up even without a description. */
 .menu-card__footer {
+  grid-row: -2;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--zb-space-3);
-  margin-block-start: var(--zb-space-2);
+  margin-block-start: var(--zb-space-3);
 }
 
 .menu-card__price {
-  font-size: var(--zb-text-md);
   color: var(--zb-ink);
+  font-size: var(--zb-text-title);
+  font-weight: 700;
 }
 
-/* Compact Add: stays right-aligned even when the footer wraps on a narrow card. */
-.menu-card__footer .zb-button {
+/* Stays right-aligned when the footer wraps, and holds its width when the label swaps to "Added". */
+.menu-card__add.zb-button {
+  min-width: 6.5rem;
   margin-inline-start: auto;
-  padding-inline: var(--zb-space-4);
 }
 
-/* Container sizes are the card's content box (card width minus its padding). */
-@container (min-width: 220px) {
-  .menu-card__art svg {
-    width: 128px;
-    height: 128px;
+.menu-card__add[data-added] {
+  @media (prefers-reduced-motion: no-preference) {
+    & svg {
+      animation: zb-fade var(--zb-duration-fast) var(--zb-ease-out) both;
+    }
   }
 }
 
+/* Container sizes are the card's content box (card width minus its padding). */
 @container (max-width: 199.98px) {
   .menu-card__name {
-    font-size: var(--zb-text-md);
+    font-size: var(--zb-text-body);
   }
 }
 
@@ -160,6 +174,7 @@
   gap: var(--zb-space-3);
   align-content: start;
   padding: var(--zb-space-4);
+  border: 1px solid var(--zb-line);
   background: var(--zb-surface);
   box-shadow: var(--zb-shadow-sm);
   overflow: clip;
@@ -176,7 +191,7 @@
 }
 
 .menu-skeleton__art {
-  height: 176px;
+  height: 130px;
   margin: calc(-1 * var(--zb-space-4)) calc(-1 * var(--zb-space-4)) var(--zb-space-2);
 }
 
@@ -204,8 +219,8 @@
 }
 
 .menu-skeleton__footer > .menu-skeleton__pill {
-  width: 6rem;
-  height: var(--zb-target-touch);
+  width: 6.5rem;
+  height: var(--zb-target-min);
 }
 
 /* Empty and error states. */
@@ -214,7 +229,7 @@
   justify-items: center;
   gap: var(--zb-space-3);
   padding: var(--zb-space-12) var(--zb-space-8);
-  border: 2px dashed var(--zb-line);
+  background: var(--zb-soft-panel);
   color: var(--zb-ink-muted);
   text-align: center;
 }

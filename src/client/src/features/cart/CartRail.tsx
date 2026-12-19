@@ -146,9 +146,15 @@ function CartPanel({ cartState, onPlaced, headingLevel, headingId, onClose }: Ca
   return (
     <>
       <div className="cart-panel__header">
-        <Heading id={headingId} className="cart-panel__heading">
-          Your order
-          <CountBadge count={count} />
+        <Heading className="cart-panel__heading">
+          {/* The sheet is named by this span alone, so its name stays "Your order" as the count changes. */}
+          <span id={headingId}>Your order</span>{' '}
+          {count > 0 && (
+            <span className="cart-panel__count">
+              <span aria-hidden="true">· </span>
+              {itemsLabel(count)}
+            </span>
+          )}
         </Heading>
         {onClose && (
           <Button variant="ghost" className="cart-panel__close" aria-label="Back to menu" onClick={onClose}>
@@ -160,7 +166,8 @@ function CartPanel({ cartState, onPlaced, headingLevel, headingId, onClose }: Ca
       {empty ? (
         <div className="kiosk__cart-empty">
           <CupMark className="kiosk__cart-art" />
-          <p>Nothing here yet. Pick a drink and it’ll show up here.</p>
+          <p className="kiosk__cart-empty-title">Your cup is empty</p>
+          <p className="kiosk__cart-empty-text">Add something delicious to get started.</p>
         </div>
       ) : (
         <ul className="cart-lines" aria-label="Items in your order">
@@ -181,7 +188,9 @@ function CartPanel({ cartState, onPlaced, headingLevel, headingId, onClose }: Ca
       <dl className="kiosk__total">
         <dt>Total</dt>
         <dd className="zb-display">
-          <Price cents={cartTotalCents(cart)} />
+          <span key={cartTotalCents(cart)} className="kiosk__total-amount">
+            <Price cents={cartTotalCents(cart)} />
+          </span>
         </dd>
       </dl>
 

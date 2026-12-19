@@ -31,7 +31,9 @@ export function Kiosk() {
         Skip to menu
       </a>
       <header className="kiosk__header">
-        <Wordmark size="xl" />
+        <div className="kiosk__header-inner">
+          <Wordmark size="lg" />
+        </div>
       </header>
 
       <div className="kiosk__layout">

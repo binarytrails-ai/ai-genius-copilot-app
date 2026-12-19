@@ -1,6 +1,7 @@
 .zb-card {
   container-type: inline-size;
   background: var(--zb-surface);
+  border: 1px solid var(--zb-line);
   box-shadow: var(--zb-shadow-sm);
   padding: var(--zb-space-4);
 }
