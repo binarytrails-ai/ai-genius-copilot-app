@@ -15,9 +15,6 @@ const MENU: SeedItem[] = [
   [9, 'Iced Latte', 'cold', 'Espresso and cold milk over ice.', 600],
   [10, 'Iced Long Black', 'cold', 'Double espresso over ice and water.', 550],
   [11, 'Cold Brew', 'cold', 'Slow-steeped for 18 hours, served over ice.', 580],
-  [12, 'Banana Bread', 'food', 'Toasted, with butter.', 650],
-  [13, 'Ham and Cheese Croissant', 'food', 'Toasted, with Dijon.', 880],
-  [14, 'Almond Croissant', 'food', 'Twice-baked with frangipane.', 700],
 ];
 
 /** Inserts the menu. Safe to run more than once: existing items are left untouched. */

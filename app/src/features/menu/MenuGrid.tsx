@@ -10,7 +10,6 @@ const CATEGORY_NAMES: Record<MenuCategory, string> = {
   coffee: 'Coffee',
   tea: 'Tea',
   cold: 'Cold drinks',
-  food: 'Food',
 };
 
 type State =

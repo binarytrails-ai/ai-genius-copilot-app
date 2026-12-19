@@ -43,7 +43,7 @@ describe('GET /api/menu', () => {
     const body = (await res.json()) as Record<string, { id: number; name: string; priceCents: number }[]>;
 
     expect(res.status).toBe(200);
-    expect(Object.keys(body)).toEqual(['coffee', 'tea', 'cold', 'food']);
+    expect(Object.keys(body)).toEqual(['coffee', 'tea', 'cold']);
     expect(body.coffee?.find((i) => i.name === 'Flat White')).toMatchObject({ priceCents: 520, available: true });
   });
 
@@ -67,12 +67,12 @@ describe('POST /api/orders', () => {
     const res = await post({
       lines: [
         { itemId: 1, quantity: 2 },
-        { itemId: 12, quantity: 1 },
+        { itemId: 11, quantity: 1 },
       ],
     });
 
     expect(res.status).toBe(201);
-    expect(await res.json()).toEqual({ id: 1, number: 1, totalCents: 2 * 520 + 650 });
+    expect(await res.json()).toEqual({ id: 1, number: 1, totalCents: 2 * 520 + 580 });
     expect(db.prepare('SELECT COUNT(*) AS n FROM order_lines').get()).toEqual({ n: 2 });
     expect(await (await post({ lines: [{ itemId: 1, quantity: 1 }] })).json()).toMatchObject({ number: 2 });
   });

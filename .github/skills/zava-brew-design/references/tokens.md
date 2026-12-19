@@ -84,4 +84,3 @@ Verify WCAG AA contrast (4.5:1 for body text) for any pairing before you use it,
 | Coffee | `--zb-espresso` | `--zb-oat` (crema, cup) |
 | Tea | `--zb-sage` | `--zb-cream-raised` |
 | Cold drinks | `--zb-honey` | `--zb-cream-raised` |
-| Food | `--zb-terracotta` | `--zb-honey` |

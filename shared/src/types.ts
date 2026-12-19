@@ -1,6 +1,6 @@
-export type MenuCategory = 'coffee' | 'tea' | 'cold' | 'food';
+export type MenuCategory = 'coffee' | 'tea' | 'cold';
 
-export const MENU_CATEGORIES: readonly MenuCategory[] = ['coffee', 'tea', 'cold', 'food'];
+export const MENU_CATEGORIES: readonly MenuCategory[] = ['coffee', 'tea', 'cold'];
 
 export interface MenuItem {
   id: number;

@@ -65,22 +65,10 @@ export function ColdIllustration(props: IllustrationProps) {
   );
 }
 
-/** A croissant. */
-export function FoodIllustration(props: IllustrationProps) {
-  return (
-    <Frame {...props}>
-      <ellipse cx="48" cy="78" rx="36" ry="6" style={fill('oat')} />
-      <path d="M12 62c4-18 18-30 36-30s32 12 36 30c-8 6-20 4-24-2-4 6-20 6-24 0-4 6-16 8-24 2Z" style={fill('terracotta')} />
-      <path d="M36 38l4 20M48 34v26M60 38l-4 20" fill="none" strokeWidth="3.5" style={stroke('honey')} />
-    </Frame>
-  );
-}
-
 export const categoryIllustrations = {
   coffee: CoffeeIllustration,
   tea: TeaIllustration,
   cold: ColdIllustration,
-  food: FoodIllustration,
 } as const;
 
 export type IllustratedCategory = keyof typeof categoryIllustrations;

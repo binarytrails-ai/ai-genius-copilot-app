@@ -19,7 +19,7 @@ The app is one of three npm workspaces (`shared`, `server`, `app`). Run these co
 - `src/components/ui/` — `Button`, `Card`, `Chip`, `QuantityStepper` and `Price`
 - `src/components/brand/` — the Zava Brew wordmark and cup mark
 - `src/components/icons/` — inline SVG UI icons
-- `src/illustrations/` — flat category illustrations (coffee, tea, cold drinks, food)
+- `src/illustrations/` — flat category illustrations (coffee, tea, cold drinks)
 - `src/pages/` — the kiosk shell (`/`) and the barista board placeholder (`/board`)
 - `shared/src/money.ts` (in the `@zava-brew/shared` workspace) — formats integer cents as AUD
 - `src/**/*.test.ts(x)` — tests, run in CI on every pull request

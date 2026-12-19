@@ -89,7 +89,6 @@
 .menu-card--coffee { --menu-tint: var(--zb-oat); }
 .menu-card--tea { --menu-tint: var(--zb-sage-tint); }
 .menu-card--cold { --menu-tint: color-mix(in srgb, var(--zb-honey) 30%, var(--zb-cream)); }
-.menu-card--food { --menu-tint: color-mix(in srgb, var(--zb-terracotta) 18%, var(--zb-cream)); }
 
 .menu-card__art {
   display: grid;
