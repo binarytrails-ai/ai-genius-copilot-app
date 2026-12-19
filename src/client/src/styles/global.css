@@ -20,15 +20,22 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* The display face: headings, the wordmark, totals and order numbers. */
+h1,
+h2,
+h3,
+.zb-display {
+  font-family: var(--zb-font-display);
+  font-stretch: var(--zb-display-stretch);
+  font-weight: var(--zb-display-weight);
+  letter-spacing: -0.015em;
+}
+
 h1,
 h2,
 h3 {
   margin: 0;
-  font-family: var(--zb-font-display);
-  font-stretch: var(--zb-display-stretch);
-  font-weight: var(--zb-display-weight);
   line-height: 1.15;
-  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 

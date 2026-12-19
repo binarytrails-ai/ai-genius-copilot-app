@@ -10,11 +10,7 @@
 }
 
 .zb-wordmark__text {
-  font-family: var(--zb-font-display);
-  font-stretch: var(--zb-display-stretch);
   font-size: var(--zb-text-lg);
-  font-weight: var(--zb-display-weight);
-  letter-spacing: -0.01em;
   line-height: 1;
 }
 

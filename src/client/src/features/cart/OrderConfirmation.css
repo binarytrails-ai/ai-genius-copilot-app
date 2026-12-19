@@ -24,8 +24,6 @@
 }
 
 .confirmation__heading {
-  font-family: var(--zb-font-display);
-  font-stretch: var(--zb-display-stretch);
   font-size: var(--zb-text-2xl);
 }
 

@@ -11,7 +11,7 @@ export function Wordmark({ tone = 'ink', size = 'md' }: WordmarkProps) {
   return (
     <span className={`zb-wordmark zb-wordmark--${tone} zb-wordmark--${size}`} role="img" aria-label="Zava Brew">
       <CupMark className="zb-wordmark__mark" />
-      <span className="zb-wordmark__text" aria-hidden="true">
+      <span className="zb-wordmark__text zb-display" aria-hidden="true">
         Zava <em>Brew</em>
       </span>
     </span>

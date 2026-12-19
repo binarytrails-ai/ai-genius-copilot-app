@@ -189,7 +189,7 @@ function CartPanel({ cartState, onPlaced, headingLevel, headingId, onClose }: Ca
 
       <dl className="kiosk__total">
         <dt>Total</dt>
-        <dd>
+        <dd className="zb-display">
           <Price cents={cartTotalCents(cart)} />
         </dd>
       </dl>

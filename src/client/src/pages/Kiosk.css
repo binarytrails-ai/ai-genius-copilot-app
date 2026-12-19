@@ -83,10 +83,12 @@
 
 .kiosk__total dd {
   margin: 0;
-  font-family: var(--zb-font-display);
-  font-stretch: var(--zb-display-stretch);
-  font-weight: var(--zb-display-weight);
   font-size: var(--zb-text-xl);
+}
+
+/* Keep the display weight: .zb-price would otherwise drop the total to 600. */
+.kiosk__total .zb-price {
+  font-weight: inherit;
 }
 
 @media (max-width: 899.98px) {

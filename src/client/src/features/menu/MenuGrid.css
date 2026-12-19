@@ -144,6 +144,12 @@
   color: var(--zb-ink);
 }
 
+/* Compact Add: stays right-aligned even when the footer wraps on a narrow card. */
+.menu-card__footer .zb-button {
+  margin-inline-start: auto;
+  padding-inline: var(--zb-space-4);
+}
+
 /* Container sizes are the card's content box (card width minus its padding). */
 @container (min-width: 220px) {
   .menu-card__art svg {
@@ -155,10 +161,6 @@
 @container (max-width: 199.98px) {
   .menu-card__name {
     font-size: var(--zb-text-md);
-  }
-
-  .menu-card__footer .zb-button {
-    width: 100%;
   }
 }
 
