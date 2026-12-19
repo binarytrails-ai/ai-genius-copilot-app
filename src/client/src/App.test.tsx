@@ -12,7 +12,7 @@ describe('App routing', () => {
     window.history.pushState({}, '', '/');
     render(<App />);
 
-    expect(screen.getByRole('heading', { level: 1, name: 'What are you after today?' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
     expect(screen.getByRole('img', { name: 'Zava Brew' })).toBeInTheDocument();
 
     expect(await screen.findByRole('tab', { name: 'Coffee' })).toBeInTheDocument();
@@ -26,14 +26,14 @@ describe('App routing', () => {
     window.history.pushState({}, '', '/board');
     render(<App />);
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Barista board' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'All quiet for now' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: /barista board/i })).toBeInTheDocument();
+    expect(screen.queryByRole('complementary', { name: 'Your order' })).not.toBeInTheDocument();
   });
 
   it('treats a trailing slash on /board/ as the board', () => {
     window.history.pushState({}, '', '/board/');
     render(<App />);
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Barista board' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: /barista board/i })).toBeInTheDocument();
   });
 });

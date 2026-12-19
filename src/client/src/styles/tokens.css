@@ -24,6 +24,7 @@
   --zb-board-muted: color-mix(in srgb, var(--zb-line) 80%, var(--zb-ink));
   --zb-board-lane: color-mix(in srgb, var(--zb-surface) 8%, var(--zb-ink));
   --zb-sky-tint: color-mix(in srgb, var(--zb-sky) 30%, var(--zb-bg));
+  --zb-accent-tint: color-mix(in srgb, var(--zb-accent) 15%, var(--zb-bg)); /* coffee art panel; keeps accent art at 3:1+ */
   --zb-header-band: color-mix(in srgb, var(--zb-line) 45%, var(--zb-bg));
   --zb-scrim: color-mix(in srgb, var(--zb-ink) 45%, transparent);
 

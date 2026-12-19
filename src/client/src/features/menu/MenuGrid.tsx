@@ -11,7 +11,7 @@ import './MenuGrid.css';
 
 const CATEGORY_NAMES: Record<MenuCategory, string> = {
   coffee: 'Coffee',
-  tea: 'Tea & hot choc',
+  tea: 'Tea & more',
   cold: 'Iced drinks',
 };
 

@@ -7,6 +7,16 @@ import { seedMenu } from './db/seed.ts';
 
 let db: DatabaseSync;
 
+type MenuBody = Record<string, { id: number; name: string; priceCents: number; available: boolean }[]>;
+
+// Read seeded items from the database so tests survive menu and price changes.
+const firstItems = (n: number) =>
+  db.prepare('SELECT id, name, price_cents AS priceCents FROM menu_items WHERE available = 1 ORDER BY id LIMIT ?').all(n) as {
+    id: number;
+    name: string;
+    priceCents: number;
+  }[];
+
 beforeEach(() => {
   db = openDb(':memory:');
   migrate(db);
@@ -40,18 +50,28 @@ describe('unknown routes', () => {
 describe('GET /api/menu', () => {
   it('groups available items by category with integer cents', async () => {
     const res = await createApp(db).request('/api/menu');
-    const body = (await res.json()) as Record<string, { id: number; name: string; priceCents: number }[]>;
+    const body = (await res.json()) as MenuBody;
 
     expect(res.status).toBe(200);
-    expect(Object.keys(body)).toEqual(['coffee', 'tea', 'cold']);
-    expect(body.coffee?.find((i) => i.name === 'Flat White')).toMatchObject({ priceCents: 520, available: true });
+    const categories = Object.entries(body);
+    expect(categories.length).toBeGreaterThan(0);
+    for (const [category, items] of categories) {
+      expect(items.length).toBeGreaterThan(0);
+      for (const item of items) {
+        expect(item).toMatchObject({ category, available: true });
+        expect(Number.isInteger(item.priceCents)).toBe(true);
+      }
+    }
+    const [first] = firstItems(1);
+    expect(categories.flatMap(([, items]) => items)).toContainEqual(expect.objectContaining(first));
   });
 
   it('omits unavailable items', async () => {
-    db.prepare("UPDATE menu_items SET available = 0 WHERE name = 'Flat White'").run();
-    const body = (await (await createApp(db).request('/api/menu')).json()) as Record<string, { name: string }[]>;
+    const [first] = firstItems(1);
+    db.prepare('UPDATE menu_items SET available = 0 WHERE id = ?').run(first!.id);
+    const body = (await (await createApp(db).request('/api/menu')).json()) as MenuBody;
 
-    expect(body.coffee?.map((i) => i.name)).not.toContain('Flat White');
+    expect(Object.values(body).flat().map((i) => i.id)).not.toContain(first!.id);
   });
 });
 
@@ -64,24 +84,26 @@ describe('POST /api/orders', () => {
     });
 
   it('prices on the server and saves the order and its lines', async () => {
+    const [a, b] = firstItems(2);
     const res = await post({
       lines: [
-        { itemId: 1, quantity: 2 },
-        { itemId: 11, quantity: 1 },
+        { itemId: a!.id, quantity: 2 },
+        { itemId: b!.id, quantity: 1 },
       ],
     });
 
     expect(res.status).toBe(201);
-    expect(await res.json()).toEqual({ id: 1, number: 1, totalCents: 2 * 520 + 580 });
+    expect(await res.json()).toEqual({ id: 1, number: 1, totalCents: 2 * a!.priceCents + b!.priceCents });
     expect(db.prepare('SELECT COUNT(*) AS n FROM order_lines').get()).toEqual({ n: 2 });
-    expect(await (await post({ lines: [{ itemId: 1, quantity: 1 }] })).json()).toMatchObject({ number: 2 });
+    expect(await (await post({ lines: [{ itemId: a!.id, quantity: 1 }] })).json()).toMatchObject({ number: 2 });
   });
 
   it('ignores prices sent by the client', async () => {
-    const res = await post({ lines: [{ itemId: 1, quantity: 1, priceCents: 1, unitPriceCents: 1 }], totalCents: 1 });
+    const [a] = firstItems(1);
+    const res = await post({ lines: [{ itemId: a!.id, quantity: 1, priceCents: 1, unitPriceCents: 1 }], totalCents: 1 });
 
-    expect(await res.json()).toMatchObject({ totalCents: 520 });
-    expect(db.prepare('SELECT unit_price_cents AS p FROM order_lines').get()).toEqual({ p: 520 });
+    expect(await res.json()).toMatchObject({ totalCents: a!.priceCents });
+    expect(db.prepare('SELECT unit_price_cents AS p FROM order_lines').get()).toEqual({ p: a!.priceCents });
   });
 
   it('returns 404 for an unknown item and saves nothing', async () => {

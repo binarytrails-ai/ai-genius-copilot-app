@@ -103,7 +103,7 @@
   }
 }
 
-.menu-card--coffee { --menu-tint: var(--zb-line); }
+.menu-card--coffee { --menu-tint: var(--zb-accent-tint); }
 .menu-card--tea { --menu-tint: var(--zb-sage-tint); }
 .menu-card--cold { --menu-tint: var(--zb-sky-tint); }
 

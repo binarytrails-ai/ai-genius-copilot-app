@@ -65,15 +65,15 @@ export function ColdIllustration(props: IllustrationProps) {
   );
 }
 
-/* Item illustrations. Coffee art sits on a line-coloured tint, so saucers and milk use surface to stay visible. */
+/* Item illustrations. Coffee art sits on the accent tint: cups are accent, coffee is ink, saucers and milk use surface. */
 
 /** A flat white: low, wide cup with a heart in the crema. */
 export function FlatWhiteIllustration(props: IllustrationProps) {
   return (
     <Frame {...props}>
       <ellipse cx="46" cy="78" rx="36" ry="6" style={fill('surface')} />
-      <path d="M18 46h56v8a22 20 0 0 1-22 20H40a22 20 0 0 1-22-20v-8Z" style={fill('ink')} />
-      <path d="M74 50h3a7 7 0 0 1 0 14h-5" fill="none" strokeWidth="5" style={stroke('ink')} />
+      <path d="M18 46h56v8a22 20 0 0 1-22 20H40a22 20 0 0 1-22-20v-8Z" style={fill('accent')} />
+      <path d="M74 50h3a7 7 0 0 1 0 14h-5" fill="none" strokeWidth="5" style={stroke('accent')} />
       <ellipse cx="46" cy="46" rx="28" ry="5" style={fill('line')} />
       <path d="M42 45.2c0-2.2 3.2-2.8 4-.4.8-2.4 4-1.8 4 .4 0 2-3 3.4-4 4.2-1-.8-4-2.2-4-4.2Z" style={fill('ink-muted')} />
       <path d="M40 22c-3 4 3 7 0 12M52 20c-3 4 3 7 0 12" fill="none" strokeWidth="3" style={stroke('ink-muted')} />
@@ -99,8 +99,8 @@ export function CappuccinoIllustration(props: IllustrationProps) {
   return (
     <Frame {...props}>
       <ellipse cx="46" cy="78" rx="34" ry="6" style={fill('surface')} />
-      <path d="M20 40h52v14a22 22 0 0 1-22 22h-8a22 22 0 0 1-22-22V40Z" style={fill('ink')} />
-      <path d="M72 46h4a8 8 0 0 1 0 16h-5" fill="none" strokeWidth="5" style={stroke('ink')} />
+      <path d="M20 40h52v14a22 22 0 0 1-22 22h-8a22 22 0 0 1-22-22V40Z" style={fill('accent')} />
+      <path d="M72 46h4a8 8 0 0 1 0 16h-5" fill="none" strokeWidth="5" style={stroke('accent')} />
       <path d="M18 41a28 14 0 0 1 56 0Z" style={fill('line')} />
       <circle cx="38" cy="34" r="1.8" style={fill('ink-muted')} />
       <circle cx="47" cy="31" r="1.8" style={fill('ink-muted')} />
@@ -115,9 +115,9 @@ export function LongBlackIllustration(props: IllustrationProps) {
   return (
     <Frame {...props}>
       <ellipse cx="46" cy="80" rx="32" ry="6" style={fill('surface')} />
-      <path d="M22 34h48v22a20 22 0 0 1-20 22h-8a20 22 0 0 1-20-22V34Z" style={fill('ink')} />
-      <path d="M70 40h4a8 8 0 0 1 0 16h-5" fill="none" strokeWidth="5" style={stroke('ink')} />
-      <ellipse cx="46" cy="34" rx="24" ry="5" style={fill('ink-muted')} />
+      <path d="M22 34h48v22a20 22 0 0 1-20 22h-8a20 22 0 0 1-20-22V34Z" style={fill('accent')} />
+      <path d="M70 40h4a8 8 0 0 1 0 16h-5" fill="none" strokeWidth="5" style={stroke('accent')} />
+      <ellipse cx="46" cy="34" rx="24" ry="5" style={fill('ink')} />
       <path d="M38 10c-3 4 3 7 0 12M48 8c-3 4 3 7 0 12M58 10c-3 4 3 7 0 12" fill="none" strokeWidth="3" style={stroke('ink-muted')} />
     </Frame>
   );
@@ -228,6 +228,17 @@ const itemIllustrations: Record<number, IllustrationComponent> = {
   9: IcedLatteIllustration,
   10: IcedLongBlackIllustration,
   11: ColdBrewIllustration,
+  12: LongBlackIllustration, // Short Black
+  13: PiccoloIllustration, // Macchiato
+  14: PiccoloIllustration, // Long Macchiato
+  15: CappuccinoIllustration, // Mocha
+  16: FlatWhiteIllustration, // Magic
+  17: ChaiIllustration, // Dirty Chai
+  18: TeaIllustration, // Peppermint Tea
+  19: TeaIllustration, // Green Tea
+  20: CappuccinoIllustration, // Babyccino
+  21: IcedLatteIllustration, // Iced Coffee
+  22: IcedLatteIllustration, // Iced Chocolate
 };
 
 export function illustrationFor(item: { id: number; category: IllustratedCategory }): IllustrationComponent {

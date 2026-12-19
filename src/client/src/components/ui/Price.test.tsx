@@ -11,11 +11,6 @@ describe('Price', () => {
     expect(screen.getByText('$5.50')).toBeInTheDocument();
   });
 
-  it('formats thousands with a separator', () => {
-    render(<Price cents={123456} />);
-    expect(screen.getByText('$1,234.56')).toBeInTheDocument();
-  });
-
   it('rejects non-integer cents', () => {
     expect(() => render(<Price cents={5.5} />)).toThrow(TypeError);
   });

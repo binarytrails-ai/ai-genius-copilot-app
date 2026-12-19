@@ -40,6 +40,7 @@ Use Node 24 or later (see `.nvmrc`). If a command doesn't exist yet, the scaffol
 
 - Stay inside the files and folders the issue lists under **Scope**. If you must touch something else, say why in the PR.
 - Add or update Vitest tests with every behaviour change, and run `npm test` and `npm run typecheck` before you finish.
+- Tests should break when behaviour changes, not when copy or the menu changes. In Vitest as well as Playwright, find elements by role and accessible name, and assert on structure, labels and numbers rather than headings, messages or other UI copy (match numbers with a regex if needed). In API tests, read item IDs and prices from the seeded database rather than hard-coding seed names, IDs, prices or the category list.
 - If you change the kiosk flow (menu, cart, placing an order, confirmation), also run `npm run test:e2e`.
 - Keep PRs small and focused on one issue. Reference it with `Closes #n`.
 - For UI work, include a screenshot of the result in the PR description.

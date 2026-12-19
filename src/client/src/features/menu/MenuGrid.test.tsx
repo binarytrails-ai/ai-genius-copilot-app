@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { MenuResponse } from '@zava-brew/shared';
 import { MenuGrid } from './MenuGrid';
@@ -25,7 +25,7 @@ describe('MenuGrid', () => {
   it('shows a loading state, then the first category', async () => {
     mockFetch(json(menu));
     render(<MenuGrid />);
-    expect(screen.getByRole('status')).toHaveTextContent('Getting the menu ready');
+    expect(screen.getByRole('status')).toBeInTheDocument();
     expect(await screen.findByText('Flat white')).toBeInTheDocument();
     expect(screen.getByText('$4.50')).toBeInTheDocument();
   });
@@ -33,8 +33,9 @@ describe('MenuGrid', () => {
   it('shows an error and retries', async () => {
     const fetchMock = mockFetch(json({ error: { code: 'X', message: 'nope' } }, 500), json(menu));
     render(<MenuGrid />);
-    expect(await screen.findByRole('alert')).toHaveTextContent('the menu’s not showing up');
-    await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    const alert = await screen.findByRole('alert');
+    expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
+    await userEvent.click(within(alert).getByRole('button', { name: /try again/i }));
     expect(await screen.findByText('Flat white')).toBeInTheDocument();
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
@@ -42,7 +43,9 @@ describe('MenuGrid', () => {
   it('shows an empty state', async () => {
     mockFetch(json({}));
     render(<MenuGrid />);
-    expect(await screen.findByText('The menu’s having a little break')).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 2 })).toBeInTheDocument();
+    expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
   it('switches tabs by click and keyboard, and reports Add', async () => {
@@ -52,7 +55,7 @@ describe('MenuGrid', () => {
     await screen.findByText('Flat white');
 
     const coffee = screen.getByRole('tab', { name: 'Coffee' });
-    const tea = screen.getByRole('tab', { name: 'Tea & hot choc' });
+    const tea = screen.getByRole('tab', { name: 'Tea & more' });
     expect(coffee).toHaveAttribute('aria-selected', 'true');
 
     await userEvent.click(tea);
