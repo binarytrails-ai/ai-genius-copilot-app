@@ -3,9 +3,9 @@
 ## Prerequisites
 
 - **GitHub account**: Use an existing account or [sign up](https://github.com/signup).
+- **Git**: Install Git from [git-scm.com](https://git-scm.com/downloads) if it's not already installed. Run `git --version` to verify the installation.
 - **GitHub Copilot access**: Use [Copilot Free, a paid plan](https://github.com/features/copilot/plans), or access provided by your organisation.
 - **GitHub Copilot app**: [Download the app](https://github.com/features/ai/github-app) and install it for Windows, macOS, or Linux.
-- **Git**: Install Git from [git-scm.com](https://git-scm.com/downloads) if it's not already installed. Run `git --version` to verify the installation.
 - **GitHub CLI (`gh`)**: Install it from [cli.github.com](https://cli.github.com). Run `gh --version` to verify the installation.
 - **Node.js 24 or later**: Install it from [nodejs.org](https://nodejs.org). Run `node --version` to verify the installation.
 - **Visual Studio Code**: [Download VS Code](https://code.visualstudio.com/download) for Windows, macOS, or Linux. In the labs, Copilot makes the code changes for you. But you still need VS Code to view and edit the code manually if needed. 
@@ -65,10 +65,10 @@ Use the `zava-brew` session the app just started to check that Copilot can read 
 3. Send this message:
 
    ```text
-   Summarise what the application does and its main features.
+   Explore this repository and explain what the application does, its main features, and how its different components work together.
    ```
 
-4. Confirm that Copilot responds with the summary of the repository.
+4. Confirm that Copilot responds with the details of the repository.
 
    ![The zava-brew session in the Copilot app with the test message and Copilot's two-sentence description of the repository](../docs/assets/setup/08-test-chat.png)
 
@@ -130,7 +130,7 @@ You can run the workflow again at any time. It skips issues that already exist, 
 - `gh auth status` shows the same GitHub account
 - `zava-brew` forked to your account, with all branches
 - `zava-brew` visible in the Copilot app's sidebar
-- Copilot summarised your repository
+- Copilot responded with the details of the repository
 - Zava Brew running on your computer
 - Workshop issues created in your fork
 

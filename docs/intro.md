@@ -1,9 +1,13 @@
+<!--
 <p align="center">
   <img src="https://raw.githubusercontent.com/binarytrails-ai/ai-genius-copilot-app/main/docs/assets/ai-genius-logo-dark.png#gh-dark-mode-only" alt="Microsoft AI Genius" width="320" class="logo-dark" style="border: 0; margin: 0 auto;">
   <img src="https://raw.githubusercontent.com/binarytrails-ai/ai-genius-copilot-app/main/docs/assets/ai-genius-logo-light.png#gh-light-mode-only" alt="Microsoft AI Genius" width="320" class="logo-light" style="border: 0; margin: 0 auto;">
 </p>
+-->
 
-# From Natural Language to Real Action with the GitHub Copilot App
+# Welcome!👋
+
+## From Natural Language to Real Action with the GitHub Copilot App
 
 Developer work involves more than writing code. Understanding unfamiliar projects, maintaining documentation, and turning scattered information into actionable next steps can require significant manual effort.
 
@@ -35,7 +39,7 @@ By the end of the workshop you'll be able to:
 
 Throughout this workshop, you'll work with **Zava Brew**, a React and TypeScript application featuring a self-service coffee ordering kiosk and a barista order management board.
 
-![The Zava Brew self-order kiosk](../docs/assets/zava-brew-kiosk.png)
+![The Zava Brew self-order kiosk](assets/zava-brew-kiosk.png)
 
 ## Labs
 
