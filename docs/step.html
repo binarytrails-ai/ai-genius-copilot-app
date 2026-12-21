@@ -67,8 +67,8 @@
         // (its first "# " heading and optional front matter: summary / level / duration).
         // Keep in sync with the lab files in docs/ and the lab cards in index.html.
         const steps = [
-            { id: 'intro', file: 'docs/intro.md', title: 'Overview', number: '≡' },
-            { id: '00-prereqs', file: 'docs/00-prereqs.md', title: 'Setup Instructions', number: '00' },
+            { id: '00-intro', file: 'docs/00-intro.md', title: 'Overview', number: '≡' },
+            { id: '01-setup', file: 'docs/01-setup.md', title: 'Setup Instructions', number: '00' },
             { id: 'lab-01', file: 'docs/lab-01.md', title: 'Lab 1 — Meet the Copilot App: From Issue to Merged PR', number: 'L1' },
             { id: 'lab-02', file: 'docs/lab-02.md', title: 'Lab 2 — Context, Guardrails & Multi-Agent Delivery', number: 'L2' },
             { id: 'lab-03', file: 'docs/lab-03.md', title: 'Lab 3 — Automations & Agent Workflows', number: 'L3' },
@@ -120,7 +120,7 @@
         }
 
         function getStepFromURL() {
-            return new URLSearchParams(window.location.search).get('step') || 'intro';
+            return new URLSearchParams(window.location.search).get('step') || '00-intro';
         }
 
         // ---------- markdown ----------

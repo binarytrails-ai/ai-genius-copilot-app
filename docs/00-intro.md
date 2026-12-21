@@ -60,7 +60,7 @@ Using the GitHub Copilot app, you'll progressively enhance the existing applicat
 - [Awesome GitHub Copilot](https://github.com/github/awesome-copilot): community skills, agents, instructions and canvases
 - [GitHub Copilot app changelog](https://github.com/github/app/blob/main/changelog.md)
 
-[ex0]: ./00-prereqs.md
+[ex0]: ./01-setup.md
 [lab1]: ./lab-01.md
 [lab2]: ./lab-02.md
 [lab3]: ./lab-03.md

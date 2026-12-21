@@ -109,22 +109,32 @@ You don't need Docker to run Zava Brew. Only the optional SQLite web viewer in t
 
 ## Create the Workshop Issues
 
-The labs start from GitHub issues. A workflow in your fork creates them for you. GitHub turns off Issues and Actions on new forks, so switch both on first.
+The labs start from GitHub issues. A script creates them in your fork. It needs the GitHub CLI signed in to the same account that owns your fork.
 
-1. **Turn on Issues.** On your `zava-brew` fork on GitHub, open **Settings**. Under **Features**, select **Issues**.
-2. **Turn on Actions.** Open the **Actions** tab. Where GitHub says workflows aren't being run on this forked repository, select **I understand my workflows, go ahead and enable them**.
-3. **Run the workflow.** In the list of workflows on the left, select **Create workshop issues**. Select **Run workflow**, leave the branch as `main`, then select **Run workflow** again.
-4. Wait for the run to finish with a green tick, then open the **Issues** tab and check that the workshop issues are there.
+1. In the terminal, in the `zava-brew` folder, preview what it will do:
 
-You can run the workflow again at any time. It skips issues that already exist, so you won't get duplicates.
+   ```bash
+   node .github/scripts/setup-workshop.cjs --dry-run
+   ```
+
+   Check that the `Repository:` line shows **your fork**.
+2. Create the issues:
+
+   ```bash
+   node .github/scripts/setup-workshop.cjs --yes
+   ```
+
+3. Open the **Issues** tab on your fork and check that the workshop issues are there.
+
+You can run the script again at any time. It turns on Issues if they're off, and skips issues that already exist, so you won't get duplicates.
 
 ## Troubleshooting
 
 - **I can't sign in.** Check that you're using the account with a Copilot plan. For Copilot Business or Enterprise, ask your administrator whether the **GitHub Copilot app** policy is enabled. If your organisation uses a `*.ghe.com` address, choose **Sign in to GitHub Enterprise Cloud**.
 - **I can't find `zava-brew` in the app.** Check that you're signed in with the account that owns the repository. If you've already cloned it, use **Open folder**.
-- **There's no Run workflow button.** Actions aren't enabled on your fork yet. Open the **Actions** tab and select **I understand my workflows, go ahead and enable them**.
+- **The script says it won't change the repository.** It only changes a fork you own. Check the `Repository:` line, and fork `zava-brew` to your account if it shows someone else's.
 
-## Ready?
+## All set?
 
 - Signed in to the GitHub Copilot app
 - `gh auth status` shows the same GitHub account
@@ -133,5 +143,3 @@ You can run the workflow again at any time. It skips issues that already exist, 
 - Copilot responded with the details of the repository
 - Zava Brew running on your computer
 - Workshop issues created in your fork
-
-Continue to [Lab 1](./lab-01.md).

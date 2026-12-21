@@ -14,7 +14,7 @@ These rules apply to the workshop site and lab content (both in `docs/`), not to
 
 ## Lab content
 
-- Labs live in `docs/`: `intro.md` (overview), `00-prereqs.md`, and one file per lab (`lab-01.md`, `lab-02.md`, `lab-03.md`)
+- Labs live in `docs/`: `00-intro.md` (overview), `01-setup.md`, and one file per lab (`lab-01.md`, `lab-02.md`, `lab-03.md`)
 - Each file starts with front matter (`summary`, optional `level`, `duration`); the site shows these in the page's title band
 - The first `# ` heading is the page title
 - Keep each lab achievable in its stated time and end it with success criteria
