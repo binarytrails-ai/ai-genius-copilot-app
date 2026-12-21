@@ -4,7 +4,7 @@ level: Intermediate
 duration: ~50 min
 ---
 
-# Lab 2 — Context, guardrails and multi-agent delivery
+# Lab 2 — Context, Guardrails & Multi-Agent Delivery
 
 In Lab 1 you guided Copilot step by step. Now you'll set it up to work well on its own: teach it your project's rules, make tests a hard requirement, give it reusable skills, and then let several agents build the **Focus board** at once while you review.
 

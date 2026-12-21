@@ -4,7 +4,7 @@ level: Beginner
 duration: ~45 min
 ---
 
-# Lab 1 — Meet the GitHub Copilot app: from issue to merged PR
+# Lab 1 — Meet the Copilot App: From Issue to Merged PR
 
 You'll add **natural-language quick add** to Genius Todo: type `Call mum tomorrow 6pm #family !high` and get a task titled *Call mum*, due tomorrow at 18:00, tagged *family*, with high priority.
 

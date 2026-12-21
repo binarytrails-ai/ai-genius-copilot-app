@@ -21,8 +21,7 @@ html[data-theme="light"] .header {
     background: rgba(255,255,255,0.95);
 }
 
-html[data-theme="light"] .workshop-card:hover,
-html[data-theme="light"] .feature-card:hover {
+html[data-theme="light"] .workshop-card:hover {
     box-shadow: 0 16px 40px rgba(0,0,0,0.08);
 }
 

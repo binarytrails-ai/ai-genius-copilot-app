@@ -4,7 +4,7 @@ level: Intermediate
 duration: ~40 min
 ---
 
-# Lab 3 — Automations & a software factory
+# Lab 3 — Automations & Agent Workflows
 
 Some work isn't a feature: triaging new issues, checking accessibility, keeping dependencies fresh. **Automations** run an agent task on a schedule, each in its own session, so this work happens without you starting it. In the second half you'll go further and run your whole backlog from a **canvas**: a board where each issue is handed to an agent to triage, plan and build, while you review.
 

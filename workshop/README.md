@@ -1,54 +1,60 @@
----
-summary: Three hands-on labs from Microsoft AI Genius. Turn plain-language requests into issues, plans, tested code, pull requests and automations with the GitHub Copilot app.
-duration: ~2.5 hr
----
+<p align="center">
+  <img src="https://raw.githubusercontent.com/binarytrails-ai/ai-genius-copilot-app/main/docs/assets/ai-genius-logo-dark.png#gh-dark-mode-only" alt="Microsoft AI Genius" width="320" class="logo-dark" style="border: 0; margin: 0 auto;">
+  <img src="https://raw.githubusercontent.com/binarytrails-ai/ai-genius-copilot-app/main/docs/assets/ai-genius-logo-light.png#gh-light-mode-only" alt="Microsoft AI Genius" width="320" class="logo-light" style="border: 0; margin: 0 auto;">
+</p>
 
 # From Natural Language to Real Action with the GitHub Copilot App
 
-In this workshop you'll use the **GitHub Copilot app** to grow **Zava Brew**, a small React + TypeScript self-order coffee kiosk and barista board, describing what you want in plain language and staying in control of every change.
+Developer work involves more than writing code. Understanding unfamiliar projects, maintaining documentation, and turning scattered information into actionable next steps can require significant manual effort.
 
-## What you'll build
+This workshop explores how to move from asking AI questions to directing agents to carry out practical development tasks within defined boundaries.
 
-| Feature | What it does |
-|---------|--------------|
-| **Natural-language quick add** (Lab 1) | Type `Call mum tomorrow 6pm #family !high` and get a task with a due date, tag and priority |
-| **Focus board** (Lab 2) | An urgent/important matrix plus a short *My Day* list, so you always know what to do next |
-| **Weekly issue triage** (Lab 3) | An automation that reviews new issues every Monday and ranks them for you |
-| **Software factory board** (Lab 3) | A canvas in the Copilot app that hands each issue to an agent to triage, plan and build, and tracks its PR to done |
+## Target audience
+
+This workshop is designed for:
+
+- **Developers** interested in using AI agents to plan, implement, and validate code changes.
+- **GitHub Copilot users** who want to explore agent-driven development beyond their IDE.
+- **Software engineers** looking to incorporate project instructions, reusable skills, and automated checks into their development workflows.
+- **Technical leads and engineering teams** exploring how agents can collaborate on development tasks while keeping developers in control.
+
+You don't need prior experience with agentic development. Familiarity with GitHub, Git, and basic React or TypeScript development will be helpful.
 
 ## What you'll learn
 
-By the end of the workshop you will be able to:
+By the end of the workshop you'll be able to:
 
-1. **Run the full development loop in the Copilot app** — issue, plan, build, test, validate, pull request and merge
-2. **Keep an eye on cost** — read token, AI credit and context usage for a session
-3. **Give Copilot context and guardrails** — `/init`, custom instructions, and tests that must pass
-4. **Use skills and multiple agents** — load best practices automatically and build one feature with several agents in parallel
-5. **Automate recurring work** — schedule agent tasks and decide what is worth automating
+1. **Explore the GitHub Copilot app**: understand how it supports agent-driven development, including tasks involving project files and documentation beyond writing code
+2. **Direct agents using natural language**: define clear goals, identify relevant inputs, set boundaries, and describe the expected results
+3. **Understand planning and execution**: see how agents propose an approach, use available tools, and carry out multi-step tasks
+4. **Work with project information**: extract key details, summarize documentation, and generate structured outputs from accessible files
+5. **Review and steer agent work**: inspect proposed changes, provide feedback, and verify results before accepting them
+6. **Build a foundation for agentic workflows**: understand how instructions, context, tools, and permissions shape what an agent can do
+
+## What you'll build
+
+Throughout this workshop, you'll work with **Zava Brew**, a React and TypeScript application featuring a self-service coffee ordering kiosk and a barista order management board.
+
+![The Zava Brew self-order kiosk](../docs/assets/zava-brew-kiosk.png)
 
 ## Labs
 
-| | Lab | Level | Time |
-|---|-----|-------|------|
-| 0 | [Prerequisites and setup][ex0] | Setup | ~10 min |
-| 1 | [Meet the GitHub Copilot app: from issue to merged PR][lab1] | Beginner | ~45 min |
-| 2 | [Context, guardrails and multi-agent delivery][lab2] | Intermediate | ~50 min |
-| 3 | [Automations and a software factory][lab3] | Intermediate | ~40 min |
+Using the GitHub Copilot app, you'll progressively enhance the existing application through hands-on labs.
 
-> [!NOTE]
-> Lab 2 builds on Lab 1. If you fall behind, your copy of the repository includes a `lab-02-start` branch with Lab 1 already done.
+| | Lab | Level |
+|---|-----|-------|
+| 0 | [Setup Instructions][ex0] | Setup |
+| 1 | [Meet the Copilot App: From Issue to Merged PR][lab1] | Beginner |
+| 2 | [Context, Guardrails & Multi-Agent Delivery][lab2] | Intermediate |
+| 3 | [Automations & Agent Workflows][lab3] | Intermediate |
 
-## Tips for success
+## References
 
-1. **Be specific** — say what done looks like; acceptance criteria beat vague requests
-2. **Plan first** — use **Plan** mode for anything ambiguous or hard to undo
-3. **Review everything** — read the **Changes** tab as you would a colleague's pull request
-4. **Watch your context** — start a fresh session when the context fills up
-
-## Support
-
-- **During the workshop:** raise your hand or ask in the chat
-- **After the workshop:** open an issue in [this repository](https://github.com/binarytrails-ai/ai-genius-copilot-app/issues)
+- [GitHub Copilot app overview](https://docs.github.com/copilot/concepts/agents/github-copilot-app): an introduction to the app and its capabilities
+- [Getting started with the GitHub Copilot app](https://docs.github.com/copilot/how-tos/github-copilot-app/getting-started): official setup guidance
+- [GitHub Copilot app for Beginners](https://awesome-copilot.github.com/learning-hub/app-for-beginners/): a free, self-paced course that goes deeper on each feature
+- [Awesome GitHub Copilot](https://github.com/github/awesome-copilot): community skills, agents, instructions and canvases
+- [GitHub Copilot app changelog](https://github.com/github/app/blob/main/changelog.md)
 
 [ex0]: ./00-prereqs.md
 [lab1]: ./lab-01.md
