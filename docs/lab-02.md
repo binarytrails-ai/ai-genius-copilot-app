@@ -2,7 +2,7 @@
 summary: Use a project in the GitHub Copilot app to turn a client's scattered documents into a sourced brief and a set of actionable GitHub issues.
 ---
 
-# Lab 2 — From Customer Requirements to GitHub Issues
+# Lab 2 — Work with Project Information
 
 In this lab, you'll use **Projects** in the GitHub Copilot app to organise and analyse customer requirements for **Zava Brew**.
 

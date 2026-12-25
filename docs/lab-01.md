@@ -20,10 +20,8 @@ By the end of this lab, you'll be able to:
 1. Explore the GitHub Copilot app and its key capabilities.
 2. Implement a feature using an agent session.
 3. Use Plan mode to review and refine an implementation approach.
-4. Review, test and refine agent-generated changes, including directly in the browser.
-5. Create and merge pull requests, both manually and using Agent Merge.
-
-This lab focuses on the **customer kiosk** application.
+4. Review, test and refine agent-generated changes.
+5. Create and merge pull requests using Agent Merge.
 
 ## Before you start
 
