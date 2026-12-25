@@ -3,13 +3,12 @@
 ## Prerequisites
 
 - **GitHub account**: Use an existing account or [sign up](https://github.com/signup).
-- **Git**: Install Git from [git-scm.com](https://git-scm.com/downloads) if it's not already installed. Run `git --version` to verify the installation.
+- **Git**: Install [Git](https://git-scm.com/downloads) if it's not already installed. Run `git --version` to verify the installation.
 - **GitHub Copilot access**: Use [Copilot Free, a paid plan](https://github.com/features/copilot/plans), or access provided by your organisation.
 - **GitHub Copilot app**: [Download the app](https://github.com/features/ai/github-app) and install it for Windows, macOS, or Linux.
 - **GitHub CLI (`gh`)**: Install it from [cli.github.com](https://cli.github.com). Run `gh --version` to verify the installation.
 - **Node.js 24 or later**: Install it from [nodejs.org](https://nodejs.org). Run `node --version` to verify the installation.
-- **Visual Studio Code**: [Download VS Code](https://code.visualstudio.com/download) for Windows, macOS, or Linux. In the labs, Copilot makes the code changes for you. But you still need VS Code to view and edit the code manually if needed. 
-- **Aspire CLI (optional)**: [Aspire](https://aspire.dev) is a code-first tool for running, debugging and deploying apps made of several services. Install it with `npm install -g @microsoft/aspire-cli`. Run `aspire --version` to verify the installation.
+- **Visual Studio Code**: [Download VS Code](https://code.visualstudio.com/download) for Windows, macOS, or Linux. In the labs, Copilot makes the code changes for you. But you need VS Code to view and edit the code manually if needed. 
 
 ## Sign In to the GitHub Copilot App
 
@@ -35,7 +34,7 @@ Sign in to the GitHub CLI with the same GitHub account you use in the Copilot ap
    gh auth status
    ```
 
-   It should show **Logged in to github.com** with your GitHub username. If it shows a different account, run `gh auth logout`, then `gh auth login` again.
+   It should show **Logged in to github.com** with your GitHub username.
 
 ## Fork the Repository
 
@@ -46,7 +45,7 @@ Sign in to the GitHub CLI with the same GitHub account you use in the Copilot ap
 
 ## Open Your Repository in the Copilot App
 
-1. In the Copilot app sidebar, select **+** next to **Sessions**, then choose **Add GitHub repository**.
+1. In the Copilot app sidebar, select **+** next to **Sessions**, then choose **Add from GitHub**.
 
    ![The New menu next to Sessions, with Add GitHub repository highlighted](../docs/assets/setup/06-add-github-repository.png)
 
@@ -90,22 +89,10 @@ Use the `zava-brew` session the app just started to check that Copilot can read 
    This starts the API on port 3000 and the kiosk on port 5173.
 
 4. Open <http://localhost:5173> in your browser to see the **Kiosk**. If port 5173 is busy, the kiosk starts on the next free port, so use the `Local:` address shown in the terminal.
+
 5. Press `Ctrl+C` in the terminal to stop the app.
 
-### Run with Aspire (optional)
-
-If you installed the [Aspire CLI](#prerequisites), you can start Zava Brew with Aspire instead of `npm run dev`.
-
-1. In the same terminal, after `npm install`, run:
-
-   ```bash
-   npm run aspire:start
-   ```
-
-2. Open the dashboard link shown in the terminal. The **Resources** page lists the API (`api`) and the kiosk (`web`). Select the URL next to `web` to open the kiosk.
-3. Press `Ctrl+C` in the terminal to stop the app.
-
-You don't need Docker to run Zava Brew. Only the optional SQLite web viewer in the dashboard needs it, because it runs in a container. Without either, the API and the kiosk still run.
+Prefer to use Aspire? See [Run Zava Brew with Aspire (Optional)](./02-run-with-aspire.md).
 
 ## Create the Workshop Issues
 
@@ -118,6 +105,7 @@ The labs start from GitHub issues. A script creates them in your fork. It needs 
    ```
 
    Check that the `Repository:` line shows **your fork**.
+   
 2. Create the issues:
 
    ```bash

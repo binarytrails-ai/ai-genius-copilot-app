@@ -66,13 +66,18 @@
         // Sidebar entries. Page title, summary, level and duration come from each markdown file
         // (its first "# " heading and optional front matter: summary / level / duration).
         // Keep in sync with the lab files in docs/ and the lab cards in index.html.
+        // Set `navigation: false` on a page to keep it in the sidebar but leave it out of the
+        // workshop flow: no Previous/Next, no "Mark as complete", and not counted in progress.
         const steps = [
             { id: '00-intro', file: 'docs/00-intro.md', title: 'Overview', number: '≡' },
             { id: '01-setup', file: 'docs/01-setup.md', title: 'Setup Instructions', number: '00' },
             { id: 'lab-01', file: 'docs/lab-01.md', title: 'Lab 1 — Meet the Copilot App: From Issue to Merged PR', number: 'L1' },
             { id: 'lab-02', file: 'docs/lab-02.md', title: 'Lab 2 — Context, Guardrails & Multi-Agent Delivery', number: 'L2' },
             { id: 'lab-03', file: 'docs/lab-03.md', title: 'Lab 3 — Automations & Agent Workflows', number: 'L3' },
+            { id: '02-run-with-aspire', file: 'docs/02-run-with-aspire.md', title: 'Run with Aspire (Optional)', number: '+', navigation: false },
         ];
+
+        const flowSteps = steps.filter(s => s.navigation !== false);
 
         const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:';
         const GITHUB_RAW_BASE = isLocal ? '../' : 'https://raw.githubusercontent.com/binarytrails-ai/ai-genius-copilot-app/main/';
@@ -90,9 +95,9 @@
 
         function renderProgress() {
             const done = getCompleted();
-            const count = steps.filter(s => done.has(s.id)).length;
-            $('progressFill').style.width = `${(count / steps.length) * 100}%`;
-            $('progressLabel').textContent = `${count} of ${steps.length} complete`;
+            const count = flowSteps.filter(s => done.has(s.id)).length;
+            $('progressFill').style.width = `${(count / flowSteps.length) * 100}%`;
+            $('progressLabel').textContent = `${count} of ${flowSteps.length} complete`;
         }
 
         // ---------- navigation ----------
@@ -106,17 +111,23 @@
             renderProgress();
         }
 
+        // Previous/Next only move between pages in the workshop flow.
+        function neighbour(direction) {
+            const i = flowSteps.indexOf(steps[currentIndex]);
+            return i < 0 ? undefined : flowSteps[i + direction];
+        }
+
         function buildFooterNav() {
-            const prev = steps[currentIndex - 1];
-            const next = steps[currentIndex + 1];
+            const prev = neighbour(-1);
+            const next = neighbour(1);
             $('navFooter').innerHTML =
                 (prev ? `<a class="nav-card prev" href="?step=${prev.id}"><small>← Previous</small><span>${esc(prev.title)}</span></a>` : '') +
                 (next ? `<a class="nav-card next" href="?step=${next.id}"><small>Next →</small><span>${esc(next.title)}</span></a>` : '');
         }
 
         function navigate(direction) {
-            const i = currentIndex + direction;
-            if (i >= 0 && i < steps.length) window.location.href = `?step=${steps[i].id}`;
+            const step = neighbour(direction);
+            if (step) window.location.href = `?step=${step.id}`;
         }
 
         function getStepFromURL() {
@@ -236,6 +247,7 @@
         }
 
         function renderCompleteRow(step, title, meta) {
+            if (!flowSteps.includes(step)) return; // the row starts hidden
             const done = getCompleted().has(step.id);
             $('completeRow').hidden = false;
             $('completeText').textContent = done ? `You've completed "${step.title}".` : `Finished "${step.title}"? Mark it complete to track your progress.`;
@@ -249,7 +261,7 @@
                 buildSidebar();
                 renderHeader(step, title, meta);
                 renderCompleteRow(step, title, meta);
-                if (set.has(step.id) && steps.every(s => set.has(s.id)) && typeof confetti === 'function') {
+                if (set.has(step.id) && flowSteps.every(s => set.has(s.id)) && typeof confetti === 'function') {
                     confetti({ particleCount: 120, spread: 75, origin: { y: 0.7 } });
                 }
             };

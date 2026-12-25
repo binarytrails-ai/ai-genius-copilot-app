@@ -142,6 +142,7 @@ html[data-theme="light"] .header { background: var(--doc-surface); }
 
 /* Completion + prev/next */
 .complete-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 3rem; padding: 1rem 1.25rem; border: 1px solid var(--doc-border); border-radius: 8px; background: var(--doc-band); }
+.complete-row[hidden] { display: none; }
 .complete-row p { font-size: 0.9rem; color: var(--doc-muted); }
 .complete-btn { font: inherit; font-size: 0.875rem; font-weight: 600; padding: 0.5rem 1rem; border-radius: 6px; border: 1px solid var(--doc-accent); background: var(--doc-accent); color: #fff; cursor: pointer; }
 .complete-btn.done { background: transparent; color: var(--c-tip); border-color: var(--c-tip); }
