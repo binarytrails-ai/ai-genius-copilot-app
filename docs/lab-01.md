@@ -53,7 +53,7 @@ When working with an agent session, you can configure how Copilot approaches the
   - **Plan:** Generate and refine an implementation plan before making changes.
   - **Autopilot:** Allow the agent to work through the task independently.
 - **Tool permissions** determine when approval is required
-  - **Ask every time:** Require approval for each action.
+  - **Always Ask:** Require approval for each action.
   - **Assisted:** Require approval for certain actions.
   - **Approve all:** Automatically approve all actions.
 - **Model** sets which AI model the session uses.
@@ -262,8 +262,6 @@ You can also use the following commands:
 
 If you have additional time, explore one of the following activities.
 
-- **Explore Autopilot mode:** Implement **Add a "Surprise me" button** using **Autopilot** mode, and compare the experience with **Interactive** mode.
-- **Extend CI validation:** Implement **Run the Playwright tests in CI** to include end-to-end tests in the automated workflow.
 - **Build on the milk feature:** Implement **Ask whether the order is dine in or takeaway**. It modifies the same cart and order files, so start it after the milk pull request is merged.
 - **Explore code review capabilities:** Use `/review` or `/security-review` (public preview) to examine changes in an agent session.
 
@@ -274,9 +272,3 @@ For the first three, open the issue, select **New session** and check that **New
 - [Working with agent sessions](https://docs.github.com/en/copilot/how-tos/github-copilot-app/agent-sessions)
 - [Managing issues and pull requests](https://docs.github.com/en/copilot/how-tos/github-copilot-app/managing-issues-and-pull-requests)
 - [Getting a second opinion](https://docs.github.com/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/getting-a-second-opinion)
-
-## Next: Lab 2
-
-In this lab, you explored how the GitHub Copilot app supports implementation, planning, testing and pull request workflows.
-
-In [Lab 2](./lab-02.md), you'll build on this experience by introducing project documentation and customer requirements, and explore how Copilot can use that context to inform development decisions.

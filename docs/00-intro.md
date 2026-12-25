@@ -49,7 +49,7 @@ Using the GitHub Copilot app, you'll progressively enhance the existing applicat
 |---|-----|-------|
 | 0 | [Setup Instructions][ex0] | Setup |
 | 1 | [Explore the GitHub Copilot App][lab1] | Beginner |
-| 2 | [From Messy Documents to GitHub Issues][lab2] | Intermediate |
+| 2 | [From Customer Requirements to GitHub Issues][lab2] | Intermediate |
 | 3 | [From Backlog to Today's Plan][lab3] | Intermediate |
 
 ## References

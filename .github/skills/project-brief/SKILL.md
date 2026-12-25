@@ -11,6 +11,7 @@ Read every document you were given before you write anything. Then fill in the t
 
 - Use only the documents provided. If something isn't stated, write "Not stated".
 - Name the source file for every point.
+- A requirement is something the client asks the product to do. If its details are missing or conflicting, list the requirement and put the unsettled detail under open questions.
 - A decision is something the documents agree on. If they disagree, list it as an open question and give each version.
 - Don't choose between conflicting answers.
 - Name an owner for an action only if the documents do.
@@ -24,6 +25,9 @@ Read every document you were given before you write anything. Then fill in the t
 
 ## Summary
 Who the client is, what they want and why, in three to five sentences.
+
+## Requirements
+- <what the product must do> (source: <file>)
 
 ## Decisions
 - <decision> (source: <file>)
