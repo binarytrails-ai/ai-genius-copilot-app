@@ -1,164 +1,309 @@
 ---
-summary: Get to know the GitHub Copilot app by taking one feature of the Genius Todo app all the way from a GitHub issue to a merged pull request.
-level: Beginner
-duration: ~45 min
+summary: Explore the GitHub Copilot app through a practical development workflow, from planning and implementing features to reviewing changes and merging a pull request.
 ---
 
-# Lab 1 — Meet the Copilot App: From Issue to Merged PR
+# Lab 1 — Explore the GitHub Copilot App
 
-You'll add **natural-language quick add** to Genius Todo: type `Call mum tomorrow 6pm #family !high` and get a task titled *Call mum*, due tomorrow at 18:00, tagged *family*, with high priority.
+In this lab, you'll explore the GitHub Copilot app using **Zava Brew**, a self-service coffee ordering application.
 
-Along the way you'll use the loop that real teams use, with Copilot doing the heavy lifting and you staying in charge:
+You'll implement and review the following feature requests while exploring how Copilot supports different stages of the development lifecycle.
 
-1. File an issue with details of what needs to be done.
-2. Create a plan of what needs to be built.
-3. Build and review the code.
-4. Run the tests to validate the code.
-5. Manually validate the new functionality.
-6. Create a pull request.
-7. Once the code is reviewed and CI passes, merge it.
+| Feature | Description |
+|---|---|
+| **Menu search** | Find a drink by name across all menu categories, without knowing which tab it's on |
+| [Choose your milk](https://github.com/binarytrails-ai/ai-genius-copilot-app/blob/main/.github/workshop-issues/02-choose-your-milk.md) | Pick a milk for each coffee in the cart, and save the choice with the order |
 
-## Tour the app
+## Learning objectives
 
-Take two minutes to find your way around.
+By the end of this lab, you'll be able to:
 
-| Area | What it's for |
-|------|---------------|
-| **New** | Start a session in a repository, or a **Chat** that isn't tied to one |
-| **Pull requests** / **Issues** | Your PRs and issues across repositories, with filters |
-| **Automations** | Agent tasks that run on a schedule (Lab 3) |
-| **Customize** | Plugins, **Skills**, **MCP** servers and Canvas extensions (Lab 2) |
-| **Projects** | Your repositories, with their sessions listed underneath |
+1. Explore the GitHub Copilot app and its key capabilities.
+2. Implement a feature using an agent session.
+3. Use Plan mode to review and refine an implementation approach.
+4. Review, test and refine agent-generated changes, including directly in the browser.
+5. Create and merge pull requests, both manually and using Agent Merge.
 
-Below the prompt box of every session you'll find:
+This lab focuses on the **customer kiosk** application.
 
-- **Mode** — **Interactive** (you guide each step), **Plan** (Copilot proposes a plan and waits for approval before editing) or **Autopilot** (Copilot works through the task on its own).
-- **Tool permissions** — **Ask every time**, **Assisted** or **Approve all**. Stay on **Ask every time** or **Assisted** for this lab so you see each action before it runs.
-- **Workspace** — **New worktree** gives the session its own branch and folder, so several sessions can work in parallel without stepping on each other.
-- **Model** — the model and reasoning effort for this session.
+## Before you start
 
-In the prompt box, type `#` to reference an issue, `@` to reference a file and `/` for commands.
+- Complete the [Setup Instructions](./01-setup.md), including creating the workshop issues.
+- Open the **Actions** tab in your `zava-brew` fork on GitHub and enable workflows if prompted.
+- If Zava Brew is still running from setup, stop it using `Ctrl+C` in the terminal.
 
-## Step 0 — Get to know the codebase
+## Explore the Copilot app
 
-Start a session in your `zava-brew` project (**Interactive** mode, **Current checkout**) and send:
+Before starting the exercises, take a few minutes to familiarise yourself with the app.
 
-```text
-Explain this repository to me in a few bullet points: what the app in src/client/ does, how state is managed, and how it is tested. Then install the dependencies in src/client/, run the tests, start the dev server and open the app in the integrated browser.
-```
+| Area | Purpose |
+|---|---|
+| **Projects** | Organise work around a shared goal and supporting documents |
+| **Sessions** | Work with coding agents in a repository |
+| **Chats** | Ask questions outside a repository-specific session |
+| **Issues / Pull requests** | Access issues and pull requests across repositories |
+| **Automations** | Configure agent tasks that run on a schedule or on demand |
+| **Customize** | Manage skills, MCP servers and other extensions |
 
-Approve the commands as Copilot asks. Add a couple of tasks in the integrated browser to see the starting point.
+### Session controls
 
-## Step 1 — File the issue
+When working with an agent session, you can configure how Copilot approaches the task.
 
-Good results start with a clear issue. In the same session, send:
+- **Mode** determines how the agent works:
+  - **Interactive:** Collaborate with the agent throughout implementation.
+  - **Plan:** Generate and refine an implementation plan before making changes.
+  - **Autopilot:** Allow the agent to work through the task independently.
+- **Tool permissions** determine when approval is required
+  - **Ask every time:** Require approval for each action.
+  - **Assisted:** Require approval for certain actions.
+  - **Approve all:** Automatically approve all actions.
+- **Model** sets which AI model the session uses.
+- **Prompt box** shortcuts add context or run commands:
+  - `#` to reference an issue.
+  - `@` to reference a file.
+  - `/` to access available commands.
 
-```text
-Create a GitHub issue in this repository titled "Natural-language quick add" using the feature request template. Do not implement it.
+## 1.1 — Implement menu search
 
-Summary: let people type a task the way they would say it, and turn it into a structured task.
+### Start the session
 
-Acceptance criteria:
-- "Call mum tomorrow 6pm #family !high" creates a task titled "Call mum", due tomorrow at 18:00, tagged "family", with high priority
-- Dates: today, tonight, tomorrow, weekday names (optionally with "on" or "next") and "in N days"
-- Times: 6pm, 6:30pm and 18:00, optionally preceded by "at"
-- Any number of #tags, and !high / !med / !low for priority
-- Anything that isn't recognised stays in the title
-- Tasks show their due date, tags and priority as small chips; overdue tasks stand out
-- While typing, a preview under the input shows what will be added
-- Unit tests for the parser and a component test for the UI; all existing tests still pass
-```
-
-Open **Issues** in the sidebar and find your new issue under **Created by me**.
-
-## Step 2 — Plan before you build
-
-1. Open the issue and select **New session**.
-2. Choose **New worktree**, set the mode to **Plan**, and keep your model.
-3. Send:
-
-```text
-Plan how to implement this issue. Keep the parser in a separate, pure module with no new dependencies, list the files you'll change and the tests you'll add, and stop before making any edits.
-```
-
-Read the plan. Ask for at least one change — for example *"Also handle 'next monday' and add a test for an invalid time like 13pm."* When you're happy, approve it and choose **Interactive** to continue.
+1. In the sidebar, select **+** next to **Sessions**, then choose your `zava-brew` repository.
+2. Below the prompt box, select **New worktree** with `main` as the base branch. If the app asks you to review the repository's configuration, accept it. It installs the dependencies of the repository in each new worktree.
 
 > [!TIP]
-> Plan mode is worth it for anything ambiguous, cross-cutting or expensive to undo. Fixing a plan costs far fewer tokens than fixing code.
+> A **Git worktree** provides an isolated working directory and branch for each session. This allows multiple agents to work on the same repository without interfering with each other's changes.
 
-## Step 3 — Build and review the code
+3. Open the mode menu and select **Interactive**. In the same menu, set **Tool permissions** to **Assisted**.
+4. Enter the following prompt:
 
-Let Copilot implement the plan, approving actions as it asks. Then open the right-hand flyout and select the **Changes** tab. Read every file's diff, as you would a colleague's pull request.
+   ```text
+   Add a search field above the menu so customers can find a drink by name across all categories.
 
-Ask for one refinement using an `@` file reference, for example:
+   - Ignore case
+   - Clearing the search brings back the category they were on
+   - Show a friendly message when nothing matches
+   - Use the menu the app already loads, and don't change the API
 
-```text
-In @src/client/src/parseTask.ts, add a short comment above each regular expression explaining what it matches.
-```
+   Add tests and run the relevant checks.
+   ```
 
-## Step 4 — Run the tests
+Copilot will begin exploring the repository and implementing the requested changes. Respond if it asks for approval.
 
-```text
-Run the type check and the full test suite in src/client/. If anything fails, fix it and run them again. Then tell me which new tests you added and which edge cases they cover.
-```
+### Review the changes
 
-You should see the original tests plus new parser and component tests, all passing.
+Once Copilot completes the implementation, open **Changes** to review the code.
 
-## Step 5 — Validate it yourself
+1. Examine the changes and confirm they align with the feature requirements.
+2. Check that the implementation doesn't introduce unnecessary changes, particularly to the API.
 
-Open the app in the integrated browser (ask Copilot to start the dev server if it isn't running) and try these:
+If you identify an issue, provide feedback in the session and ask Copilot to address it.
 
-| Type this | You should get |
-|-----------|----------------|
-| `Call mum tomorrow 6pm #family !high` | *Call mum* · high · Tomorrow 18:00 · #family |
-| `Pay rent in 3 days #home` | *Pay rent* · a date three days out · #home |
-| `Standup at 9:30am !med` | *Standup* · medium · Today 09:30 |
-| `Read chapter 13pm` | *Read chapter 13pm*, with no chips (13pm isn't a time) |
+### Test the application
 
-Want to polish the UI? Use the browser's element picker to select a chip and ask Copilot to restyle just that element.
-
-## Step 6 — Create the pull request
-
-1. In the session toolbar, select **Create PR** (or type `/pr-open`).
-2. Review the generated title and description: does it link the issue and explain how to test?
-3. **Paid plans:** on GitHub, open **Reviewers** and request **Copilot**. Read its comments in **Files changed** and apply a **Fix** or reply.
-   **Copilot Free:** review the diff yourself and leave at least one comment.
-
-## Step 7 — Let CI pass, then merge
-
-The repository's **CI** workflow type-checks, tests and builds the app on every pull request.
-
-- If a check fails, run `/pr-fix-checks` in the session and let Copilot fix it.
-- When checks are green, turn on **Agent Merge** (or run `/pr-merge`). Copilot addresses review comments, fixes failing checks, resolves conflicts and merges once everything is green.
-
-Pull `main` and try the feature once more.
-
-## How many tokens did that cost?
-
-Every session tracks what it uses. Open the **usage control** to the left of the microphone, next to **Send**:
-
-| Tab | What it shows |
-|-----|---------------|
-| **Plan** | Usage against your Copilot plan, when that information is available |
-| **Session** | AI credits used by the current session |
-| **Tokens** | Input, cached, output and reasoning tokens |
-| **Context** | How much of the model's context window is in use |
-
-You can also type:
-
-- `/usage` — usage and rate-limit details for your plan
-- `/context` — how full this session's context is
-- `/chronicle cost-tips` — suggestions to reduce cost based on how you've been working
+Select the **Run** button at the top right. The kiosk opens in the browser canvas when it's ready.
 
 > [!TIP]
-> Most bad results are context problems. When **Context** gets close to full, start a fresh session for the next task rather than pushing on.
+> If **Run** says that `concurrently` is not recognized, the dependencies aren't installed yet. Open the session terminal with ``Ctrl+` ``, run `npm install`, then select **Run** again.
+
+Perform the following checks:
+
+| Action | Expected result |
+|---|---|
+| Search for `mocha` | Mocha appears in the results |
+| Search for `LATTE` | Latte, Chai Latte and Iced Latte appear across categories |
+| Search for `zzz` | A friendly message appears with an option to clear the search |
+| Open **Tea & more**, search, then clear | The original **Tea & more** category is restored |
+| Add a drink from the results and place an order | The order completes successfully |
+
+### Create and merge the pull request
+
+1. Open the **Run** menu and select **Stop** to stop the application.
+2. Select **Create PR**.
+3. Confirm that the base repository is **your fork**, not the original repository.
+4. Review the pull request title, description and changes.
+5. Wait for the **CI** workflow to complete. It runs the type check, automated tests and application build.
+6. If any checks fail, return to the session and ask Copilot to resolve them.
+7. Once the checks pass, merge the pull request into your fork.
+
+For the next feature, you'll explore how **Agent Merge** can automate parts of this process.
+
+### Explore repository instructions and skills
+
+When implementing menu search, Copilot used more than the requirements provided in your prompt. Repository instructions, skills and development tools can provide additional context and guidance.
+
+Together, these components form part of the **agent harness**, the environment that supports an agent's work through context, instructions, tools, permissions and feedback.
+
+The Zava Brew repository includes the following components:
+
+| Component | Location | Purpose |
+|---|---|---|
+| **Repository instructions** | `.github/copilot-instructions.md` | Define project-specific coding conventions and development practices |
+| **Skills** | `.github/skills/` | Provide task-specific guidance and workflows |
+| **Local checks** | `npm test`, `npm run typecheck`, `npm run test:e2e` | Validate changes during development |
+| **CI workflow** | `.github/workflows/ci.yml` | Automatically validate pull requests |
+| **Tool permissions** | Session controls | Control which agent actions require approval |
+
+## 1.2 — Plan and build the milk feature
+
+The milk feature changes the cart, shared types, API and database, so agree on an approach before any code is written.
+
+### Create the plan
+
+1. In the sidebar, open **Issues**.
+2. Select **Choose your milk**.
+3. Select **New session**. The issue is already attached.
+4. Below the prompt box, select **New worktree** with `main` as the base branch.
+5. Set the mode to **Plan**.
+
+> [!TIP]
+> In **Plan mode**, the agent researches the task and proposes an approach, then waits for your approval before it edits any files. It's most useful when a task has several components, unclear requirements or significant changes, because a plan is cheaper to correct than code.
+
+
+6. Enter the following prompt, replacing any text the app has already filled in:
+
+   ```text
+   Plan this issue. List the files you'd change, how the database migration treats existing orders, and the tests you'd add. Ask me about anything unclear. Don't edit files.
+   ```
+
+### Review and refine the plan
+
+Consider whether the plan addresses:
+
+- How existing orders in the database will be handled.
+- How the API should respond to an unsupported milk selection.
+- How drinks that don't require milk, such as a Long Black, should behave.
+
+Identify an area that needs clarification or improvement. For example, provide the following feedback:
+
+```text
+Keep it small: one milk per cart line, every milk free, full cream by default. Orders sent without a milk must still work. Update the plan.
+```
+
+Review the updated plan to see how Copilot incorporates your feedback.
+
+> [!TIP]
+> Use `/rubber-duck` to request a second opinion on the plan. It asks a different model to critique the approach.
+
+### Build and test the feature
+
+1. When you're happy with the plan, approve it so that Copilot starts building. If you're asked how to continue, choose **Interactive**.
+2. When Copilot finishes, open **Changes** and compare the diff with the plan. Check that the database change is a **new** migration file, and that the tests cover the cart, the API and the kiosk.
+3. Select **Run** to open the application in the browser canvas.
+
+Perform the following checks:
+
+| Action | Expected result |
+|---|---|
+| Add a Flat White | Its cart line offers a milk choice, with full cream selected |
+| Change the milk to oat | The total stays the same |
+| Add a Long Black | Its cart line has no milk choice |
+| Place the order | The confirmation shows oat milk for the Flat White |
+
+### Give feedback on the user interface
+
+Now improve the feature by pointing at it in the running application.
+
+1. In the browser canvas, select **Pick & Polish**, then select the milk choice on a cart line.
+2. Enter:
+
+   ```text
+   Make the selected milk easier to see at a glance, and make each option easy to tap on a touch screen.
+   ```
+
+3. Check the result in the browser, then repeat the checks above.
+4. Open **Changes** to examine the updated code.
+
+If the milk choice already does this well, ask for another refinement based on your review.
+
+> [!TIP]
+> With **Pick & Polish**, selecting an element adds it to your prompt as context, so you don't have to describe where it is on the page. You can also drag to capture a region of the screen.
+
+### Merge with Agent Merge
+
+1. Select **Stop** in the **Run** menu, then ask Copilot to run the final checks:
+
+   ```text
+   Run the tests, type check and end-to-end tests one last time. Then tell me which acceptance criteria of the "Choose your milk" issue this branch meets. When I create the pull request, include "Closes #" with that issue's number in the description.
+   ```
+
+2. Select **Create PR**. As before, confirm that the base repository is **your fork**. Also check that the description includes `Closes #<issue-number>`, so that merging closes the issue.
+3. Review the pull request now, because Agent Merge can merge it without asking you again.
+4. Open the **Agent Merge** options and select what the agent may do: fix failing checks, address review comments, resolve conflicts and merge the pull request.
+5. Turn on **Agent Merge** and follow its progress in the session. If it pauses for your approval, respond in the session.
+6. When the pull request is merged, confirm that the **CI** workflow passed and that the **Choose your milk** issue is closed.
+
+> [!TIP]
+> With **Agent Merge**, the agent watches a pull request in the background, fixes what is blocking it and merges it as soon as GitHub allows. You turn it on for each pull request, and it turns itself off after the merge.
+
+> [!IMPORTANT]
+> GitHub only holds back a merge for checks that the repository marks as **required**, and a new fork has none. In your own projects, add branch protection rules before you rely on Agent Merge.
+
+## Review session usage
+
+The Copilot app provides visibility into model usage and context consumption.
+
+Open the **usage control** next to **Send** to review:
+
+- AI credits and tokens consumed by the session.
+- Context window utilisation.
+
+You can also use the following commands:
+
+| Command | Purpose |
+|---|---|
+| `/usage` | View usage information and plan limits |
+| `/context` | Inspect the session's context utilisation |
+| `/chronicle cost-tips` | Get suggestions for reducing usage based on your workflow |
+
+Some useful practices for managing usage include:
+
+- Selecting an appropriate model for the task.
+- Using Plan mode to clarify requirements before implementation.
+- Starting separate sessions for distinct tasks.
 
 ## Success criteria
 
-- [ ] An issue describes the feature with clear acceptance criteria
-- [ ] You reviewed and adjusted a plan before any code was written
-- [ ] You read the diff in the **Changes** tab
-- [ ] All tests pass locally and in CI
-- [ ] You validated the feature in the browser
-- [ ] The pull request is merged
-- [ ] You know where to see tokens, AI credits and context usage
+Before completing the lab, confirm that you have:
+
+- [ ] Explored the main areas of the GitHub Copilot app.
+- [ ] Implemented menu search without changing the API, and tested it in the browser.
+- [ ] Merged the menu search pull request yourself after successful CI checks.
+- [ ] Explored the instructions, skills and checks that guide Copilot in this repository.
+- [ ] Refined the milk plan before any code was written.
+- [ ] Built the milk feature and used Pick & Polish to refine its interface.
+- [ ] Merged the milk pull request with Agent Merge.
+
+## Go further (optional)
+
+If you have additional time, explore one of the following activities.
+
+For each task, open its issue, select **New session** and check that **New worktree** is selected.
+
+### Explore Autopilot mode
+
+Implement **Add a "Surprise me" button** using **Autopilot** mode.
+
+Compare the experience with the **Interactive** mode used earlier.
+
+### Extend CI validation
+
+Implement **Run the Playwright tests in CI** to include end-to-end tests in the automated workflow.
+
+### Explore code review capabilities
+
+Use `/review` or `/security-review` (public preview) to examine changes in an agent session.
+
+### Build on the milk feature
+
+Implement **Ask whether the order is dine in or takeaway**. It modifies the same cart and order files as the milk feature, so start it after that pull request is merged.
+
+## Learn more
+
+- [Working with agent sessions](https://docs.github.com/en/copilot/how-tos/github-copilot-app/agent-sessions)
+- [Managing issues and pull requests](https://docs.github.com/en/copilot/how-tos/github-copilot-app/managing-issues-and-pull-requests)
+- [Getting a second opinion](https://docs.github.com/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/getting-a-second-opinion)
+
+## Next: Lab 2
+
+In this lab, you explored how the GitHub Copilot app supports implementation, planning, testing and pull request workflows.
+
+In [Lab 2](./lab-02.md), you'll build on this experience by introducing project documentation and customer requirements, and explore how Copilot can use that context to inform development decisions.

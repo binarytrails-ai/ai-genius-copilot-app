@@ -1,6 +1,6 @@
 # From Natural Language to Real Action with the GitHub Copilot App
 
-A hands-on Microsoft AI Genius workshop. You use the **GitHub Copilot app** to build **Zava Brew**, a self-order coffee kiosk and barista board for a small café, written in React and TypeScript.
+A hands-on Microsoft AI Genius workshop. You use the **GitHub Copilot app** to build **Zava Brew**, a self-order coffee kiosk for a small café, written in React and TypeScript.
 
 ## Get started
 

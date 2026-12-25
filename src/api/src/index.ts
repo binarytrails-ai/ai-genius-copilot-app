@@ -15,8 +15,8 @@ if (applied.length > 0) {
 
 seedMenu(db);
 
-const server = serve({ fetch: createApp(db).fetch, port }, (info) => {
-  console.log(`Zava Brew API listening on http://localhost:${info.port}`);
+const server = serve({ fetch: createApp(db).fetch, port }, () => {
+  console.log('Zava Brew API ready');
 });
 
 function shutdown() {

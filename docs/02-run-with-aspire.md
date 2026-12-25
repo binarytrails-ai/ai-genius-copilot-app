@@ -24,7 +24,7 @@ The AppHost for Zava Brew is written in TypeScript, in `aspire-apphost/apphost.m
 
 - **`sqlite`**: The SQLite database used by the application. It shares the same database file as npm run dev and includes a web viewer (sqlite-sqliteweb) for exploring the data
 - **`api`**: The Hono API. Aspire configures its port and database connection and monitors its health.
-- **`web`**: The React kiosk and barista board.
+- **`web`**: The React customer kiosk.
 
 ## Before You Start
 

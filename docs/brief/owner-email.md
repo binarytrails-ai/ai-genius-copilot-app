@@ -1,25 +1,3 @@
-<!--
-PRESENTER NOTES (hidden — do not fix these, cleaning them up is the demo)
-
-Deliberate inconsistencies planted across docs/brief/:
-
-1. Loyalty threshold: this email says "every 10th coffee free"; meeting-notes.md says
-   free after 8, and Josh asks whether it's the 9th free.
-2. Barista board order: meeting-notes.md agrees to sort by time (oldest first), then
-   later agrees to group by drink type.
-3. Oat milk surcharge: menu-draft.csv has oat milk at 0.50 and again at 60 (cents);
-   the meeting notes argue 50c vs 60c.
-4. Mixed price formats in menu-draft.csv: "$4.50", "4.5", "450" (cents), "0.5".
-5. Duplicate Flat White (reg) in menu-draft.csv at $4.50 and $4.70, with
-   inconsistent casing ("Flat white", category "coffee").
-6. Missing category: Hot Choc has no category in menu-draft.csv.
-7. Sizes: this email says small/large; the meeting notes say reg + large; the CSV
-   mixes reg / large / lrg / med / single / pot / blank.
-8. GST: nobody knows whether prices include GST (meeting notes, TODO.txt).
-9. Specials: undefined — daily special on the home screen vs happy hour 2–3pm.
-10. Order identifier: customer name (Josh) vs order number (Maria).
--->
-
 **From:** Maria Costa
 **To:** Tran
 **Subject:** Re: Re: the kiosk idea!!

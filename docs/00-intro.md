@@ -37,7 +37,7 @@ By the end of the workshop you'll be able to:
 
 ## What you'll build
 
-Throughout this workshop, you'll work with **Zava Brew**, a React and TypeScript application featuring a self-service coffee ordering kiosk and a barista order management board.
+Throughout this workshop, you'll work with **Zava Brew**, a self-order coffee kiosk for a small café, built with React and TypeScript. Customers browse the menu, add drinks and place their order on a touch screen.
 
 ![The Zava Brew self-order kiosk](assets/zava-brew-kiosk.png)
 
@@ -48,14 +48,15 @@ Using the GitHub Copilot app, you'll progressively enhance the existing applicat
 | | Lab | Level |
 |---|-----|-------|
 | 0 | [Setup Instructions][ex0] | Setup |
-| 1 | [Meet the Copilot App: From Issue to Merged PR][lab1] | Beginner |
-| 2 | [Context, Guardrails & Multi-Agent Delivery][lab2] | Intermediate |
-| 3 | [Automations & Agent Workflows][lab3] | Intermediate |
+| 1 | [Explore the GitHub Copilot App][lab1] | Beginner |
+| 2 | [From Messy Documents to GitHub Issues][lab2] | Intermediate |
+| 3 | [From Backlog to Today's Plan][lab3] | Intermediate |
 
 ## References
 
 - [GitHub Copilot app overview](https://docs.github.com/copilot/concepts/agents/github-copilot-app): an introduction to the app and its capabilities
 - [Getting started with the GitHub Copilot app](https://docs.github.com/copilot/how-tos/github-copilot-app/getting-started): official setup guidance
+- [GitHub Copilot app how-to guides](https://docs.github.com/en/copilot/how-tos/github-copilot-app): the full set of official how-to guides for the app
 - [GitHub Copilot app for Beginners](https://awesome-copilot.github.com/learning-hub/app-for-beginners/): a free, self-paced course that goes deeper on each feature
 - [Awesome GitHub Copilot](https://github.com/github/awesome-copilot): community skills, agents, instructions and canvases
 - [GitHub Copilot app changelog](https://github.com/github/app/blob/main/changelog.md)

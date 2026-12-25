@@ -45,7 +45,7 @@ Sign in to the GitHub CLI with the same GitHub account you use in the Copilot ap
 
 ## Open Your Repository in the Copilot App
 
-1. In the Copilot app sidebar, select **+** next to **Sessions**, then choose **Add from GitHub**.
+1. In the Copilot app sidebar, select **+** next to **Sessions**, then choose **Add GitHub repository**.
 
    ![The New menu next to Sessions, with Add GitHub repository highlighted](../docs/assets/setup/06-add-github-repository.png)
 

@@ -1,0 +1,14 @@
+# Settings for the GitHub Copilot app.
+scripts:
+  # A new worktree has no node_modules, so install dependencies when a session is created.
+  - name: Setup
+    command: npm install
+    triggers:
+      - session.create
+  # Used by the Run button in a session.
+  - name: Run
+    command: npm run dev
+
+# Open the kiosk: match the port in Vite's "Local:" line, with or without terminal colour codes.
+server_ready_pattern: 'Local(?:\x1b\[[0-9;]*m)*:\s+(?:\x1b\[[0-9;]*m)*http://localhost:(?:\x1b\[[0-9;]*m)*([0-9]+)'
+auto_open_in_browser: true
