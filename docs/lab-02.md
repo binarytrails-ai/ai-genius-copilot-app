@@ -1,175 +1,210 @@
----
-summary: Use a project in the GitHub Copilot app to turn a client's scattered documents into a sourced brief and a set of actionable GitHub issues.
----
-
 # Lab 2 — Work with Project Information
 
-In this lab, you'll use **Projects** in the GitHub Copilot app to organise and analyse customer requirements for **Zava Brew**.
+In this lab, you'll use **Projects** in the GitHub Copilot app to organise customer documents, analyse requirements, and turn discussions into actionable GitHub issues for **Zava Brew**.
 
-You'll work with documents provided by Maria Costa, the café owner, to identify requirements and inconsistencies, and turn a meeting transcript into actionable GitHub issues. You'll also explore how projects provide shared context across development activities.
+> [!NOTE]
+> Projects are in public preview, so some names and buttons may differ slightly from these instructions.
 
-Maria has provided the following documents:
+You'll work with documents provided by Maria, the café owner, to understand what the business needs, identify conflicting requirements, and create a project brief. You'll then use a meeting transcript to create GitHub issues for a new loyalty program.
+
+Maria has shared the following documents:
 
 | Document | Contents |
 |---|---|
-| `owner-email.md` | What Maria wants from the kiosk, and why |
-| `meeting-notes.md` | Notes from a catch-up with Maria, Josh (barista) and Tran (Maria's nephew) |
-| `menu-draft.csv` | A draft menu with sizes, prices and extras |
-| `TODO.txt` | Unfinished tasks and unanswered questions |
-| `loyalty-meeting-transcript.md` | A recorded follow-up meeting about the loyalty program |
-
-## What you'll accomplish
-
-| Outcome | Description |
-|---|---|
-| **Project brief** | Consolidate requirements, decisions and open questions with source references |
-| **Loyalty program** | Create feature requests from a meeting transcript |
+| `owner-email.md` | Maria's goals and expectations for the kiosk |
+| `meeting-notes.md` | Notes from a discussion with Maria and other stakeholders |
+| `menu-draft.csv` | Draft menu with drink sizes, prices, and extras |
+| `TODO.txt` | Outstanding tasks and unanswered questions |
+| `loyalty-meeting-transcript.md` | Follow-up discussion about the loyalty program |
 
 ## Learning objectives
 
 By the end of this lab, you'll be able to:
 
-1. Create a project and organise supporting documents using its Library.
-2. Analyse customer requirements and verify information against source documents.
-3. Create GitHub issues from customer requirements.
+1. Create a project and organise supporting documents in its Library.
+2. Analyse customer requirements and verify findings against source documents.
+3. Use a project skill to generate a structured project brief.
+4. Create GitHub issues from customer discussions.
 
 ## Before you start
 
 - Complete the [Setup Instructions](./01-setup.md).
 
-> [!NOTE]
-> Projects are in public preview, so names and buttons may differ slightly from these steps.
+## Explore Projects
 
-## Explore projects
+**Projects** bring together related work, documents, and agent sessions in one place.
 
-**Projects** bring together related work, documents and agent sessions around a shared goal.
-
-Unlike individual sessions, which focus on specific tasks, projects can coordinate activities across **multiple repositories** or work that doesn't require a repository.
+Unlike individual sessions that focus on specific tasks, projects provide shared context across activities. They can also span **multiple repositories** or support work that doesn't require a repository.
 
 In this lab, you'll create a project connected to your `zava-brew` repository.
 
-The right-hand panel provides access to:
+The right-hand panel includes three tabs:
 
 | Tab | Purpose |
 |---|---|
-| **Overview** | Track the project's work, including sessions that need your input |
-| **Library** | Share supporting material with Copilot and find the files it creates |
-| **Automations** | Review tasks that run on a schedule |
+| **Overview** | Track project activity, including sessions that need your input |
+| **Library** | Add supporting documents and access files created by Copilot |
+| **Automations** | View and manage scheduled tasks |
 
-## 2.1 — Understand the requirements
+## 2.1: Understand the requirements
 
-In this exercise, you'll give Copilot access to Maria's documents and check a feature against what they say.
+Before implementing a feature, it's important to understand what the customer actually needs.
+
+In this exercise, you'll use Copilot to compare an existing GitHub issue with the customer documents and the application's current implementation.
 
 ### Create the project
 
-Start by making the customer documents available to the project.
+First, add the customer documents to a new project.
 
 1. Open the [customer documents repository](CUSTOMER_DOCUMENTS_REPO_URL) on GitHub.
-2. Select **Code** → **Download ZIP**, then extract the files to a folder named `cafe-documents` on your computer.
+2. Select **Code** → **Download ZIP**, then extract the files into a folder named `cafe-documents`.
 3. In the Copilot app sidebar, select **+** next to **Projects**.
 4. Under **Which repositories should this Project use?**, add your `zava-brew` fork.
-5. In the right-hand panel, open **Library**.
-6. Select **Add** → **Add folder…**, then choose the `cafe-documents` folder.
+5. Open the **Library** tab in the right-hand panel.
+6. Select **Add** → **Add folder…** and choose the `cafe-documents` folder.
 
-### Ask questions about the documents
+### Analyse the customer requirements
 
-The **Choose your milk** issue in your repository offers every milk at no additional cost. Use Copilot to check whether this matches the customer's documents, and verify its findings against the original sources.
+Your repository contains an issue called **Choose your milk**, which specifies that all milk options should be available at no additional cost.
 
-1. Paste the following prompt into the project's prompt box, but don't send it yet:
+But does this match what Maria requested?
+
+Let's use Copilot to compare the issue, customer documents, and existing implementation.
+
+1. Enter the following prompt in the project's conversation, but don't send it yet:
 
    ```text
-   Compare the "Choose your milk" issue with the documents in this project's Library.
+   Compare the "Choose your milk" issue with the customer documents
+   in this project's Library.
 
-   1. Identify what the issue requires.
-   2. Compare those requirements with what the customer documents say.
-   3. Check the source code to determine what the kiosk currently implements.
+   1. Summarise what the issue requires.
+   2. Compare those requirements with the customer documents.
+   3. Examine the source code to understand what the kiosk
+      currently implements.
 
-   Highlight any differences between the issue, customer requirements and implementation.
+   Identify any differences between the issue, customer
+   requirements, and current implementation.
 
-   Quote the source for each finding. If something isn't stated, say so.
+   For each finding, quote the relevant source. If something
+   isn't specified, clearly say so.
 
-   Don't change any code, documents or issues.
+   Don't modify any code, documents, or issues.
    ```
 
-2. At the end of the prompt, add the sources as references:
+2. Add the relevant references to the end of your prompt:
    - Type `#` and select the **Choose your milk** issue.
-   - Type `@` and select `owner-email.md`. Repeat for `meeting-notes.md`, `menu-draft.csv` and `TODO.txt`.
+   - Type `@` and select `owner-email.md`.
+   - Repeat for `meeting-notes.md`, `menu-draft.csv`, and `TODO.txt`.
 3. Send the prompt.
 
-> [!TIP]
-> References point Copilot to the most relevant files and issues. It can still use the source code in the project's repositories. If a file or issue doesn't appear in the suggestions, send the prompt without it. The prompt already names the issue and the Library.
-
-4. Compare the response with the following findings:
+4. Review Copilot's findings and compare them with the following information:
 
    | Milk | What the documents say |
    |---|---|
-   | Oat | Costs extra: 50c or 60c, depending on the source |
-   | Soy | Costs 60c extra |
+   | Oat | Additional charge of 50c or 60c, depending on the source |
+   | Soy | Additional charge of 60c |
 
-5. Open at least one of the quoted files from the **Library** and confirm that the quote is accurate.
+   The GitHub issue specifies that all milk options are free, but the customer documents indicate additional charges for some alternatives. The documents also disagree on the price of oat milk.
 
-The **Choose your milk** issue specifies that all milk options are free, but the customer documents indicate additional charges for some alternatives. This demonstrates why requirements should be verified against their original sources.
+5. Open the referenced documents in the **Library** and verify that Copilot has quoted it correctly. You can next create a new issue to address the discrepancies between the GitHub issue and the customer documents. 
 
-## 2.2 — Create the project brief
 
-The repository includes a `project-brief` skill that defines how customer documents should be analysed and organised into a structured brief.
 
-You'll use this skill to consolidate the requirements while preserving source references and identifying unresolved questions.
 
-1. Open `.github/skills/project-brief/SKILL.md` in your repository and review its rules and template.
-2. In the project's conversation, enter:
+## 2.2: Create a project brief
+
+Now that you've explored the customer documents, let's bring the information together into a structured project brief.
+
+Your repository includes a `project-brief` skill that defines how Copilot should analyse customer documents and organise the findings.
+
+You'll use this skill to create a brief that captures the requirements, decisions, and questions that still need clarification.
+
+1. Open `.github/skills/project-brief/SKILL.md` in your repository and review its instructions and template.
+2. In the same project conversation, enter:
 
    ```text
-   Use the project-brief skill to create a project-brief.md for the Zava Brew customer kiosk using the documents in this project's Library.
-
-   Include requirements, decisions, open questions and source references.
-
-   Save the brief in the project's Library, not in the repository.
+   Use the /project-brief skill to create a brief for the
+   Zava Brew kiosk from the customer documents in this
+   project's Library.
    ```
 
-3. Open `project-brief.md` from the **Library** and confirm that conflicting information is listed as an open question, with its sources.
+3. Open `project-brief.md` from the **Library**. Files created by Copilot appear under **All Files** → **Agent**.
 
-> [!TIP]
-> If Copilot doesn't find the skill, add `SKILL.md` to the project's **Library** and ask Copilot to follow it.
+   If the file isn't there, ask Copilot to save the brief as `project-brief.md` in the project's Library.
 
-## 2.3 — Create issues for the loyalty program
 
-The project brief identifies the loyalty reward as an open question. The business team have since discussed the loyalty program in a follow-up meeting.
+## 2.3: Create issues for the loyalty program
 
-In this exercise, you'll analyse the meeting transcript and create GitHub issues that capture the agreed requirements, unresolved questions and dependencies.
+The project brief identifies unanswered questions about the loyalty program.
+
+Maria and the team have since discussed the loyalty program in a follow-up meeting. The transcript contains new requirements, decisions, and questions that still need to be resolved.
+
+In this exercise, you'll use Copilot to turn that discussion into actionable GitHub issues.
 
 ### Create the issues
 
-1. Below the project's prompt box, open the mode menu and set **Tool permissions** to **Always Ask**. Copilot now asks for your approval before it creates each issue.
-2. Paste the following prompt into the same project conversation, but don't send it yet:
+1. Below the project's prompt box, open the mode menu and set **Tool permissions** to **Always Ask**. Copilot will then ask for your approval before it creates each issue.
+2. Enter the following prompt, but don't send it yet:
 
    ```text
-   Create GitHub issues in my zava-brew repository from loyalty-meeting-transcript.md. Take the requirements from this file, and use the source code to identify what each issue needs to change. Follow the repository's feature request template.
+   Draft GitHub issues for the loyalty program in my zava-brew
+   fork, based on loyalty-meeting-transcript.md.
 
-   - Split the work into small issues that can be built and tested separately.
-   - Give the transcript timestamp for each requirement. If someone changed their mind, use the final decision
-   - List anything undecided under "Open questions for the café" in the issue it affects. Don't choose an answer
-   - Note which issues depend on others
-   - Leave out the barista screen
+   1. List the requirements agreed in the transcript. If a
+      decision changes during the meeting, use the final one.
+   2. Examine the source code to find what needs to change.
+   3. Check the existing issues to avoid duplicates.
+   4. Split the work into small issues that can each be built
+      and tested separately.
 
-   Show me the drafts before you create anything. Don't write any code.
+   For each issue:
+   - Follow the repository's feature request template.
+   - Quote the transcript, with its timestamp, for each
+     requirement.
+   - Write acceptance criteria that can be tested.
+   - Add an "Open questions for the café" section for anything
+     undecided. Don't choose an answer or make assumptions.
+   - List the draft issues it depends on, by title.
+
+   Exclude changes to the barista screen.
+
+   Show me the drafts in the order they should be built so I can
+   review them. Don't create any issues yet.
+
+   Don't modify any code.
    ```
 
-3. At the end of the prompt, type `@` and select `loyalty-meeting-transcript.md`, then send the prompt.
-4. Review the drafts against the transcript. If anything is missing or has been assumed, ask Copilot to correct it.
-5. Ask Copilot to create the issues. For each approval request, review the title and description before you approve it.
-6. Open **Issues** in the sidebar and confirm that the issues were created.
+3. At the end of the prompt, type `@` and select `loyalty-meeting-transcript.md`.
+4. Send the prompt.
+5. Review the draft issues against the transcript. Your issues may be split differently, but they should reflect the following:
+
+   | Topic | What the transcript says | Timestamp |
+   |---|---|---|
+   | Reward | Collect eight stamps, then the next drink is free | 00:43 |
+   | Stamps | One stamp per drink, regardless of size or type | 01:03 |
+   | Privacy | Show only the last three digits of the mobile number | 01:57–02:10 |
+   | Using the reward | **Open question:** is it applied automatically, or does the customer choose when to use it? | 02:25–02:48 |
+   | Eligible drinks | **Open question:** can the free coffee be any drink? | 02:42–02:48 |
+
+6. If Copilot has missed a requirement or answered an open question itself, ask it to revise the drafts.
+7. Once you're satisfied, send the following prompt:
+
+   ```text
+   Create these issues in my zava-brew fork, in the order shown.
+   Under Dependencies, replace each issue title with its issue
+   number.
+   ```
+
+8. Open **Issues** in the sidebar and confirm that the issues were created.
 
 > [!TIP]
-> Copilot uses tools to work with services such as GitHub. If your team keeps its documents elsewhere, such as Jira or Confluence, you can connect other tools through **MCP servers** under **Customize**.
+> Copilot uses tools to work with services such as GitHub. To connect other systems, such as Jira or Confluence, add their **MCP servers** under **Customize**.
 
 ## Go further
 
-If you have additional time, explore one of the following activities.
-
-- **Correct the milk requirements:** Draft an issue to address milk pricing discrepancies, keeping conflicting prices as open questions.
-- **Build the loyalty program:** Start a session from the issue for earning stamps and use **Plan** mode to agree on the approach before any code is written.
-- **Adapt the skill:** Modify the `project-brief` template for your team's requirements and test it with another set of documents.
+- **Correct the milk requirements:** Draft an issue for the milk pricing discrepancies and list the conflicting prices as open questions.
+- **Build the loyalty program:** Start a session from the issue for earning stamps and use **Plan** mode to agree on the approach.
+- **Adapt the skill:** Change the `project-brief` template to suit your team and test it.
 
 ## Learn more
 
