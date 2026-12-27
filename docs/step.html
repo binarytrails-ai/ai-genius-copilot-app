@@ -184,6 +184,8 @@
             // Heading anchors + "In this lab" list
             const used = new Set();
             root.querySelectorAll('h2, h3').forEach(h => { h.id = slugify(h.textContent, used); });
+            // Numbered exercises ("1.1 — …") get their own heading style
+            root.querySelectorAll('h2').forEach(h => h.classList.toggle('exercise', /^\d+\.\d+\s+—/.test(h.textContent.trim())));
             const h2s = [...root.querySelectorAll('h2')];
             const toc = $('toc');
             toc.innerHTML = h2s.length

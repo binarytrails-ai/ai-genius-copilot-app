@@ -27,7 +27,7 @@ Choose where to keep your plan. It should be **outside** the repository, so that
 
 The prompts below say `<PLAN FILE>`. Replace it with your full path each time.
 
-## Step 1 — Create the triage automation
+## 3.1 — Create the triage automation
 
 1. In the sidebar, open **Automations** and select **Create automation** → **Create manually**.
 2. Name it `Kiosk triage`.
@@ -52,7 +52,7 @@ The prompts below say `<PLAN FILE>`. Replace it with your full path each time.
 6. Choose your `zava-brew` repository as the place to run it.
 7. Open the dropdown next to **Create** and select **Create and run**.
 
-## Step 2 — Check the run
+## 3.2 — Check the run
 
 Open the session the automation started. If it asks for permission to write the plan file, check the path and approve it.
 
@@ -64,7 +64,7 @@ Then check:
 
 If the ranking isn't useful, edit the automation's prompt and select its play button to run it again.
 
-## Step 3 — View the plan on a canvas
+## 3.3 — View the plan on a canvas
 
 A canvas is a panel in the app that you and Copilot can both edit. In the same session, send this with your own path:
 
@@ -87,7 +87,7 @@ You decide the order, and Copilot can question it.
 > [!TIP]
 > If the canvas doesn't work, ask Copilot to fix what you see. You can also open the plan file in any editor and carry on with the lab.
 
-## Step 4 — Start on the top issue
+## 3.4 — Start on the top issue
 
 1. In the sidebar, open **Issues** and select the issue at the top of your **Today** list.
 2. Select **New session**. Below the prompt box, check that **New worktree** is selected, then set the mode to **Plan**.
@@ -99,7 +99,7 @@ You decide the order, and Copilot can question it.
 
 You're back at the start of the development loop: plan, build, test, review and merge. This time, the work was picked from real customer feedback.
 
-## Step 5 — Local or cloud?
+## 3.5 — Local or cloud?
 
 You ran this automation **locally**. Here's how the two options compare:
 

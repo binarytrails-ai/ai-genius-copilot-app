@@ -1,7 +1,3 @@
----
-summary: Explore the GitHub Copilot app through a practical development workflow, from planning and implementing features to reviewing changes and merging a pull request.
----
-
 # Lab 1 — Explore the GitHub Copilot App
 
 In this lab, you'll explore the GitHub Copilot app using **Zava Brew**, a self-service coffee ordering application.
@@ -48,7 +44,7 @@ When working with an agent session, you can configure how Copilot approaches the
 
 - **Mode** determines how the agent works:
   - **Interactive:** Collaborate with the agent throughout implementation.
-  - **Plan:** Generate and refine an implementation plan before making changes.
+  - **Plan:** Generate and refine an plan before making changes.
   - **Autopilot:** Allow the agent to work through the task independently.
 - **Tool permissions** determine when approval is required
   - **Always Ask:** Require approval for each action.
@@ -91,9 +87,7 @@ Copilot will begin exploring the repository and implementing the requested chang
 Once Copilot completes the implementation, open **Changes** to review the code.
 
 1. Examine the changes and confirm they align with the feature requirements.
-2. Check that the implementation doesn't introduce unnecessary changes, particularly to the API.
-
-If you identify an issue, provide feedback in the session and ask Copilot to address it.
+2. If you identify an issue, provide feedback in the session and ask Copilot to address it.
 
 ### Test the application
 
@@ -126,6 +120,8 @@ For the next feature, you'll explore how **Agent Merge** can automate parts of t
 
 The milk selection feature involves changes across the cart, shared types, API and database. In this exercise, you'll use **Plan** mode to review the implementation approach before proceeding with development.
 
+**Plan mode** allows Copilot to analyse requirements and propose an implementation approach before making code changes. It's particularly useful for features involving multiple components or complex requirements.
+
 ### Create the plan
 
 1. In the sidebar, open **Issues**.
@@ -133,39 +129,28 @@ The milk selection feature involves changes across the cart, shared types, API a
 3. Select **New session**. The issue is already attached.
 4. Below the prompt box, select **New worktree**, using `main` as the base branch.
 5. Set the mode to **Plan**.
-
-> [!TIP]
-> **Plan mode** allows Copilot to analyse requirements and propose an implementation approach before making code changes. It's particularly useful for features involving multiple components or complex requirements.
-
 6. Enter the following prompt, replacing any text the app has already filled in:
 
    ```text
-   Explore how the cart and order processing currently work, then propose an implementation plan for this issue.
+   Explore how the cart and order processing currently work, then propose a plan for this issue.
 
    Include:
    - Your recommended approach and the sequence of changes.
    - The components and files that need to change.
    - How the milk selection flows from the cart through the API to the saved order and confirmation.
    - Any assumptions, risks or questions that need clarification.
-
-   Don't make any code changes yet.
    ```
 
 ### Review and refine the plan
 
-Review the proposed implementation plan and consider whether it addresses:
-
-- Compatibility with existing orders in the database.
-- API validation for unsupported milk selections.
-- Handling drinks that don't require milk, such as a Long Black.
-
-Provide feedback to clarify or improve the proposed approach. For example:
+1. Review the proposed plan.
+2. Provide feedback to clarify or improve the proposed approach. For example:
 
 ```text
-Keep existing orders when the database is updated. They were placed before customers could choose a milk, so leave their milk blank instead of guessing one. New orders still need a milk for any drink made with it. Update the plan.
+Add a small milk carton icon beside the milk choice in the cart.
 ```
 
-Review the updated plan and confirm that your feedback has been incorporated.
+3. Review the updated plan and confirm that your feedback has been incorporated.
 
 > [!TIP]
 > Use `/rubber-duck` to request a second opinion on the plan. It asks a different model to critique the approach.
@@ -174,16 +159,16 @@ Review the updated plan and confirm that your feedback has been incorporated.
 
 Once you're satisfied with the plan, approve it and proceed with implementation. If prompted, select **Interactive** mode.
 
-### Review and test the feature
+### Review the changes
 
-Once Copilot completes the implementation:
+Once Copilot completes the implementation, open **Changes** to review the code.
 
-1. Open **Changes** and compare the implementation with the approved plan.
-2. Confirm that database changes are introduced through a **new** migration file.
-3. Confirm that automated tests cover the cart, API and kiosk.
-4. Select **Run** to open the application in the browser canvas.
+1. Examine the changes and confirm they align with the feature requirements.
+2. If you identify an issue, provide feedback in the session and ask Copilot to address it.
 
-Test the following scenarios:
+### Test the application
+
+Select **Run** to open the application in the browser canvas, then test the following scenarios:
 
 | Action | Expected result |
 |---|---|
@@ -192,7 +177,7 @@ Test the following scenarios:
 | Add a Long Black | Its cart line has no milk choice |
 | Place the order | The confirmation shows oat milk for the Flat White |
 
-### Give feedback on the user interface
+### Refine the user interface
 
 Use **Pick & Polish** to provide feedback directly on the milk selection interface.
 
@@ -204,29 +189,25 @@ Use **Pick & Polish** to provide feedback directly on the milk selection interfa
    ```
 
 3. Check the result in the browser.
-4. Open **Changes** to examine the updated code.
-
-If the milk choice already does this well, ask for another refinement based on your review.
+4. Open **Changes** to examine the updated code. If the milk choice already does this well, ask for another refinement based on your review.
 
 > [!TIP]
 > With **Pick & Polish**, selecting an element adds it to your prompt as context, so you don't have to describe where it is on the page. You can also drag to capture a region of the screen.
 
 ### Create and merge the pull request with Agent Merge
 
-1. Select **Stop** in the **Run** menu, then ask Copilot to run the final checks:
 
-   ```text
-   Run the tests, type check and end-to-end tests one last time. Then tell me which acceptance criteria of the "Choose your milk" issue this branch meets. When I create the pull request, include "Closes #" with that issue's number in the description.
-   ```
 
-2. Select **Create PR**. As before, confirm that the base repository is **your fork**. Also check that the description includes `Closes #<issue-number>`, so that merging closes the issue.
+1. Open the **Run** menu and select **Stop** to stop the application.
+2. Select **Create PR**, unless Copilot has already created the pull request. Confirm that the base repository is **your fork** and that the description includes `Closes #<issue-number>`. If that line is missing, add it so that merging closes the issue.
 3. Review the pull request and confirm that the changes are ready for merging.
-4. Open **Agent Merge** and configure the actions it can perform, including fixing failed checks, addressing review comments, resolving conflicts and merging the pull request.
-5. Enable **Agent Merge** and monitor its progress in the session. Respond if Copilot requests approval.
+4. Open **Agent Merge** and configure the actions it can perform, including fixing failed checks, addressing review comments, resolving conflicts and merging the pull request. 
+
+   If **Agent Merge** isn't available in your plan, skip steps 4 and 5 and merge the pull request yourself once the checks pass.
+5. Enable **Agent Merge** and monitor its progress in the session.
 6. Once the pull request is merged, confirm that all required checks passed and the **Choose your milk** issue is closed.
 
-> [!TIP]
-> **Agent Merge** monitors a pull request, addresses issues such as failing checks or review feedback, and merges it when the configured conditions are satisfied.
+
 
 ### Explore the agent harness
 
@@ -264,10 +245,8 @@ You can also use the following commands:
 
 ## Go further
 
-If you have additional time, explore one of the following activities.
-
-- **Build on the milk feature:** Implement **Ask whether the order is dine in or takeaway**. It modifies the same cart and order files, so start it after the milk pull request is merged.
-- **Explore code review capabilities:** Use `/review` or `/security-review` (public preview) to examine changes in an agent session.
+- **Implement another issue:** Browse the issues in your `zava-brew` fork and pick one to work on.
+- **Explore code review capabilities:** Use `/review` or `/security-review` (public preview) to review changes in an agent session.
 
 ## Learn more
 
