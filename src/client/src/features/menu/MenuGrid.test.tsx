@@ -75,6 +75,37 @@ describe('MenuGrid', () => {
     expect(onAdd).toHaveBeenCalledWith(menu.coffee![0]);
   });
 
+  it('searches across categories ignoring case, and clearing restores the previous tab', async () => {
+    mockFetch(json(menu));
+    render(<MenuGrid />);
+    await screen.findByText('Flat white');
+
+    await userEvent.click(screen.getByRole('tab', { name: 'Tea & more' }));
+    const search = screen.getByRole('searchbox', { name: /search/i });
+
+    await userEvent.type(search, 'FLAT');
+    expect(screen.getByRole('button', { name: 'Add Flat white' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Add Chai' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
+
+    await userEvent.clear(search);
+    expect(screen.getByRole('tab', { name: 'Tea & more' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('button', { name: 'Add Chai' })).toBeInTheDocument();
+  });
+
+  it('shows a message with a way back when nothing matches', async () => {
+    mockFetch(json(menu));
+    render(<MenuGrid />);
+    await screen.findByText('Flat white');
+
+    await userEvent.type(screen.getByRole('searchbox', { name: /search/i }), 'zzz');
+    const message = screen.getByRole('status');
+    expect(screen.queryByRole('button', { name: /^Add / })).not.toBeInTheDocument();
+
+    await userEvent.click(within(message).getByRole('button'));
+    expect(screen.getByRole('button', { name: 'Add Flat white' })).toBeInTheDocument();
+  });
+
   it('confirms an Add briefly without changing the button name', async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     try {

@@ -69,6 +69,7 @@ function AddButton({ item, onAdd }: { item: MenuItem; onAdd?: (item: MenuItem) =
 export const MenuGrid = memo(function MenuGrid({ onAdd }: MenuGridProps) {
   const [state, setState] = useState<State>({ status: 'loading' });
   const [active, setActive] = useState<MenuCategory | null>(null);
+  const [query, setQuery] = useState('');
   const tabRefs = useRef<Partial<Record<MenuCategory, HTMLButtonElement | null>>>({});
 
   const request = useRef<AbortController | null>(null);
@@ -139,7 +140,13 @@ export const MenuGrid = memo(function MenuGrid({ onAdd }: MenuGridProps) {
   }
 
   const current = active && categories.includes(active) ? active : categories[0]!;
-  const items = state.menu[current] ?? [];
+  const term = query.trim().toLocaleLowerCase('en-AU');
+  const searching = term !== '';
+  const items = searching
+    ? categories
+        .flatMap((c) => state.menu[c] ?? [])
+        .filter((item) => item.name.toLocaleLowerCase('en-AU').includes(term))
+    : (state.menu[current] ?? []);
 
   const onKeyDown = (event: KeyboardEvent) => {
     const index = categories.indexOf(current);
@@ -168,6 +175,22 @@ export const MenuGrid = memo(function MenuGrid({ onAdd }: MenuGridProps) {
 
   return (
     <div className="menu-grid">
+      <div className="menu-grid__search">
+        <label htmlFor="menu-search" className="menu-grid__search-label">
+          Search drinks
+        </label>
+        <input
+          id="menu-search"
+          type="search"
+          className="menu-grid__search-input"
+          placeholder="Search by name"
+          autoComplete="off"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+      </div>
+
+      {!searching && (
       <div role="tablist" aria-label="Menu categories" className="menu-grid__tabs" onKeyDown={onKeyDown}>
         {categories.map((category) => {
           const Glyph = CATEGORY_GLYPHS[category];
@@ -192,9 +215,25 @@ export const MenuGrid = memo(function MenuGrid({ onAdd }: MenuGridProps) {
           );
         })}
       </div>
+      )}
 
-      <div role="tabpanel" id="menu-panel" aria-labelledby={`tab-${current}`} tabIndex={0}>
-        <ul className="menu-grid__items" key={current}>
+      {searching && items.length === 0 ? (
+        <div className="menu-grid__message" role="status">
+          <CoffeeIllustration className="menu-grid__message-art" />
+          <h2>No drinks match “{query.trim()}”</h2>
+          <p>Check the spelling, or clear the search to see everything on the menu.</p>
+          <Button variant="secondary" onClick={() => setQuery('')}>
+            Clear search
+          </Button>
+        </div>
+      ) : (
+      <div
+        {...(searching
+          ? { role: 'region', 'aria-label': 'Search results' }
+          : { role: 'tabpanel', id: 'menu-panel', 'aria-labelledby': `tab-${current}` })}
+        tabIndex={0}
+      >
+        <ul className="menu-grid__items" key={searching ? 'search' : current}>
           {items.map((item, index) => {
             const Illustration = illustrationFor(item);
             return (
@@ -219,6 +258,7 @@ export const MenuGrid = memo(function MenuGrid({ onAdd }: MenuGridProps) {
           })}
         </ul>
       </div>
+      )}
     </div>
   );
 });
