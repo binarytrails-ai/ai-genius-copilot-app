@@ -16,20 +16,15 @@ labels: enhancement, kiosk
 
 ## Acceptance criteria
 
-- [ ] Drinks made with milk offer full cream, skim, oat, soy and almond on their cart line; full cream is the default
-- [ ] Drinks made without milk, such as Long Black, show no milk choice
+- [ ] Drinks made with milk offer full cream, skim, oat, soy and almond on their cart line, with full cream selected by default
+- [ ] Long Black, Short Black, Iced Long Black, Cold Brew, English Breakfast, Peppermint Tea and Green Tea are made without milk and show no milk choice. Every other drink on the menu takes milk
 - [ ] Every milk is free: totals don't change
 - [ ] The choice applies to the whole cart line, so two flat whites in one order share the same milk
 - [ ] The confirmation shows the chosen milk
 - [ ] The API saves the choice with the order line, and rejects an unknown milk or a milk on a drink that doesn't take it, using the existing error shape
-- [ ] An order sent without a milk is still accepted
-- [ ] The migration works on a new database and on one that already has menu items and orders
+- [ ] The API requires a milk for drinks made with milk and rejects an order without one
+- [ ] The migration works on a new database; existing local data doesn't need to be kept (`npm run db:reset`)
 - [ ] The choice works by keyboard, has an accessible name that includes the drink, and has touch targets of at least 44×44 px
-- [ ] Tests cover the cart logic, the API and the kiosk; `npm test`, `npm run typecheck` and `npm run test:e2e` pass
-
-## Visual notes
-
-Use the `zava-brew-design` skill. The choice must also fit the mobile bottom sheet.
 
 ## Out of scope
 

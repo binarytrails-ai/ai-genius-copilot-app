@@ -12,7 +12,7 @@ export interface CartState {
   clear: () => void;
 }
 
-export const itemsLabel = (count: number) => `${count} ${count === 1 ? 'item' : 'items'}`;
+const itemsLabel = (count: number) => `${count} ${count === 1 ? 'item' : 'items'}`;
 
 const summary = (cart: Cart) => `${itemsLabel(cartCount(cart))} in your order, ${formatCents(cartTotalCents(cart))}.`;
 

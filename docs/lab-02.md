@@ -105,7 +105,6 @@ The **Choose your milk** issue in your repository offers every milk at no additi
    |---|---|
    | Oat | Costs extra: 50c or 60c, depending on the source |
    | Soy | Costs 60c extra |
-   | Almond | Maria thinks it costs extra, but no price is given |
 
 5. Open at least one of the quoted files from the **Library** and confirm that the quote is accurate.
 

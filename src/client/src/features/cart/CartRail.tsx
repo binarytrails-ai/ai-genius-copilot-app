@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { cartCount, cartTotalCents, type CreateOrderResponse } from '@zava-brew/shared';
+import { cartTotalCents, type CreateOrderResponse } from '@zava-brew/shared';
 import { CupMark } from '../../components/brand/CupMark';
 import { CartIcon, CloseIcon } from '../../components/icons';
 import { Button } from '../../components/ui/Button';
@@ -8,7 +8,7 @@ import { QuantityStepper } from '../../components/ui/QuantityStepper';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { LoyaltySlot } from '../loyalty';
 import { placeOrder } from './placeOrder';
-import { itemsLabel, type CartState } from './useCart';
+import type { CartState } from './useCart';
 import './CartRail.css';
 
 /** Below this width the cart becomes a summary bar that opens a bottom sheet. Matches Kiosk.css. */
@@ -17,16 +17,6 @@ const COMPACT_CART_QUERY = '(max-width: 899.98px)';
 export interface CartRailProps {
   cartState: CartState;
   onPlaced: (order: CreateOrderResponse) => void;
-}
-
-/** A small count that pops once when it changes (the key remounts it, replaying @starting-style). */
-function CountBadge({ count }: { count: number }) {
-  if (count === 0) return null;
-  return (
-    <span key={count} className="cart-count" aria-hidden="true">
-      {count}
-    </span>
-  );
 }
 
 function Announcer({ text }: { text: string }) {
@@ -42,7 +32,6 @@ export function CartRail({ cartState, onPlaced }: CartRailProps) {
   const sheet = useRef<HTMLDialogElement>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
   const { cart, announcement } = cartState;
-  const count = cartCount(cart);
 
   useEffect(() => {
     const dialog = sheet.current;
@@ -83,11 +72,10 @@ export function CartRail({ cartState, onPlaced }: CartRailProps) {
             <p className="cart-bar__summary">
               <span className="cart-bar__icon">
                 <CartIcon />
-                <CountBadge count={count} />
               </span>
               <span className="cart-bar__text">
-                <span className="cart-bar__label">{count === 0 ? 'Nothing in your order yet' : itemsLabel(count)}</span>
-                {count > 0 && <Price cents={cartTotalCents(cart)} className="cart-bar__total" />}
+                <span className="cart-bar__label">{cart.length === 0 ? 'Nothing in your order yet' : 'Your order'}</span>
+                {cart.length > 0 && <Price cents={cartTotalCents(cart)} className="cart-bar__total" />}
               </span>
             </p>
             <Button variant="primary" size="lg" aria-haspopup="dialog" onClick={openSheet}>
@@ -127,7 +115,6 @@ function CartPanel({ cartState, onPlaced, headingLevel, headingId, onClose }: Ca
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const empty = cart.length === 0;
-  const count = cartCount(cart);
   const Heading = headingLevel === 1 ? 'h1' : 'h2';
 
   async function submit() {
@@ -146,15 +133,8 @@ function CartPanel({ cartState, onPlaced, headingLevel, headingId, onClose }: Ca
   return (
     <>
       <div className="cart-panel__header">
-        <Heading className="cart-panel__heading">
-          {/* The sheet is named by this span alone, so its name stays "Your order" as the count changes. */}
-          <span id={headingId}>Your order</span>{' '}
-          {count > 0 && (
-            <span className="cart-panel__count">
-              <span aria-hidden="true">· </span>
-              {itemsLabel(count)}
-            </span>
-          )}
+        <Heading id={headingId} className="cart-panel__heading">
+          Your order
         </Heading>
         {onClose && (
           <Button variant="ghost" className="cart-panel__close" aria-label="Back to menu" onClick={onClose}>

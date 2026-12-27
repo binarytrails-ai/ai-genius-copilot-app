@@ -7,9 +7,9 @@ Hi Tran love,
 
 Sorry it's taken me ages, Sunday is the only night I get to sit down. OK so here's everything I can think of for the kiosk thing, I've probably forgotten heaps so just ask.
 
-Basically mornings are mad. 7 till 9 the line goes out the door and half the people just want their usual flat white and they're waiting behind someone who wants to ask about every single cake. So I want a screen on the counter where people can order themselves and pay and then just wait for their coffee. Like at Maccas but nice, not ugly. It has to look like us — warm, a bit cosy, not all white and techy.
+Basically mornings are mad. 7 till 9 the line goes out the door and half the people just want their usual flat white and they're waiting behind someone who wants to ask about every single cake. So I want a screen on the counter where people can order themselves and pay and then just wait for their coffee. It has to look like us — warm, a bit cosy, not all white and techy.
 
-Sizes are just small and large, keep it simple. Then milk (full cream, skim, oat, soy, almond — almond is extra too I think) and extras like extra shot, decaf, syrups maybe. I'll send the menu, it's in a spreadsheet somewhere, it might need a tidy.
+For extras I'm thinking extra shot, decaf, syrups maybe. I'll send the menu, it's in a spreadsheet somewhere, it might need a tidy.
 
 LOYALTY. This is the big one for me. The paper cards are a disaster, people lose them, Josh forgets to stamp them, and I'm pretty sure some people are stamping their own 😂. I want every 10th coffee free. And they just put in their mobile number, none of this download an app and make a password rubbish, my regulars are not doing that. Just the phone number and it remembers them.
 

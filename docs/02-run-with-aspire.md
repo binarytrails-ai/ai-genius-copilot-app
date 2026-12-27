@@ -1,7 +1,7 @@
 # Run Zava Brew with Aspire (Optional)
 
 > [!NOTE]
-> Using Aspire is optional for this workshop. Aspire provides an alternative way to run and monitor the application locally.
+> Aspire is optional for this workshop. It provides an alternative way to run and monitor Zava Brew locally.
 
 ## What Is Aspire?
 
@@ -28,7 +28,7 @@ The AppHost for Zava Brew is written in TypeScript, in `aspire-apphost/apphost.m
 
 ## Before You Start
 
-- Finish the [Setup Instructions](./01-setup.md), including `npm install`.
+- Complete the [Setup Instructions](./01-setup.md), including `npm install`.
 - If Zava Brew is already running with `npm run dev`, press `Ctrl+C` in that terminal to stop it before continuing with Aspire.
 
 ## Install the Aspire CLI
@@ -54,8 +54,6 @@ The AppHost for Zava Brew is written in TypeScript, in `aspire-apphost/apphost.m
    ```
 
 2. Once the application starts, the terminal displays a **Dashboard** URL. Open the full URL in your browser to access the Aspire Dashboard.
-
-   **Note:** The Dashboard URL contains an authentication token. Keep this URL private.
 
 3. In the Aspire Dashboard, check that both the API (`api`) and kiosk (`web`) show a **Running** status.
 

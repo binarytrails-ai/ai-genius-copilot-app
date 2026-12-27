@@ -11,7 +11,7 @@ You'll implement and review the following feature requests while exploring how C
 | Feature | Description |
 |---|---|
 | **Menu search** | Find a drink by name across all menu categories, without knowing which tab it's on |
-| [Choose your milk](https://github.com/binarytrails-ai/ai-genius-copilot-app/blob/main/.github/workshop-issues/02-choose-your-milk.md) | Pick a milk for each coffee in the cart, and save the choice with the order |
+| [Choose your milk](https://github.com/binarytrails-ai/ai-genius-copilot-app/blob/main/.github/workshop-issues/01-choose-your-milk.md) | Pick a milk for each coffee in the cart, and save the choice with the order |
 
 ## Learning objectives
 
@@ -65,7 +65,7 @@ When working with an agent session, you can configure how Copilot approaches the
 ### Start the session
 
 1. In the sidebar, select **+** next to **Sessions**, then choose your `zava-brew` repository.
-2. Below the prompt box, select **New worktree** with `main` as the base branch. If the app asks you to review the repository's configuration, accept it. It installs the dependencies of the repository in each new worktree.
+2. Below the prompt box, select **New worktree**, using `main` as the base branch. If the app asks you to review the repository's configuration, accept it. It installs the dependencies of the repository in each new worktree.
 
 > [!TIP]
 > A **Git worktree** provides an isolated working directory and branch for each session. This allows multiple agents to work on the same repository without interfering with each other's changes.
@@ -109,8 +109,6 @@ Perform the following checks:
 | Search for `mocha` | Mocha appears in the results |
 | Search for `LATTE` | Latte, Chai Latte and Iced Latte appear across categories |
 | Search for `zzz` | A friendly message appears with an option to clear the search |
-| Open **Tea & more**, search, then clear | The original **Tea & more** category is restored |
-| Add a drink from the results and place an order | The order completes successfully |
 
 ### Create and merge the pull request
 
@@ -133,7 +131,7 @@ The milk selection feature involves changes across the cart, shared types, API a
 1. In the sidebar, open **Issues**.
 2. Select **Choose your milk**.
 3. Select **New session**. The issue is already attached.
-4. Below the prompt box, select **New worktree** with `main` as the base branch.
+4. Below the prompt box, select **New worktree**, using `main` as the base branch.
 5. Set the mode to **Plan**.
 
 > [!TIP]
@@ -142,7 +140,10 @@ The milk selection feature involves changes across the cart, shared types, API a
 6. Enter the following prompt, replacing any text the app has already filled in:
 
    ```text
-   Plan this issue. List the files you'd change, how the database migration treats existing orders, and the tests you'd add. Ask me about anything unclear. Don't edit files.
+   Plan how to build this issue. Look at how the cart and orders work today, then give me:
+
+   - your approach, and the order you'd make the changes in
+   - how the choice of milk gets from the cart to the saved order and the confirmation
    ```
 
 ### Review and refine the plan
@@ -156,7 +157,7 @@ Review the proposed implementation plan and consider whether it addresses:
 Provide feedback to clarify or improve the proposed approach. For example:
 
 ```text
-Keep it small: one milk per cart line, every milk free, full cream by default. Orders sent without a milk must still work. Update the plan.
+Keep existing orders when the database is updated. They were placed before customers could choose a milk, so leave their milk blank instead of guessing one. New orders still need a milk for any drink made with it. Update the plan.
 ```
 
 Review the updated plan and confirm that your feedback has been incorporated.
@@ -166,7 +167,7 @@ Review the updated plan and confirm that your feedback has been incorporated.
 
 ### Build the feature
 
-Once you're satisfied with the implementation plan, approve it to proceed with development. If prompted, select **Interactive** mode.
+Once you're satisfied with the plan, approve it and proceed with implementation. If prompted, select **Interactive** mode.
 
 ### Review and test the feature
 
@@ -217,7 +218,7 @@ If the milk choice already does this well, ask for another refinement based on y
 3. Review the pull request and confirm that the changes are ready for merging.
 4. Open **Agent Merge** and configure the actions it can perform, including fixing failed checks, addressing review comments, resolving conflicts and merging the pull request.
 5. Enable **Agent Merge** and monitor its progress in the session. Respond if Copilot requests approval.
-6. Once merged, confirm that the **CI** workflow passed and the **Choose your milk** issue is closed.
+6. Once the pull request is merged, confirm that all required checks passed and the **Choose your milk** issue is closed.
 
 > [!TIP]
 > **Agent Merge** monitors a pull request, addresses issues such as failing checks or review feedback, and merges it when the configured conditions are satisfied.
@@ -262,8 +263,6 @@ If you have additional time, explore one of the following activities.
 
 - **Build on the milk feature:** Implement **Ask whether the order is dine in or takeaway**. It modifies the same cart and order files, so start it after the milk pull request is merged.
 - **Explore code review capabilities:** Use `/review` or `/security-review` (public preview) to examine changes in an agent session.
-
-For the first three, open the issue, select **New session** and check that **New worktree** is selected.
 
 ## Learn more
 

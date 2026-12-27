@@ -5,43 +5,43 @@
 - **GitHub account**: Use an existing account or [sign up](https://github.com/signup).
 - **Git**: Install [Git](https://git-scm.com/downloads) if it's not already installed. Run `git --version` to verify the installation.
 - **GitHub Copilot access**: Use [Copilot Free, a paid plan](https://github.com/features/copilot/plans), or access provided by your organisation.
-- **GitHub Copilot app**: [Download the app](https://github.com/features/ai/github-app) and install it for Windows, macOS, or Linux.
-- **GitHub CLI (`gh`)**: Install it from [cli.github.com](https://cli.github.com). Run `gh --version` to verify the installation.
-- **Node.js 24 or later**: Install it from [nodejs.org](https://nodejs.org). Run `node --version` to verify the installation.
-- **Visual Studio Code**: [Download VS Code](https://code.visualstudio.com/download) for Windows, macOS, or Linux. In the labs, Copilot makes the code changes for you. But you need VS Code to view and edit the code manually if needed. 
+- **GitHub Copilot app**: Install [GitHub Copilot app](https://github.com/features/ai/github-app) for Windows, macOS, or Linux.
+- **GitHub CLI (`gh`)**: Install [GitHub CLI](https://cli.github.com) and verify the installation with `gh --version`.
+- **Node.js 24 or later**: Install [Node.js](https://nodejs.org) and verify the installation with `node --version`.
+- **Visual Studio Code**: [Download VS Code](https://code.visualstudio.com/) to inspect, review, or manually edit code when needed. The GitHub Copilot app will handle code changes during the labs.
 
 ## Sign In to the GitHub Copilot App
 
 1. Open the GitHub Copilot app you installed and select **Sign in to GitHub**.
 2. Sign in with your GitHub account in the browser, then return to the app.
-3. If the app asks you to connect repositories, skip that step for now. You'll add your own copy of the repository later.
+3. If prompted to connect repositories, skip this step for now. You'll add your own copy of the repository later.
 4. Select **Finish** to complete the setup.
 
 ## Sign In to the GitHub CLI
 
-Sign in to the GitHub CLI with the same GitHub account you use in the Copilot app.
+Sign in to the GitHub CLI using the same GitHub account you used in the Copilot app.
 
-1. Open a terminal: **Terminal** on macOS or Linux, or **PowerShell** on Windows.
-2. Run this command and follow the prompts to sign in with your browser:
+1. Open a terminal (**Terminal** on macOS or Linux, or **PowerShell** on Windows).
+2. Run the following command and follow the prompts to sign in through your browser:
 
    ```bash
    gh auth login
    ```
 
-3. Back in the terminal, check that you're signed in to the right account:
+3. Verify that you're signed in to the correct account:
 
    ```bash
    gh auth status
    ```
 
-   It should show **Logged in to github.com** with your GitHub username.
+   You should see **Logged in to github.com** along with your GitHub username.
 
 ## Fork the Repository
 
 1. Open [binarytrails-ai/ai-genius-copilot-app](https://github.com/binarytrails-ai/ai-genius-copilot-app) and select **Fork**.
-2. Choose your GitHub account as the owner and enter `zava-brew` as the repository name.
-3. Clear the **Copy the `main` branch only** option. You will copy all branches from the original repository.
-4. Select **Create fork** to create your copy of the repository on your GitHub account.
+2. Select your GitHub account as the owner and enter `zava-brew` as the repository name.
+3. Uncheck **Copy the `main` branch only** to include all branches from the original repository.
+4. Select **Create fork** to create a copy of the repository under your GitHub account.
 
 ## Open Your Repository in the Copilot App
 
@@ -57,23 +57,23 @@ Sign in to the GitHub CLI with the same GitHub account you use in the Copilot ap
 
 ## Ask Copilot About Your Repository
 
-Use the `zava-brew` session the app just started to check that Copilot can read your repository.
+Use the `zava-brew` session to verify that Copilot can access and understand your repository.
 
 1. In the sidebar, select the `zava-brew` session if it isn't already open.
-2. Below the prompt box, open the model picker and choose **Auto** to let Copilot pick a model for each task, or any model your plan offers. Model availability depends on your plan and your organisation's policy.
-3. Send this message:
+2. Below the prompt box, open the model picker and select **Auto** to let Copilot choose a model, or select any available model. Model availability depends on your plan and your organisation's policies.
+3. Send the following prompt:
 
    ```text
    Explore this repository and explain what the application does, its main features, and how its different components work together.
    ```
 
-4. Confirm that Copilot responds with the details of the repository.
+4. Check that Copilot responds with details specific to your repository.
 
    ![The zava-brew session in the Copilot app with the test message and Copilot's two-sentence description of the repository](../docs/assets/setup/08-test-chat.png)
 
 ## Run the Zava Brew App
 
-1. Open a terminal in your repository. In the Copilot app, open your `zava-brew` session and press ``Ctrl+` ``. Or expand the sidebar and select **+** → **Terminal**.
+1. Open a terminal in your repository. In the Copilot app, open your `zava-brew` session and press ``Ctrl+` ``. Alternatively, expand the sidebar and select **+** → **Terminal**.
 2. Install the dependencies:
 
    ```bash
@@ -88,46 +88,49 @@ Use the `zava-brew` session the app just started to check that Copilot can read 
 
    This starts the API on port 3000 and the kiosk on port 5173.
 
-4. Open <http://localhost:5173> in your browser to see the **Kiosk**. If port 5173 is busy, the kiosk starts on the next free port, so use the `Local:` address shown in the terminal.
+4. Open <http://localhost:5173> in your browser to view the **Kiosk**.
 
-5. Press `Ctrl+C` in the terminal to stop the app.
+   If port 5173 is already in use, the kiosk will start on the next available port. Use the `Local:` address displayed in the terminal.
+
+5. Press `Ctrl+C` in the terminal to stop the application.
 
 Prefer to use Aspire? See [Run Zava Brew with Aspire (Optional)](./02-run-with-aspire.md).
 
 ## Create the Workshop Issues
 
-The labs start from GitHub issues. A script creates them in your fork. It needs the GitHub CLI signed in to the same account that owns your fork.
+The labs use GitHub issues as starting points for development tasks. A setup script creates these issues in your fork. Make sure you're signed in to the GitHub CLI using the account that owns your fork.
 
-1. In the terminal, in the `zava-brew` folder, preview what it will do:
+1. In the terminal, go to your `zava-brew` folder and do a dry run. It lists what the script will create, without changing anything:
 
    ```bash
    node .github/scripts/setup-workshop.cjs --dry-run
    ```
 
-   Check that the `Repository:` line shows **your fork**.
-   
-2. Create the issues:
+2. Run the script to create the workshop issues:
 
    ```bash
    node .github/scripts/setup-workshop.cjs --yes
    ```
 
-3. Open the **Issues** tab on your fork and check that the workshop issues are there.
+3. Open the **Issues** tab in your GitHub repository and verify that the workshop issues have been created.
 
-You can run the script again at any time. It turns on Issues if they're off, and skips issues that already exist, so you won't get duplicates.
+> [!NOTE]
+> You can safely run the script again. It enables GitHub Issues if needed and skips issues that already exist, preventing duplicates.
 
 ## Troubleshooting
 
-- **I can't sign in.** Check that you're using the account with a Copilot plan. For Copilot Business or Enterprise, ask your administrator whether the **GitHub Copilot app** policy is enabled. If your organisation uses a `*.ghe.com` address, choose **Sign in to GitHub Enterprise Cloud**.
-- **I can't find `zava-brew` in the app.** Check that you're signed in with the account that owns the repository. If you've already cloned it, use **Open folder**.
-- **The script says it won't change the repository.** It only changes a fork you own. Check the `Repository:` line, and fork `zava-brew` to your account if it shows someone else's.
+- **Can't sign in?** Make sure you're using a GitHub account with Copilot access. For Copilot Business or Enterprise, check with your administrator that the **GitHub Copilot app** is enabled. If your organisation uses a `*.ghe.com` address, select **Sign in to GitHub Enterprise Cloud**.
+- **Can't find `zava-brew` in the app?** Verify that you're signed in with the GitHub account that owns your fork. If you've already cloned the repository, use **Open folder**.
+- **The setup script won't modify the repository?** The script only makes changes to a fork you own. Check the `Repository:` line and make sure it points to your fork.
 
-## All set?
+## All Set?
 
-- Signed in to the GitHub Copilot app
-- `gh auth status` shows the same GitHub account
-- `zava-brew` forked to your account, with all branches
-- `zava-brew` visible in the Copilot app's sidebar
-- Copilot responded with the details of the repository
-- Zava Brew running on your computer
-- Workshop issues created in your fork
+Before starting the labs, make sure you've completed the following:
+
+- Signed in to the GitHub Copilot app.
+- Verified that `gh auth status` shows the correct GitHub account.
+- Forked `zava-brew` to your account, including all branches.
+- Opened `zava-brew` in the Copilot app.
+- Confirmed that Copilot can read and explain your repository.
+- Successfully started Zava Brew locally.
+- Created the workshop issues in your fork.

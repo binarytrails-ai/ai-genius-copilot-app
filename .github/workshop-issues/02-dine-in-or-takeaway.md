@@ -17,17 +17,12 @@ The café needs to know whether to reach for a ceramic cup or a takeaway cup bef
 ## Acceptance criteria
 
 - [ ] The cart asks for "Dine in" or "Takeaway" once per order
-- [ ] Neither is preselected, and the customer gets a clear message if they place the order without choosing
+- [ ] Neither option is preselected. If the customer tries to place an order without choosing, show a clear validation message
 - [ ] The choice is saved with the order and shown on the confirmation
 - [ ] Starting a new order clears the choice
-- [ ] The API rejects an unknown value using the existing error shape
-- [ ] Orders already in the database still work after the migration
+- [ ] The API rejects a missing or unknown value using the existing error shape
+- [ ] The migration works on a new database; existing local data doesn't need to be kept (`npm run db:reset`)
 - [ ] The choice works by keyboard and in the mobile bottom sheet
-- [ ] Tests cover the API and the kiosk; `npm test`, `npm run typecheck` and `npm run test:e2e` pass
-
-## Visual notes
-
-Use the `zava-brew-design` skill.
 
 ## Out of scope
 

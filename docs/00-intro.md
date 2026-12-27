@@ -43,7 +43,11 @@ Throughout this workshop, you'll work with **Zava Brew**, a self-order coffee ki
 
 ## Labs
 
-Using the GitHub Copilot app, you'll progressively enhance the existing application through hands-on labs.
+The labs are designed to build progressively, starting with the basics of using the GitHub Copilot app and moving towards more advanced development workflows and automation.
+
+Along the way, you'll explore different patterns for working with AI agents, from understanding a project and planning changes to implementing features, reviewing results, and setting up automation.
+
+The workflows demonstrated are just one possible approach. How you choose to use these capabilities will depend on your team's practices, your organisation's development processes, and what works best for you.
 
 | | Lab | Level |
 |---|-----|-------|

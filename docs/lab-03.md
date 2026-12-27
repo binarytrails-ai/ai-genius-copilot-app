@@ -94,7 +94,7 @@ You decide the order, and Copilot can question it.
 3. Send:
 
    ```text
-   Plan this issue for the customer kiosk. List the files you'd change and the tests you'd add. Ask me about anything unclear. Don't edit files yet.
+   Plan how to build this issue for the customer kiosk. Look at the code it affects, then give me your approach, the order you'd make the changes in, and how you'll test each acceptance criterion. If a decision would change the plan, ask me before you finish it.
    ```
 
 You're back at the start of the development loop: plan, build, test, review and merge. This time, the work was picked from real customer feedback.
