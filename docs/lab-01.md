@@ -140,10 +140,15 @@ The milk selection feature involves changes across the cart, shared types, API a
 6. Enter the following prompt, replacing any text the app has already filled in:
 
    ```text
-   Plan how to build this issue. Look at how the cart and orders work today, then give me:
+   Explore how the cart and order processing currently work, then propose an implementation plan for this issue.
 
-   - your approach, and the order you'd make the changes in
-   - how the choice of milk gets from the cart to the saved order and the confirmation
+   Include:
+   - Your recommended approach and the sequence of changes.
+   - The components and files that need to change.
+   - How the milk selection flows from the cart through the API to the saved order and confirmation.
+   - Any assumptions, risks or questions that need clarification.
+
+   Don't make any code changes yet.
    ```
 
 ### Review and refine the plan
