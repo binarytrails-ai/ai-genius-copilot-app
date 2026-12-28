@@ -39,7 +39,7 @@ By the end of the workshop you'll be able to:
 
 Throughout this workshop, you'll work with **Zava Brew**, a self-service coffee ordering application built with React and TypeScript. Customers can browse the menu, customise drinks, and place orders through a touchscreen kiosk.
 
-The application has two main interfaces: the customer-facing kiosk for placing orders and a barista board for staff to manage and fulfil them. The barista board is currently a placeholder, so this workshop will focus on developing and improving the kiosk.
+The application also includes a barista board for staff to manage and fulfil orders. The barista board is currently a placeholder, so this workshop will focus on developing and improving the kiosk.
 
 ![The Zava Brew self-order kiosk](assets/zava-brew-kiosk.png)
 
@@ -56,7 +56,7 @@ The workflows demonstrated are just one possible approach. How you choose to use
 | 0 | [Setup Instructions][ex0] | Setup |
 | 1 | [Explore the GitHub Copilot App][lab1] | Beginner |
 | 2 | [Work with Project Information][lab2] | Intermediate |
-| 3 | [From Backlog to Today's Plan][lab3] | Intermediate |
+| 3 | [Run Sessions in Parallel][lab3] | Intermediate |
 
 ## References
 
