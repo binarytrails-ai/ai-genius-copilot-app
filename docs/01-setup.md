@@ -10,18 +10,38 @@
 - **Node.js 24 or later**: Install [Node.js](https://nodejs.org) and verify the installation with `node --version`.
 - **Visual Studio Code**: [Download VS Code](https://code.visualstudio.com/) to inspect, review, or manually edit code when needed. The GitHub Copilot app will handle code changes during the labs.
 
+## Fork the Repository
+
+1. Open [binarytrails-ai/ai-genius-copilot-app](https://github.com/binarytrails-ai/ai-genius-copilot-app) and select **Fork**.
+2. Select your GitHub account as the owner and enter `zava-brew` as the repository name.
+3. Uncheck **Copy the `main` branch only** to include all branches from the original repository.
+4. Select **Create fork** to create a copy of the repository under your GitHub account.
+
 ## Sign In to the GitHub Copilot App
 
 1. Open the GitHub Copilot app you installed and select **Sign in to GitHub**.
-2. Sign in with your GitHub account in the browser, then return to the app.
-3. If prompted to connect repositories, skip this step for now. You'll add your own copy of the repository later.
+2. In the browser, sign in with the GitHub account that owns your fork, then return to the app.
+3. If prompted to connect repositories, skip this step for now. You'll add your fork in the next section.
 4. Select **Finish** to complete the setup.
+
+## Open Your Repository in the Copilot App
+
+1. In the Copilot app sidebar, select **+** next to **Sessions**, then choose **Add GitHub repository**.
+
+   ![The New menu next to Sessions, with Add GitHub repository highlighted](../docs/assets/setup/06-add-github-repository.png)
+
+2. Search for `zava-brew` and select your fork, the one that starts with your GitHub username.
+
+   ![The repository search with your-username/zava-brew selected](../docs/assets/setup/07-pick-repository.png)
+
+3. The app starts a new session for the repository. Confirm that `zava-brew` now appears in the sidebar.
 
 ## Sign In to the GitHub CLI
 
 Sign in to the GitHub CLI using the same GitHub account you used in the Copilot app.
 
-1. Open a terminal (**Terminal** on macOS or Linux, or **PowerShell** on Windows).
+1. In the Copilot app, open your `zava-brew` session and press ``Ctrl+` `` to open a new terminal. Alternatively, expand the sidebar and select **+** → **Terminal**.
+
 2. Run the following command and follow the prompts to sign in through your browser:
 
    ```bash
@@ -35,25 +55,6 @@ Sign in to the GitHub CLI using the same GitHub account you used in the Copilot 
    ```
 
    You should see **Logged in to github.com** along with your GitHub username.
-
-## Fork the Repository
-
-1. Open [binarytrails-ai/ai-genius-copilot-app](https://github.com/binarytrails-ai/ai-genius-copilot-app) and select **Fork**.
-2. Select your GitHub account as the owner and enter `zava-brew` as the repository name.
-3. Uncheck **Copy the `main` branch only** to include all branches from the original repository.
-4. Select **Create fork** to create a copy of the repository under your GitHub account.
-
-## Open Your Repository in the Copilot App
-
-1. In the Copilot app sidebar, select **+** next to **Sessions**, then choose **Add GitHub repository**.
-
-   ![The New menu next to Sessions, with Add GitHub repository highlighted](../docs/assets/setup/06-add-github-repository.png)
-
-2. Search for `zava-brew` and select your fork, the one that starts with your GitHub username.
-
-   ![The repository search with your-username/zava-brew selected](../docs/assets/setup/07-pick-repository.png)
-
-3. The app starts a new session for the repository. Confirm that `zava-brew` now appears in the sidebar.
 
 ## Ask Copilot About Your Repository
 
@@ -143,10 +144,10 @@ The labs use GitHub issues as starting points for development tasks. A setup scr
 
 Before starting the labs, make sure you've completed the following:
 
-- Signed in to the GitHub Copilot app.
-- Verified that `gh auth status` shows the correct GitHub account.
 - Forked `zava-brew` to your account, including all branches.
+- Signed in to the GitHub Copilot app.
 - Opened `zava-brew` in the Copilot app.
+- Verified that `gh auth status` shows the correct GitHub account.
 - Confirmed that Copilot can read and explain your repository.
 - Successfully started Zava Brew locally.
 - Created the workshop issues in your fork.

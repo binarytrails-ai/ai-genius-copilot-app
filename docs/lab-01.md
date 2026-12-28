@@ -196,8 +196,6 @@ Use **Pick & Polish** to provide feedback directly on the milk selection interfa
 
 ### Create and merge the pull request with Agent Merge
 
-
-
 1. Open the **Run** menu and select **Stop** to stop the application.
 2. Select **Create PR**, unless Copilot has already created the pull request. Confirm that the base repository is **your fork** and that the description includes `Closes #<issue-number>`. If that line is missing, add it so that merging closes the issue.
 3. Review the pull request and confirm that the changes are ready for merging.
