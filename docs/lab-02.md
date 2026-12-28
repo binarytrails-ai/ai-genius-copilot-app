@@ -58,12 +58,12 @@ In this exercise, you'll use Copilot to compare an existing GitHub issue with th
 
 First, add the customer documents to a new project.
 
-1. Open the [customer documents repository](CUSTOMER_DOCUMENTS_REPO_URL) on GitHub.
-2. Select **Code** → **Download ZIP**, then extract the files into a folder named `cafe-documents`.
+1. Download the [zava-cafe-documents](https://github.com/binarytrails-ai/ai-genius-artifacts/archive/refs/heads/main.zip) as a ZIP file. You can also [browse them on GitHub](https://github.com/binarytrails-ai/ai-genius-artifacts/tree/main/zava-cafe-documents).
+2. Extract the ZIP. The documents are in the `zava-cafe-documents` folder inside it.
 3. In the Copilot app sidebar, select **+** next to **Projects**.
 4. Under **Which repositories should this Project use?**, add your `zava-brew` fork.
 5. Open the **Library** tab in the right-hand panel.
-6. Select **Add** → **Add folder…** and choose the `cafe-documents` folder.
+6. Select **Add** → **Add folder…** and choose the `zava-cafe-documents` folder.
 
 ### Analyse the customer requirements
 
