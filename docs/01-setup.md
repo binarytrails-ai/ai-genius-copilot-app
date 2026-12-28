@@ -57,19 +57,35 @@ Sign in to the GitHub CLI using the same GitHub account you used in the Copilot 
 
 ## Ask Copilot About Your Repository
 
-Use the `zava-brew` session to verify that Copilot can access and understand your repository.
+Before making any changes, let's take a quick look at how Zava Brew is organised. The repository has the following structure:
 
-1. In the sidebar, select the `zava-brew` session if it isn't already open.
-2. Below the prompt box, open the model picker and select **Auto** to let Copilot choose a model, or select any available model. Model availability depends on your plan and your organisation's policies.
+```
+zava-brew/
+├── src/
+│   ├── client/    React kiosk (/) and barista board (/board)
+│   ├── api/       Hono API and SQLite database
+│   └── shared/    Types, cart and pricing logic shared by the client and API
+├── e2e/           Playwright tests
+├── docs/          Workshop guide
+└── .github/       Copilot instructions, skills, and workflows
+```
+
+Let's use Copilot to explore the codebase and understand how the different parts work together.
+
+1. Open the `zava-brew` session in the sidebar.
+2. In the model picker below the prompt box, select **Auto** or another available model. Model availability depends on your plan and your organisation's policies.
 3. Send the following prompt:
 
    ```text
-   Explore this repository and explain what the application does, its main features, and how its different components work together.
-   ```
+   Explore this repository and explain:
 
-4. Check that Copilot responds with details specific to your repository.
+   1. What the application does and its main features.
+   2. How the project is organised.
+   3. How an order flows from the kiosk to the database.
 
-   ![The zava-brew session in the Copilot app with the test message and Copilot's two-sentence description of the repository](../docs/assets/setup/08-test-chat.png)
+   Keep it concise and don't modify any files.
+   ``` 
+4. Review Copilot's response. Feel free to ask follow-up questions about any part of the application you'd like to understand better.
 
 ## Run the Zava Brew App
 

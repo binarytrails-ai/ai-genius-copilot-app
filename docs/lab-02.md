@@ -1,4 +1,4 @@
-# Lab 2 — Work with Project Information
+# Lab 2 — Work with Project Context
 
 In this lab, you'll use **Projects** in the GitHub Copilot app to organise customer documents, analyse requirements, and turn discussions into actionable GitHub issues for **Zava Brew**.
 
@@ -28,7 +28,9 @@ By the end of this lab, you'll be able to:
 
 ## Before you start
 
-- Complete the [Setup Instructions](./01-setup.md).
+- Complete the [Setup Instructions](./01-setup.md), including creating the workshop issues.
+- Open the **Actions** tab in your `zava-brew` fork on GitHub and enable workflows if prompted.
+- If Zava Brew is still running from setup, stop it using `Ctrl+C` in the terminal.
 
 ## Explore Projects
 
@@ -95,6 +97,7 @@ Let's use Copilot to compare the issue, customer documents, and existing impleme
    - Type `#` and select the **Choose your milk** issue.
    - Type `@` and select `owner-email.md`.
    - Repeat for `meeting-notes.md`, `menu-draft.csv`, and `TODO.txt`.
+
 3. Send the prompt.
 
 4. Review Copilot's findings and compare them with the following information:
@@ -106,10 +109,7 @@ Let's use Copilot to compare the issue, customer documents, and existing impleme
 
    The GitHub issue specifies that all milk options are free, but the customer documents indicate additional charges for some alternatives. The documents also disagree on the price of oat milk.
 
-5. Open the referenced documents in the **Library** and verify that Copilot has quoted it correctly. You can next create a new issue to address the discrepancies between the GitHub issue and the customer documents. 
-
-
-
+5. Open the referenced documents in the **Library** and verify that Copilot has quoted it correctly. You can next create a new issue to address the changes needed for the milk requirements.
 
 ## 2.2: Create a project brief
 
@@ -120,6 +120,7 @@ Your repository includes a `project-brief` skill that defines how Copilot should
 You'll use this skill to create a brief that captures the requirements, decisions, and questions that still need clarification.
 
 1. Open `.github/skills/project-brief/SKILL.md` in your repository and review its instructions and template.
+
 2. In the same project conversation, enter:
 
    ```text
@@ -132,7 +133,6 @@ You'll use this skill to create a brief that captures the requirements, decision
 
    If the file isn't there, ask Copilot to save the brief as `project-brief.md` in the project's Library.
 
-
 ## 2.3: Create issues for the loyalty program
 
 The project brief identifies unanswered questions about the loyalty program.
@@ -144,6 +144,7 @@ In this exercise, you'll use Copilot to turn that discussion into actionable Git
 ### Create the issues
 
 1. Below the project's prompt box, open the mode menu and set **Tool permissions** to **Always Ask**. Copilot will then ask for your approval before it creates each issue.
+   
 2. Enter the following prompt, but don't send it yet:
 
    ```text
@@ -164,7 +165,6 @@ In this exercise, you'll use Copilot to turn that discussion into actionable Git
    - Write acceptance criteria that can be tested.
    - Add an "Open questions for the café" section for anything
      undecided. Don't choose an answer or make assumptions.
-   - List the draft issues it depends on, by title.
 
    Exclude changes to the barista screen.
 
@@ -175,7 +175,9 @@ In this exercise, you'll use Copilot to turn that discussion into actionable Git
    ```
 
 3. At the end of the prompt, type `@` and select `loyalty-meeting-transcript.md`.
+   
 4. Send the prompt.
+   
 5. Review the draft issues against the transcript. Your issues may be split differently, but they should reflect the following:
 
    | Topic | What the transcript says | Timestamp |
@@ -187,6 +189,7 @@ In this exercise, you'll use Copilot to turn that discussion into actionable Git
    | Eligible drinks | **Open question:** can the free coffee be any drink? | 02:42–02:48 |
 
 6. If Copilot has missed a requirement or answered an open question itself, ask it to revise the drafts.
+   
 7. Once you're satisfied, send the following prompt:
 
    ```text

@@ -37,7 +37,9 @@ By the end of the workshop you'll be able to:
 
 ## What you'll build
 
-Throughout this workshop, you'll work with **Zava Brew**, a self-order coffee kiosk for a small café, built with React and TypeScript. Customers browse the menu, add drinks and place their order on a touch screen.
+Throughout this workshop, you'll work with **Zava Brew**, a self-service coffee ordering application built with React and TypeScript. Customers can browse the menu, customise drinks, and place orders through a touchscreen kiosk.
+
+The application has two main interfaces: the customer-facing kiosk for placing orders and a barista board for staff to manage and fulfil them. The barista board is currently a placeholder, so this workshop will focus on developing and improving the kiosk.
 
 ![The Zava Brew self-order kiosk](assets/zava-brew-kiosk.png)
 
