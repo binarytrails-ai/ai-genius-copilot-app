@@ -149,7 +149,6 @@ Before starting the labs, make sure you've completed the following:
 - Forked `zava-brew` to your account, including all branches.
 - Signed in to the GitHub Copilot app.
 - Opened `zava-brew` in the Copilot app.
-- Verified that `gh auth status` shows the correct GitHub account.
 - Confirmed that Copilot can read and explain your repository.
 - Successfully started Zava Brew locally.
 - Created the workshop issues in your fork.
