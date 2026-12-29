@@ -11,8 +11,8 @@ Maria, the owner of the **Zava Brew** café, wants to replace her paper loyalty 
 
 By the end of this lab, you'll be able to:
 
-1. Use a project to keep the context, agents and results for one goal together.
-2. Create a structured brief from unstructured customer documents like emails, notes and transcripts.
+1. Create a structured brief from unstructured customer documents like emails, notes and transcripts.
+2. Give each project a focused goal so you can keep related tasks and results together
 3. Track and steer a session, then review, test and merge its work.
 
 ## Before you start
@@ -25,7 +25,7 @@ By the end of this lab, you'll be able to:
 
 ## Explore Projects
 
-**Projects** keep the context, agents and results for one goal together, and you can return to them later. A single session focuses on one task, while a project can coordinate several. A project can use one repository, several or none.
+**Projects** keep the context, sessions and results for one goal together, and you can return to them later. A single session focuses on one task, while a project can coordinate several. A project can use one repository, several or none.
 
 The right-hand panel has the following tabs:
 
