@@ -178,16 +178,6 @@ Select **Run** to open the application in the browser canvas. Test the following
 
 Open the project again. The documents, brief, conversation and finished session are all still there, ready for the next part of the loyalty program.
 
-## Success criteria
-
-- [ ] You created a project containing the customer documents and your Zava Brew fork
-- [ ] The loyalty brief separates agreed rules, conflicts, open questions and out-of-scope items
-- [ ] The stamps feature collects optional mobile numbers and leaves out the free-drink reward
-- [ ] An invalid mobile number keeps the cart and does not save an order
-- [ ] You reviewed and tested the pull request before merging it
-- [ ] The project retains the documents, brief, conversation and finished session
-
-
 ## Go further
 
 
