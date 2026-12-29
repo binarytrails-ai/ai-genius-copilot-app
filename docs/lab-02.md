@@ -56,7 +56,6 @@ Your Library now contains Maria's documents:
 |---|---|
 | `owner-email.md` | Maria's goals and expectations for the kiosk |
 | `meeting-notes.md` | Notes from a discussion with Maria and other stakeholders |
-| `TODO.txt` | Outstanding tasks and unanswered questions |
 | `loyalty-meeting-transcript.md` | Follow-up discussion about the loyalty program |
 | `cafe-feedback.md` | Problems noticed during the kiosk trial |
 
