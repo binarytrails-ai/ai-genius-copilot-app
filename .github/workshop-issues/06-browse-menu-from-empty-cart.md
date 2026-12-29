@@ -5,7 +5,7 @@ labels: enhancement, kiosk
 
 ## Context
 
-The empty cart shows a friendly message but no next step. On a small screen the cart covers the menu, and the only way back is the close icon.
+The empty cart shows a friendly message but no next step. On a small screen the cart covers the menu, and the only visible way back is the close icon.
 
 ## Scope / files
 
@@ -25,4 +25,4 @@ Changing the empty cart message or illustration, and the close icon.
 
 ## Dependencies
 
-None. It changes the same cart files as the other cart issues, so build one at a time.
+None. It changes the same cart files as other kiosk issues, so build one at a time.

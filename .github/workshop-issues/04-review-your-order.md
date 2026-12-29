@@ -11,11 +11,12 @@ Tapping the order button sends the order straight away. Customers should get a c
 
 - `src/client/src/features/cart/`: the review step and the confirm and back actions
 - `src/client/src/pages/`: how the kiosk moves between the cart, the review and the confirmation
+- `e2e/`: add the confirm step to the existing order journeys
 
 ## Acceptance criteria
 
 - [ ] Ordering from the cart opens a review step, and nothing is sent to the API yet
-- [ ] The review lists each drink with its quantity and line price, any choices made for it, any choice made for the whole order, such as dine in or takeaway, and the order total
+- [ ] The review lists each drink with its quantity and line price, any choices made for the drink or the whole order, and the order total
 - [ ] "Confirm" places the order and shows the confirmation
 - [ ] "Back" returns to the menu and cart with the order unchanged
 - [ ] While an order is being submitted, the Confirm button is disabled, and confirming twice in a row places only one order
@@ -29,4 +30,4 @@ Payment, editing quantities on the review step, API changes and the barista boar
 
 ## Dependencies
 
-None. It changes the same cart files as the milk, size and dine in issues, so build one at a time. If any of those land first, the review shows their choices.
+None. It changes the same cart files as other kiosk issues, so build one at a time.
