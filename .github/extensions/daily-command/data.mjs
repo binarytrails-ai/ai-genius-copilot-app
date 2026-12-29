@@ -29,7 +29,7 @@ const statePath = (repo) => join(dir, `state-${repo.replace(/[^\w.-]/g, "_")}.js
 
 export async function readState(repo) {
     const raw = await read(statePath(repo));
-    return { launches: {}, pins: [], ...(raw ? JSON.parse(raw) : {}) };
+    return { launches: {}, ...(raw ? JSON.parse(raw) : {}) };
 }
 
 // Updates are queued so two quick clicks can't overwrite each other.
@@ -54,12 +54,11 @@ export async function loadGitHub(cwd) {
             throw new Error(`gh ${args.slice(0, 2).join(" ")} failed: ${(error.stderr || error.message).trim()}`);
         }
     };
-    const [repo, viewer, issues, prs] = await Promise.all([
+    const [repo, issues, prs] = await Promise.all([
         gh("repo", "view", "--json", "nameWithOwner", "-q", ".nameWithOwner"),
-        gh("api", "user", "-q", ".login"),
         gh("issue", "list", "--state", "open", "--limit", "100", "--json", "number,title,url,labels,assignees"),
         gh("pr", "list", "--state", "open", "--limit", "100", "--json",
-            "number,title,url,labels,isDraft,author,reviewDecision,reviewRequests,statusCheckRollup,mergeable,closingIssuesReferences"),
+            "number,title,url,labels,statusCheckRollup,closingIssuesReferences"),
     ]);
-    return { repo: repo.trim(), viewer: viewer.trim(), issues: JSON.parse(issues), prs: JSON.parse(prs) };
+    return { repo: repo.trim(), issues: JSON.parse(issues), prs: JSON.parse(prs) };
 }

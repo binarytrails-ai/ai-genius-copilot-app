@@ -2,7 +2,6 @@
 
 export const SESSION_STATUSES = ["requested", "working", "plan_ready", "needs_input", "idle", "done", "failed"];
 export const NEEDS_YOU = ["needs_input", "plan_ready"];
-export const MODES = ["plan", "interactive", "autopilot"];
 
 function checkState(rollup = []) {
     if (!rollup.length) return "none";
@@ -12,59 +11,37 @@ function checkState(rollup = []) {
     return "pending";
 }
 
-/** Scores open PRs and issues. Every point added or removed has a visible reason. */
-export function rankItems({ issues, prs, viewer }, pins) {
-    const rank = (kind, item, base, rules) => {
-        const key = `${kind}-${item.number}`;
-        let score = base;
-        const reasons = [];
-        const add = (points, reason) => {
-            score += points;
-            reasons.push(reason);
-        };
-        rules(add);
-        const pinned = pins.includes(key);
-        if (pinned) add(100, "pinned");
-        const level = score >= 50 ? "Now" : score >= 10 ? "Next" : "Later";
-        const labels = (item.labels ?? []).map(({ name, color }) => ({ name, color }));
-        return { key, kind, number: item.number, title: item.title, url: item.url, labels, score, level, reasons, pinned };
-    };
-    const mine = (people = []) => people.some((p) => p.login === viewer);
-    const byScore = (a, b) => b.score - a.score || a.number - b.number;
+const PRIORITY_LABEL = /^priority:(p[0-3])$/i;
 
-    const rankedPrs = prs.map((pr) => {
-        const checks = checkState(pr.statusCheckRollup);
-        const ranked = rank("pr", pr, 20, (add) => {
-            if (mine(pr.reviewRequests)) add(40, "waiting on your review");
-            if (checks === "failing") add(35, "checks failing");
-            if (pr.reviewDecision === "CHANGES_REQUESTED") add(30, "changes requested");
-            if (pr.mergeable === "CONFLICTING") add(30, "merge conflicts");
-            if (!pr.isDraft && pr.reviewDecision === "APPROVED" && checks === "passing" && pr.mergeable !== "CONFLICTING") {
-                add(45, "ready to merge");
-            }
-            if (pr.author?.login === viewer) add(10, "yours");
-            if (pr.isDraft) add(-10, "draft");
-        });
-        return { ...ranked, checks, closes: (pr.closingIssuesReferences ?? []).map((i) => i.number) };
-    });
+/** Orders open PRs and issues by priority label. Unset sorts with P2. */
+export function rankItems({ issues, prs }) {
+    const describe = (kind, item) => {
+        const key = `${kind}-${item.number}`;
+        const all = item.labels ?? [];
+        const priority = all.map((l) => PRIORITY_LABEL.exec(l.name)?.[1].toUpperCase()).filter(Boolean).sort()[0] ?? null;
+        const labels = all.filter((l) => !PRIORITY_LABEL.test(l.name)).map(({ name, color }) => ({ name, color }));
+        return { key, kind, number: item.number, title: item.title, url: item.url, labels, priority };
+    };
+    const order = (item) => Number((item.priority ?? "P2")[1]);
+    const byPriority = (a, b) => order(a) - order(b) || a.number - b.number;
+
+    const rankedPrs = prs.map((pr) => ({
+        ...describe("pr", pr),
+        checks: checkState(pr.statusCheckRollup),
+        closes: (pr.closingIssuesReferences ?? []).map((i) => i.number),
+    }));
 
     const rankedIssues = issues.map((issue) => {
-        const labels = issue.labels.map((l) => l.name.toLowerCase());
-        const has = (pattern) => labels.some((l) => pattern.test(l));
-        const ranked = rank("issue", issue, 10, (add) => {
-            if (has(/\b(p0|critical|urgent)\b/)) add(50, "urgent label");
-            else if (has(/\b(p1|high)\b/)) add(30, "high priority label");
-            else if (has(/\b(p3|low)\b/)) add(-10, "low priority label");
-            if (has(/\bbug\b/)) add(25, "bug");
-            if (mine(issue.assignees)) add(20, "assigned to you");
-            if (has(/question|blocked|needs.decision/) || /needs decision/i.test(issue.title)) add(-20, "needs a decision");
-            const pr = rankedPrs.find((p) => p.closes.includes(issue.number));
-            if (pr) add(-25, `PR #${pr.number} already open`);
-        });
-        return { ...ranked, assignees: (issue.assignees ?? []).map((a) => a.login) };
+        const pr = rankedPrs.find((p) => p.closes.includes(issue.number));
+        return {
+            ...describe("issue", issue),
+            assignees: (issue.assignees ?? []).map((a) => a.login),
+            openPr: pr?.number ?? null,
+            openPrUrl: pr?.url ?? null,
+        };
     });
 
-    return { prs: rankedPrs.sort(byScore), issues: rankedIssues.sort(byScore) };
+    return { prs: rankedPrs.sort(byPriority), issues: rankedIssues.sort(byPriority) };
 }
 
 /** Joins launch records to items, and to any PR that closes a launched issue. */
@@ -88,22 +65,26 @@ export function describeSessions(launches, ranked) {
         .sort((a, b) => b.needsYou - a.needsYou || b.requestedAt.localeCompare(a.requestedAt));
 }
 
+/** Keeps saved filters to the expected shape and size. */
+export function cleanFilters({ labels, priorities, query } = {}) {
+    const strings = (list) => (Array.isArray(list) ? list.filter((v) => typeof v === "string").slice(0, 100) : []);
+    return { labels: strings(labels), priorities: strings(priorities), query: typeof query === "string" ? query.slice(0, 200) : "" };
+}
+
 const md = (text) => String(text).replace(/\s+/g, " ").replace(/[\\`*_[\]<>#|]/g, "\\$&");
 export const statusLabel = (status) => status.replace("_", " ");
 const assigneeText = (logins) => (logins.length ? `Assigned to ${logins.join(", ")}` : "Unassigned");
 
 export function toMarkdown(brief) {
     const out = [`# Daily brief: ${brief.dateLabel}`];
-    for (const [heading, items] of [["Pull requests", brief.prs], ["Issues", brief.issues]]) {
-        out.push("", `## ${heading}`, "");
-        if (!items.length) out.push("Nothing open.");
-        items.forEach((i, index) => {
-            const why = i.reasons.length ? ` (${i.reasons.join(", ")})` : "";
-            const labels = i.labels.length ? ` · labels: ${i.labels.map((l) => md(l.name)).join(", ")}` : "";
-            const who = i.assignees ? ` · ${md(assigneeText(i.assignees))}` : "";
-            out.push(`${index + 1}. **${i.level}** [#${i.number}](${i.url}) ${md(i.title)}${why}${labels}${who}`);
-        });
-    }
+    out.push("", "## Issues", "");
+    if (!brief.issues.length) out.push("Nothing open.");
+    brief.issues.forEach((i, index) => {
+        const why = i.openPr ? ` (PR #${i.openPr} already open)` : "";
+        const labels = i.labels.length ? ` · labels: ${i.labels.map((l) => md(l.name)).join(", ")}` : "";
+        const who = i.assignees ? ` · ${md(assigneeText(i.assignees))}` : "";
+        out.push(`${index + 1}. **${i.priority ?? "Unset"}** [#${i.number}](${i.url}) ${md(i.title)}${why}${labels}${who}`);
+    });
     out.push("", "## Agent sessions", "");
     if (!brief.sessions.length) out.push("None launched yet.");
     for (const s of brief.sessions) {
@@ -114,18 +95,14 @@ export function toMarkdown(brief) {
 }
 
 // Prompts carry only numbers, the repo name and validated IDs: never issue titles or other untrusted text.
-export function launchPrompt({ kind, number, repo, mode, instanceId }) {
-    const tool = kind === "pr" ? "open_pr_session" : "open_issue_session";
-    const arg = kind === "pr" ? "pr_number" : "issue_number";
-    const task =
-        kind === "pr"
-            ? `Review pull request #${number}. Run the relevant tests and report problems. Do not push or merge.`
-            : `Work on issue #${number}. Read the issue first and follow the repository's instructions.`;
+// Without a kickoff, the app sends its own planning prompt for the attached issue.
+export function launchPrompt({ number, repo, instanceId }) {
     return [
-        `[Daily command canvas] I clicked Launch for ${kind === "pr" ? "pull request" : "issue"} #${number} in ${repo}.`,
-        `1. Call ${tool} with repo_full_name "${repo}", ${arg} ${number}, notify_on_idle "always" and kickoff {"mode": "${mode}", "prompt": "${task}"}.`,
-        `2. Record it with invoke_canvas_action: instanceId "${instanceId}", actionName "update_session", input {"key": "${kind}-${number}", "status": "working", "sessionId": "<id>", "sessionName": "<name>"}. If the launch fails, send status "failed" with a short note.`,
-        `3. Each time you're told that session went idle, hit an error or needs input, call update_session again with its current status. Reopen the daily-command canvas first if it's closed.`,
+        `[Daily command canvas] I clicked New session for issue #${number} in ${repo}.`,
+        `1. Call open_issue_session with repo_full_name "${repo}", issue_number ${number} and notify_on_idle "always". Omit kickoff so the app uses its default planning prompt.`,
+        `2. Record it with invoke_canvas_action: instanceId "${instanceId}", actionName "update_session", input {"key": "issue-${number}", "status": "working", "sessionId": "<id>", "sessionName": "<name>"}. If it fails, send status "failed" with a short note.`,
+        `3. Call navigate_to with that session ID.`,
+        `4. Each time you're told that session went idle, hit an error or needs input, call update_session again with its current status. Reopen the daily-command canvas first if it's closed.`,
     ].join("\n");
 }
 

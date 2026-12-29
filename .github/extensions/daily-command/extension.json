@@ -5,11 +5,11 @@
     {
       "id": "daily-command",
       "displayName": "Daily command",
-      "description": "Daily brief of prioritised issues and PRs, with buttons to launch and track agent sessions.",
+      "description": "Daily brief of prioritised issues, with buttons to launch and track agent sessions.",
       "actions": [
         {
           "name": "get_brief",
-          "description": "Get today's brief (ranked PRs and issues, launched sessions) as Markdown."
+          "description": "Get today's brief (ranked issues, launched sessions) as Markdown."
         },
         {
           "name": "update_session",
