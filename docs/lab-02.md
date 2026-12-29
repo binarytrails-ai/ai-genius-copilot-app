@@ -37,7 +37,7 @@ The right-hand panel has the following tabs:
 
 ---
 
-## 2.1: Turn the documents into a brief
+## 2.1 — Turn the documents into a brief
 
 Maria's documents are informal, and they disagree in places. Before you build anything, you'll have Copilot turn them into one structured brief.
 
@@ -104,7 +104,7 @@ Your Library now contains Maria's documents:
 
 4. If something is missing, or Copilot has settled an undecided point itself, ask it to correct the brief.
 
-## 2.2: Build the loyalty program using the project context
+## 2.2 — Build the loyalty program using the project context
 
 The whole program is too big to build in one go, and part of it is still undecided. In the meeting, the stakeholders suggest a way forward: "I'd get the stamps going first and do the free coffee after that." Maria agrees, so you'll build only the stamps.
 
@@ -164,6 +164,8 @@ Select **Run** to open the application in the browser canvas. Test the following
 2. Review the pull request and confirm that the changes are ready for merging.
 3. Open **Agent Merge**, choose the actions it can perform, including merging the pull request, then enable it. If **Agent Merge** isn't available in your plan, merge the pull request yourself once the checks pass.
 4. Monitor its progress in the session until the pull request is merged, and confirm that all required checks passed.
+
+---
 
 ## Go further
 
