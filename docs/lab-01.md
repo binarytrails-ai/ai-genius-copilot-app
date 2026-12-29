@@ -126,7 +126,7 @@ The milk selection feature involves changes across the cart, shared types, API a
 
 1. In the sidebar, open **Issues**.
 2. Select **Choose your milk**.
-3. Select **New session**. The issue is already attached.
+3. Select **New session** from the top menu. You can also right-click the issue and choose **New session**.  The issue will be attached to the new session. 
 4. Below the prompt box, select **New worktree**, using `main` as the base branch.
 5. Set the mode to **Plan**.
 6. Enter the following prompt, replacing any text the app has already filled in:
@@ -157,7 +157,7 @@ Add a small milk carton icon beside the milk choice in the cart.
 
 ### Build the feature
 
-Once you're satisfied with the plan, approve it and proceed with implementation. If prompted, select **Interactive** mode.
+Once you're satisfied with the plan, approve it and proceed with implementation.
 
 ### Review the changes
 
