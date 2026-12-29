@@ -27,6 +27,5 @@ Closes #
 
 - [ ] Reviewed my own changes
 - [ ] Added or updated tests for behaviour changes
-- [ ] `npm test` and `npm run typecheck` pass
-- [ ] `npm run test:e2e` passes (kiosk flow changes)
+- [ ] `npm run test:e2e` passes (kiosk flow changes; not run by CI)
 - [ ] Updated related documentation
