@@ -99,6 +99,14 @@ const LABEL_COLOURS = {
   kiosk: "0e8a16",
 };
 
+// Not used by any workshop issue; the Daily command canvas ranks issues by them.
+const PRIORITY_LABELS = {
+  "priority:p0": { colour: "b60205", description: "Broken or blocking: fix today" },
+  "priority:p1": { colour: "d93f0b", description: "Do this week" },
+  "priority:p2": { colour: "fbca04", description: "Normal priority" },
+  "priority:p3": { colour: "c2e0c6", description: "Nice to have" },
+};
+
 function main() {
   const probe = process.platform === "win32" ? "where" : "which";
   if (run(probe, ["gh"], { allowFailure: true }).status !== 0) {
@@ -152,7 +160,7 @@ function main() {
     }
   }
 
-  const labelNames = [...new Set(issues.flatMap((i) => i.labels))];
+  const labelNames = [...new Set([...issues.flatMap((i) => i.labels), ...Object.keys(PRIORITY_LABELS)])];
   const existingLabels = dryRun && !view.hasIssuesEnabled
     ? []
     : (ghJson(["label", "list", "--limit", "200", "--json", "name"]) || []).map((l) => l.name);
@@ -160,11 +168,11 @@ function main() {
   log("Ensuring labels...");
   for (const name of labelNames) {
     const exists = existingLabels.includes(name);
-    const colour = LABEL_COLOURS[name] || "ededed";
+    const { colour = LABEL_COLOURS[name] || "ededed", description } = PRIORITY_LABELS[name] || {};
     if (dryRun) {
       log(`[dry-run] would ${exists ? "keep" : "create"} label: ${name}`);
     } else if (!exists) {
-      run("gh", ["label", "create", name, "--color", colour]);
+      run("gh", ["label", "create", name, "--color", colour, ...(description ? ["--description", description] : [])]);
       log(`Created label: ${name}`);
     }
   }

@@ -4,7 +4,7 @@ import { randomBytes } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { loadGitHub, readState, updateState } from "./data.mjs";
-import { describeSessions, launchPrompt, MODES, rankItems, statusPrompt, toMarkdown } from "./lib.mjs";
+import { cleanFilters, describeSessions, launchPrompt, rankItems, statusPrompt, toMarkdown } from "./lib.mjs";
 
 const STALE_AFTER = 5 * 60_000;
 const ACTIVE = ["requested", "working", "plan_ready", "needs_input"];
@@ -28,7 +28,7 @@ export async function createPanel(instanceId) {
         loading ??= loadGitHub(panel.cwd)
             .then((data) => (github = { ...data, at: Date.now(), error: null }))
             // Keep showing the last good data if a later refresh fails.
-            .catch((error) => (github = { repo: "", viewer: "", issues: [], prs: [], ...github, at: Date.now(), error: error.message }))
+            .catch((error) => (github = { repo: "", issues: [], prs: [], ...github, at: Date.now(), error: error.message }))
             .finally(() => (loading = null));
         return loading;
     }
@@ -36,14 +36,15 @@ export async function createPanel(instanceId) {
     panel.brief = async (force = false) => {
         const data = await load(force);
         const now = new Date();
-        const state = data.repo ? await readState(data.repo) : { launches: {}, pins: [] };
-        const ranked = rankItems(data, state.pins);
+        const state = data.repo ? await readState(data.repo) : { launches: {} };
+        const ranked = rankItems(data);
         const brief = {
             repo: data.repo,
             error: data.error,
             dateLabel: now.toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long", year: "numeric" }),
             ...ranked,
             sessions: describeSessions(state.launches, ranked),
+            filters: cleanFilters(state.filters),
         };
         return { ...brief, markdown: toMarkdown(brief) };
     };
@@ -56,29 +57,32 @@ export async function createPanel(instanceId) {
 
     const routes = {
         "GET /state": () => panel.brief(),
-        "POST /refresh": () => panel.brief(true),
-        "POST /launch": async ({ key, mode }) => {
+        "POST /refresh": async () => {
+            const brief = await panel.brief(true);
+            // Idle sessions are checked too, so archived or finished ones become done.
+            // PR sessions aren't shown in the canvas, so they aren't checked.
+            const sessions = brief.sessions.filter((s) => s.kind === "issue" && s.sessionId && !["done", "failed"].includes(s.status));
+            if (sessions.length) await panel.session.send({ prompt: statusPrompt({ sessions, instanceId }) });
+            return { ...brief, checking: sessions.length };
+        },
+        "POST /launch": async ({ key }) => {
             const repo = await repoName();
-            const item = [...github.issues.map((i) => `issue-${i.number}`), ...github.prs.map((p) => `pr-${p.number}`)];
-            if (!item.includes(key) || !MODES.includes(mode)) throw new HttpError(400, "That item isn't open any more.");
+            const issue = github.issues.find((i) => `issue-${i.number}` === key);
+            if (!issue) throw new HttpError(400, "That issue isn't open any more.");
             await updateState(repo, (state) => {
-                if (ACTIVE.includes(state.launches[key]?.status)) throw new HttpError(409, "A session is already running for that item.");
+                const launch = state.launches[key];
+                if (ACTIVE.includes(launch?.status) || (launch?.sessionId && !["done", "failed"].includes(launch.status))) {
+                    throw new HttpError(409, "That issue already has a session.");
+                }
                 const at = new Date().toISOString();
-                state.launches[key] = { status: "requested", mode, requestedAt: at, updatedAt: at };
+                state.launches[key] = { status: "requested", requestedAt: at, updatedAt: at };
             });
-            const [kind, number] = key.split("-");
             try {
-                await panel.session.send({ prompt: launchPrompt({ kind, number: Number(number), repo, mode, instanceId }) });
+                await panel.session.send({ prompt: launchPrompt({ number: issue.number, repo, instanceId }) });
             } catch (error) {
                 await updateState(repo, (state) => delete state.launches[key]);
                 throw error;
             }
-            return panel.brief();
-        },
-        "POST /sessions/check": async () => {
-            const sessions = (await panel.brief()).sessions.filter((s) => s.sessionId);
-            if (!sessions.length) throw new HttpError(409, "No launched sessions to check yet.");
-            await panel.session.send({ prompt: statusPrompt({ sessions, instanceId }) });
             return panel.brief();
         },
         "POST /sessions/open": async ({ key }) => {
@@ -92,12 +96,11 @@ export async function createPanel(instanceId) {
             await updateState(await repoName(), (state) => delete state.launches[key]);
             return panel.brief();
         },
-        "POST /pin": async ({ key }) => {
-            if (!/^(issue|pr)-\d+$/.test(key)) throw new HttpError(400, "Unknown item.");
+        "POST /filters": async (filters) => {
             await updateState(await repoName(), (state) => {
-                state.pins = state.pins.includes(key) ? state.pins.filter((p) => p !== key) : [...state.pins, key];
+                state.filters = cleanFilters(filters);
             });
-            return panel.brief();
+            return {};
         },
     };
 
