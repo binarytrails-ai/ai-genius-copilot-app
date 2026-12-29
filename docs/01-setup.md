@@ -74,7 +74,7 @@ zava-brew/
 Let's use Copilot to explore the codebase and understand how the different parts work together.
 
 1. Open the `zava-brew` session in the sidebar.
-2. In the model picker below the prompt box, select **Auto** or another available model. Model availability depends on your plan and your organisation's policies.
+2. In the model picker below the prompt box, select **Copilot Fusion** or another available model. Model availability depends on your plan and your organisation's policies.
 3. Send the following prompt:
 
    ```text
