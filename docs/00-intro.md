@@ -55,7 +55,7 @@ The workflows demonstrated are just one possible approach. How you choose to use
 |---|-----|-------|
 | 0 | [Setup Instructions][ex0] | Setup |
 | 1 | [Explore the GitHub Copilot App][lab1] | Beginner |
-| 2 | [Work with Project Information][lab2] | Intermediate |
+| 2 | [Work with Project Context][lab2] | Intermediate |
 | 3 | [Run Sessions in Parallel][lab3] | Intermediate |
 
 ## References

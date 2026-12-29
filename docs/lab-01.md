@@ -222,6 +222,7 @@ The **agent harness** is the environment that supports an agent's work through c
 |---|---|---|
 | **Repository instructions** | `.github/copilot-instructions.md` | Define project-specific coding conventions and development practices |
 | **Skills** | `.github/skills/` | Provide task-specific guidance and workflows |
+| **Custom agents** | `.github/agents/` | Define specialist agents with their own instructions and boundaries |
 | **CI workflow** | `.github/workflows/ci.yml` | Automatically validate pull requests |
 | **Tool permissions** | Session controls | Control which agent actions require approval |
 
@@ -230,6 +231,7 @@ Explore how these influence Copilot's work:
 1. Open `.github/copilot-instructions.md` and review the project-specific development guidelines.
 2. Explore `.github/skills/` to see the available skills.
 3. Identify instructions or skills relevant to the milk selection feature.
+4. Explore `.github/agents/` to see the available custom agents and their instructions.
 
 ## Review session usage
 
