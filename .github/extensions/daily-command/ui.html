@@ -17,6 +17,10 @@
   main { max-inline-size: 52rem; margin-inline: auto; padding: 1rem 1.25rem 3rem; }
   h1 { font-size: 1.5rem; margin: 0.5rem 0; }
   h2 { font-size: 1.15rem; margin: 1.75rem 0 0.5rem; padding-block-end: 0.3rem; border-block-end: 1px solid var(--border-color-default, #d1d9e0); }
+  .heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-block: 1.75rem 0.5rem; padding-block-end: 0.3rem; border-block-end: 1px solid var(--border-color-default, #d1d9e0); }
+  #filters { margin-block-start: 1.25rem; }
+  .heading h2 { margin: 0; padding: 0; border: 0; }
+  li.needs-you { border: 2px solid var(--true-color-orange, #bc4c00); border-radius: 0.375rem; padding-inline: 0.75rem; margin-block-end: 0.5rem; }
   ul, ol { padding: 0; margin: 0; list-style: none; }
   li { padding-block: 0.5rem; border-block-end: 1px solid var(--border-color-default, #d1d9e0); }
   .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
@@ -41,7 +45,13 @@
     cursor: pointer;
   }
   select { background: var(--background-color-default, #ffffff); }
+  button.icon { display: inline-grid; place-items: center; padding: 0; border-color: transparent; }
+  button.icon:hover:not(:disabled, [aria-disabled="true"]) { border-color: var(--border-color-default, #d1d9e0); }
+  button.icon svg { inline-size: 1.25rem; block-size: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  button.icon.filled svg { fill: currentColor; }
   button:disabled, button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
+  button[aria-pressed="true"] { border-color: currentColor; font-weight: var(--font-weight-semibold, 600); }
+  button[aria-pressed="true"]::after { content: " ✓"; }
   :focus-visible { outline: 2px solid var(--color-focus-outline, #0969da); outline-offset: 2px; }
   .error { border: 1px solid var(--true-color-red, #cf222e); border-radius: 0.375rem; padding: 0.5rem 0.75rem; }
   [hidden] { display: none !important; }
@@ -57,14 +67,18 @@
       <option value="interactive">Interactive</option>
       <option value="autopilot">Autopilot</option>
     </select>
-    <button type="button" id="refresh">Refresh</button>
+    <button type="button" id="refresh" class="icon" data-icon="refresh" aria-label="Refresh" title="Refresh"></button>
   </div>
   <p id="status" role="status" class="muted">Loading…</p>
   <p id="error" role="alert" class="error" hidden></p>
 
-  <h2>Agent sessions</h2>
+  <div class="heading">
+    <h2 id="sessions-title">Agent sessions</h2>
+    <button type="button" id="check">Check status</button>
+  </div>
   <ul id="sessions"></ul>
-  <p><button type="button" id="check">Check session status</button></p>
+
+  <div id="filters" class="row" role="group" aria-label="Filter by label"></div>
 
   <h2>Pull requests</h2>
   <ol id="prs"></ol>
@@ -78,6 +92,7 @@ const $ = (id) => document.getElementById(id);
 const active = ["requested", "working", "plan_ready", "needs_input"];
 let brief = null;
 let rendered = "";
+const selected = new Set();
 
 // Text is only ever set through textContent, so titles can't inject markup.
 function el(tag, props = {}, ...children) {
@@ -100,6 +115,25 @@ function button(text, label, focusId, action, disabled = false) {
   return node;
 }
 
+const icons = {
+  refresh: '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>',
+  launch: '<path d="M7 4l13 8-13 8z"/>',
+  running: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
+  pin: '<path d="M8 3h8l-1 7 3 4H6l3-4zM12 14v7"/>',
+  open: '<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18"/>',
+};
+const svg = (icon) => `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[icon]}</svg>`;
+
+// The name lives on the button (and its tooltip); the drawing is hidden from screen readers.
+function iconButton(icon, label, focusId, action, disabled) {
+  const node = button("", label, focusId, action, disabled);
+  node.className = "icon";
+  node.title = label;
+  node.innerHTML = svg(icon);
+  return node;
+}
+
 function fill(id, rows, empty) {
   $(id).replaceChildren(...(rows.length ? rows : [el("li", { className: "muted", textContent: empty })]));
 }
@@ -107,14 +141,51 @@ function fill(id, rows, empty) {
 const label = (status) => status.replace("_", " ");
 const name = (item) => `${item.kind === "pr" ? "PR" : "issue"} ${item.number}`;
 
+function labelDot(color) {
+  const dot = el("span", { className: "dot" });
+  dot.setAttribute("aria-hidden", "true");
+  if (/^[0-9a-f]{6}$/i.test(color)) dot.style.background = `#${color}`;
+  return dot;
+}
+
+// An item matches when it has any of the selected labels.
+const matches = (item) => !selected.size || item.labels.some((l) => selected.has(l.name));
+
+function renderFilters() {
+  const labels = new Map([...brief.prs, ...brief.issues].flatMap((i) => i.labels).map((l) => [l.name, l.color]));
+  for (const name of selected) if (!labels.has(name)) selected.delete(name);
+
+  const buttons = [...labels].sort(([a], [b]) => a.localeCompare(b)).map(([name, color]) => {
+    const node = button(name, name, `filter-${name}`, () => {
+      if (!selected.delete(name)) selected.add(name);
+      refilter();
+    });
+    node.prepend(labelDot(color));
+    node.setAttribute("aria-pressed", String(selected.has(name)));
+    return node;
+  });
+  if (selected.size) {
+    buttons.push(iconButton("close", "Clear filter", "filter-clear", () => {
+      selected.clear();
+      refilter();
+      $("filters").querySelector("button")?.focus();
+    }));
+  }
+  $("filters").hidden = !labels.size;
+  $("filters").replaceChildren(el("span", { textContent: "Labels:" }), ...buttons);
+}
+
+function refilter() {
+  rendered = "";
+  render();
+  const count = [...brief.prs, ...brief.issues].filter(matches).length;
+  $("status").textContent = selected.size ? `Matches: ${count}.` : "Filter cleared.";
+}
+
 function labelList(labels) {
   if (!labels.length) return null;
-  const list = el("div", { className: "labels" }, ...labels.map(({ name, color }) => {
-    const dot = el("span", { className: "dot" });
-    dot.setAttribute("aria-hidden", "true");
-    if (/^[0-9a-f]{6}$/i.test(color)) dot.style.background = `#${color}`;
-    return el("span", { className: "badge" }, dot, name);
-  }));
+  const list = el("div", { className: "labels" },
+    ...labels.map(({ name, color }) => el("span", { className: "badge" }, labelDot(color), name)));
   list.setAttribute("role", "group");
   list.setAttribute("aria-label", "Labels");
   return list;
@@ -123,28 +194,31 @@ function labelList(labels) {
 function itemRow(item) {
   const session = brief.sessions.find((s) => s.key === item.key);
   const running = session && active.includes(session.status);
-  const pin = button(item.pinned ? "Unpin" : "Pin", `${item.pinned ? "Unpin" : "Pin"} ${name(item)}`, `pin-${item.key}`, () => send("/pin", { key: item.key }));
+  const pin = iconButton("pin", `${item.pinned ? "Unpin" : "Pin"} ${name(item)}`, `pin-${item.key}`, () => send("/pin", { key: item.key }));
+  if (item.pinned) pin.classList.add("filled");
   return el("li", { className: "row" },
     el("span", { className: "priority muted" }, "Priority: ", el("span", { className: "strong", textContent: item.level })),
     el("div", { className: "grow" },
       el("div", {}, link(item.url, `#${item.number}`), ` ${item.title}`),
       labelList(item.labels),
+      item.assignees ? el("div", { textContent: item.assignees.length ? `Assigned to ${item.assignees.join(", ")}` : "Unassigned" }) : null,
       el("div", { className: "muted", textContent: item.reasons.join(" · ") })),
     pin,
-    button(running ? label(session.status) : "Launch",     `Launch agent for ${name(item)}`, `launch-${item.key}`,
+    iconButton(running ? "running" : "launch",
+      running ? `Agent ${label(session.status)} for ${name(item)}` : `Launch agent for ${name(item)}`, `launch-${item.key}`,
       () => send("/launch", { key: item.key, mode: $("mode").value }, `Launch requested for ${name(item)}. Follow it in chat.`), running));
 }
 
 function sessionRow(s) {
   const pr = s.pr && s.kind === "issue" ? el("span", {}, " · ", link(s.pr.url, `PR #${s.pr.number}`), `, checks ${s.pr.checks}`) : null;
   const updated = new Date(s.updatedAt).toLocaleTimeString("en-AU", { hour: "2-digit", minute: "2-digit" });
-  return el("li", { className: "row" },
+  return el("li", { className: s.needsYou ? "row needs-you" : "row" },
     el("span", { className: "badge strong", textContent: label(s.status) }),
     el("div", { className: "grow" },
       el("div", { textContent: `${s.kind === "pr" ? "PR" : "Issue"} #${s.number} ${s.title}` }),
       el("div", { className: "muted" }, `${s.sessionName ?? "Waiting for the session"} · updated ${updated}`, pr, s.note ? ` · ${s.note}` : "")),
-    s.sessionId ? button("Open", `Open session for ${name(s)}`, `open-${s.key}`, () => send("/sessions/open", { key: s.key }, "Asked chat to open the session.")) : null,
-    button("Forget", `Forget session for ${name(s)}`, `forget-${s.key}`, () => send("/sessions/forget", { key: s.key })));
+    s.sessionId ? iconButton("open", `Open session for ${name(s)}`, `open-${s.key}`, () => send("/sessions/open", { key: s.key }, "Asked chat to open the session.")) : null,
+    iconButton("close", `Forget session for ${name(s)}`, `forget-${s.key}`, () => send("/sessions/forget", { key: s.key })));
 }
 
 function render() {
@@ -157,9 +231,12 @@ function render() {
   $("error").hidden = !brief.error;
   $("error").textContent = brief.error ?? "";
 
+  const waiting = brief.sessions.filter((s) => s.needsYou).length;
+  $("sessions-title").textContent = waiting ? `Agent sessions: ${waiting} ${waiting === 1 ? "needs" : "need"} you` : "Agent sessions";
   fill("sessions", brief.sessions.map(sessionRow), "None launched yet.");
-  fill("prs", brief.prs.map(itemRow), "No open pull requests.");
-  fill("issues", brief.issues.map(itemRow), "No open issues.");
+  renderFilters();
+  fill("prs", brief.prs.filter(matches).map(itemRow), selected.size ? "No pull requests match." : "No open pull requests.");
+  fill("issues", brief.issues.filter(matches).map(itemRow), selected.size ? "No issues match." : "No open issues.");
   $("check").disabled = !brief.sessions.some((s) => s.sessionId);
 
   if (focused) document.querySelector(`[data-focus="${CSS.escape(focused)}"]`)?.focus();
@@ -188,6 +265,7 @@ async function send(path, body, message = "") {
   }
 }
 
+for (const node of document.querySelectorAll("[data-icon]")) node.innerHTML = svg(node.dataset.icon);
 $("refresh").onclick = () => send("/refresh", {}, "Refreshed.");
 $("check").onclick = () => send("/sessions/check", {}, "Asked chat to check the sessions.");
 

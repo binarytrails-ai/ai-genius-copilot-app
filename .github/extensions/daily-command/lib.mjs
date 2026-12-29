@@ -1,6 +1,7 @@
 // Pure logic: prioritisation, markdown and agent prompts.
 
 export const SESSION_STATUSES = ["requested", "working", "plan_ready", "needs_input", "idle", "done", "failed"];
+export const NEEDS_YOU = ["needs_input", "plan_ready"];
 export const MODES = ["plan", "interactive", "autopilot"];
 
 function checkState(rollup = []) {
@@ -50,7 +51,7 @@ export function rankItems({ issues, prs, viewer }, pins) {
     const rankedIssues = issues.map((issue) => {
         const labels = issue.labels.map((l) => l.name.toLowerCase());
         const has = (pattern) => labels.some((l) => pattern.test(l));
-        return rank("issue", issue, 10, (add) => {
+        const ranked = rank("issue", issue, 10, (add) => {
             if (has(/\b(p0|critical|urgent)\b/)) add(50, "urgent label");
             else if (has(/\b(p1|high)\b/)) add(30, "high priority label");
             else if (has(/\b(p3|low)\b/)) add(-10, "low priority label");
@@ -60,6 +61,7 @@ export function rankItems({ issues, prs, viewer }, pins) {
             const pr = rankedPrs.find((p) => p.closes.includes(issue.number));
             if (pr) add(-25, `PR #${pr.number} already open`);
         });
+        return { ...ranked, assignees: (issue.assignees ?? []).map((a) => a.login) };
     });
 
     return { prs: rankedPrs.sort(byScore), issues: rankedIssues.sort(byScore) };
@@ -79,14 +81,16 @@ export function describeSessions(launches, ranked) {
                 number: Number(number),
                 title: item?.title ?? "(no longer open)",
                 ...launch,
+                needsYou: NEEDS_YOU.includes(launch.status),
                 pr: pr ? { number: pr.number, url: pr.url, checks: pr.checks } : null,
             };
         })
-        .sort((a, b) => b.requestedAt.localeCompare(a.requestedAt));
+        .sort((a, b) => b.needsYou - a.needsYou || b.requestedAt.localeCompare(a.requestedAt));
 }
 
 const md = (text) => String(text).replace(/\s+/g, " ").replace(/[\\`*_[\]<>#|]/g, "\\$&");
 export const statusLabel = (status) => status.replace("_", " ");
+const assigneeText = (logins) => (logins.length ? `Assigned to ${logins.join(", ")}` : "Unassigned");
 
 export function toMarkdown(brief) {
     const out = [`# Daily brief: ${brief.dateLabel}`];
@@ -96,7 +100,8 @@ export function toMarkdown(brief) {
         items.forEach((i, index) => {
             const why = i.reasons.length ? ` (${i.reasons.join(", ")})` : "";
             const labels = i.labels.length ? ` · labels: ${i.labels.map((l) => md(l.name)).join(", ")}` : "";
-            out.push(`${index + 1}. **${i.level}** [#${i.number}](${i.url}) ${md(i.title)}${why}${labels}`);
+            const who = i.assignees ? ` · ${md(assigneeText(i.assignees))}` : "";
+            out.push(`${index + 1}. **${i.level}** [#${i.number}](${i.url}) ${md(i.title)}${why}${labels}${who}`);
         });
     }
     out.push("", "## Agent sessions", "");
