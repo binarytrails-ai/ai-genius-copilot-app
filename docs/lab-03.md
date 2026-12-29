@@ -15,7 +15,7 @@ By the end of this lab, you'll be able to:
 ## Before you start
 
 - Complete the [Setup Instructions](./01-setup.md).
-- Open the **Actions** tab in your `zava-brew` fork on GitHub and enable workflows if prompted.
+- Open the **Actions** tab in your `ai-genius-copilot-app` fork on GitHub and enable workflows if prompted.
 - If Zava Brew is still running, stop it using `Ctrl+C` in the terminal.
 - Install the [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli) and verify the installation with `copilot --version`. The automation uses it to classify issues. If you already have it, run `copilot update`, as older versions don't support decision models.
 - Run `copilot` in a terminal. If prompted to sign in, enter `/login` and follow the instructions.
@@ -48,7 +48,7 @@ Custom canvases are stored as extensions:
 
 A **decision model** answers a fixed question about some text. Instead of writing a reply, it picks one of your options and gives each one a probability. Before you automate anything, you'll try it on a single issue.
 
-1. Open a terminal in your `zava-brew` session by pressing ``Ctrl+` ``, then run the following command. It includes a description of an issue for the model to judge:
+1. Open a terminal in your `ai-genius-copilot-app` session by pressing ``Ctrl+` ``, then run the following command. It includes a description of an issue for the model to judge:
 
    ```bash
    copilot -p "Choose a priority for this coffee kiosk issue, judged by its effect on customers.
@@ -106,7 +106,7 @@ The automation will find open issues without priority labels, classify them usin
    - Needs a person: each issue, the probabilities and what's unclear
    ```
 
-7. Select your `zava-brew` fork as the repository.
+7. Select your `ai-genius-copilot-app` fork as the repository.
 8. Open the dropdown next to **Create** and select **Create and run**.
 
 ### Check the results
@@ -133,7 +133,7 @@ Now that your issues have priorities, you'll use the **Daily command** canvas to
 
 ### Open the canvas
 
-1. In the sidebar, select **+** next to **Sessions** and start a new session in your `zava-brew` fork. If the app asks you to review the repository's configuration, accept it.
+1. In the sidebar, select **+** next to **Sessions** and start a new session in your `ai-genius-copilot-app` fork. If the app asks you to review the repository's configuration, accept it.
 2. Set the mode to **Interactive**, then send the following prompt:
 
    ```text

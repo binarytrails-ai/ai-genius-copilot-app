@@ -22,7 +22,7 @@ By the end of this lab, you'll be able to:
 ## Before you start
 
 - Complete the [Setup Instructions](./01-setup.md), including creating the workshop issues.
-- Open the **Actions** tab in your `zava-brew` fork on GitHub and enable workflows if prompted.
+- Open the **Actions** tab in your `ai-genius-copilot-app` fork on GitHub and enable workflows if prompted.
 - If Zava Brew is still running from setup, stop it using `Ctrl+C` in the terminal.
 
 ---
@@ -64,8 +64,8 @@ When working with an agent session, you can configure how Copilot approaches the
 
 ### Start the session
 
-1. In the sidebar, select **+** next to **Sessions**, then choose **Add GitHub repository**.
-2. Search for `zava-brew` and select your fork, the one that starts with your GitHub username. The app opens a new session for the repository.
+1. In the sidebar, select **+** next to **Sessions**, then choose **Add from GitHub**.
+2. Search for `ai-genius-copilot-app` and select your fork, the one that starts with your GitHub username. The app opens a new session for the repository.
 3. Below the prompt box, set **Environment** to **This computer** and **Workspace** to **New worktree**, using `main` as the base branch. If the app asks you to review the repository's configuration, accept it.
 
 > [!TIP]
@@ -245,7 +245,7 @@ The Copilot app provides visibility into your plan usage and the session's conte
 
 ## Go further
 
-- **Implement another issue:** Browse the issues in your `zava-brew` fork and pick one to work on.
+- **Implement another issue:** Browse the issues in your `ai-genius-copilot-app` fork and pick one to work on.
 - **Explore code review capabilities:** Use `/review` or `/security-review` (public preview) to review changes in an agent session.
 
 ## Learn more

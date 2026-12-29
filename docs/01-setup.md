@@ -13,7 +13,7 @@
 ## Fork the Repository
 
 1. Open [binarytrails-ai/ai-genius-copilot-app](https://github.com/binarytrails-ai/ai-genius-copilot-app) and select **Fork**.
-2. Select your GitHub account as the owner and enter `zava-brew` as the repository name.
+2. Select your GitHub account as the owner and keep the default repository name as `ai-genius-copilot-app`.
 3. Uncheck **Copy the `main` branch only** to include all branches from the original repository.
 4. Select **Create fork** to create a copy of the repository under your GitHub account.
 
@@ -26,42 +26,22 @@
 
 ## Open Your Repository in the Copilot App
 
-1. In the Copilot app sidebar, select **+** next to **Sessions**, then choose **Add GitHub repository**.
+1. In the Copilot app sidebar, select **+** next to **Sessions**, then choose **Add from GitHub**.
 
-   ![The New menu next to Sessions, with Add GitHub repository highlighted](../docs/assets/setup/06-add-github-repository.png)
+   ![The New menu next to Sessions, with Add from GitHub highlighted](../docs/assets/setup/06-add-github-repository.png)
 
-2. Search for `zava-brew` and select your fork, the one that starts with your GitHub username.
+2. Search for `ai-genius-copilot-app` and select your fork, the one that starts with your GitHub username.
 
-   ![The repository search with your-username/zava-brew selected](../docs/assets/setup/07-pick-repository.png)
+   ![The repository search with your-username/ai-genius-copilot-app selected](../docs/assets/setup/07-pick-repository.png)
 
-3. The app starts a new session for the repository. Confirm that `zava-brew` now appears in the sidebar.
-
-## Sign In to the GitHub CLI
-
-Sign in to the GitHub CLI using the same GitHub account you used in the Copilot app.
-
-1. In the Copilot app, open your `zava-brew` session and press ``Ctrl+` `` to open a new terminal. Alternatively, expand the sidebar and select **+** → **Terminal**.
-
-2. Run the following command and follow the prompts to sign in through your browser:
-
-   ```bash
-   gh auth login
-   ```
-
-3. Verify that you're signed in to the correct account:
-
-   ```bash
-   gh auth status
-   ```
-
-   You should see **Logged in to github.com** along with your GitHub username.
+3. The app starts a new session for the repository. Confirm that `ai-genius-copilot-app` now appears in the sidebar.
 
 ## Ask Copilot About Your Repository
 
 Before making any changes, let's take a quick look at how Zava Brew is organised. The repository has the following structure:
 
 ```
-zava-brew/
+ai-genius-copilot-app/
 ├── src/
 │   ├── client/    React kiosk (/) and barista board (/board)
 │   ├── api/       Hono API and SQLite database
@@ -73,7 +53,7 @@ zava-brew/
 
 Let's use Copilot to explore the codebase and understand how the different parts work together.
 
-1. Open the `zava-brew` session in the sidebar.
+1. Open the `ai-genius-copilot-app` session in the sidebar.
 2. In the model picker below the prompt box, select **Copilot Fusion** or another available model. Model availability depends on your plan and your organisation's policies.
 3. Send the following prompt:
 
@@ -90,7 +70,7 @@ Let's use Copilot to explore the codebase and understand how the different parts
 
 ## Run the Zava Brew App
 
-1. Open a terminal in your repository. In the Copilot app, open your `zava-brew` session and press ``Ctrl+` ``. Alternatively, expand the sidebar and select **+** → **Terminal**.
+1. Open a terminal in your repository. In the Copilot app, open your `ai-genius-copilot-app` session and press ``Ctrl+` ``. Alternatively, expand the sidebar and select **+** → **Terminal**.
 2. Install the dependencies:
 
    ```bash
@@ -117,21 +97,35 @@ Prefer to use Aspire? See [Run Zava Brew with Aspire (Optional)](./02-run-with-a
 
 ## Create the Workshop Issues
 
-The labs use GitHub issues as starting points for development tasks. A setup script creates these issues in your fork. Make sure you're signed in to the GitHub CLI using the account that owns your fork.
+The labs use GitHub issues as starting points for development tasks. A setup script creates these issues in your fork using the GitHub CLI.
 
-1. In the terminal, go to your `zava-brew` folder and do a dry run. It lists what the script will create, without changing anything:
+1. In the terminal for your `ai-genius-copilot-app` session, sign in to the GitHub CLI with the account that owns your fork. Follow the prompts to sign in through your browser:
+
+   ```bash
+   gh auth login
+   ```
+
+   Then verify that you're signed in to the correct account:
+
+   ```bash
+   gh auth status
+   ```
+
+   You should see **Logged in to github.com** along with your GitHub username.
+
+2. Do a dry run. It lists what the script will create, without changing anything:
 
    ```bash
    node .github/scripts/setup-workshop.cjs --dry-run
    ```
 
-2. Run the script to create the workshop issues:
+3. Run the script to create the workshop issues:
 
    ```bash
    node .github/scripts/setup-workshop.cjs --yes
    ```
 
-3. Open the **Issues** tab in your GitHub repository and verify that the workshop issues have been created.
+4. Open the **Issues** tab in your GitHub repository and verify that the workshop issues have been created.
 
 > [!NOTE]
 > You can safely run the script again. It enables GitHub Issues if needed and skips issues that already exist, preventing duplicates.
@@ -139,16 +133,16 @@ The labs use GitHub issues as starting points for development tasks. A setup scr
 ## Troubleshooting
 
 - **Can't sign in?** Make sure you're using a GitHub account with Copilot access. For Copilot Business or Enterprise, check with your administrator that the **GitHub Copilot app** is enabled. If your organisation uses a `*.ghe.com` address, select **Sign in to GitHub Enterprise Cloud**.
-- **Can't find `zava-brew` in the app?** Verify that you're signed in with the GitHub account that owns your fork. If you've already cloned the repository, use **Open folder**.
+- **Can't find `ai-genius-copilot-app` in the app?** Verify that you're signed in with the GitHub account that owns your fork. If you've already cloned the repository, use **Open folder**.
 - **The setup script won't modify the repository?** The script only makes changes to a fork you own. Check the `Repository:` line and make sure it points to your fork.
 
 ## All Set?
 
 Before starting the labs, make sure you've completed the following:
 
-- Forked `zava-brew` to your account, including all branches.
+- Forked `ai-genius-copilot-app` to your account, including all branches.
 - Signed in to the GitHub Copilot app.
-- Opened `zava-brew` in the Copilot app.
+- Opened `ai-genius-copilot-app` in the Copilot app.
 - Confirmed that Copilot can read and explain your repository.
 - Successfully started Zava Brew locally.
 - Created the workshop issues in your fork.

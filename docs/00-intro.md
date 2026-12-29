@@ -41,7 +41,10 @@ Throughout this workshop, you'll work with **Zava Brew**, a self-service coffee 
 
 The application also includes a barista board for staff to manage and fulfil orders. The barista board is currently a placeholder, so this workshop will focus on developing and improving the kiosk.
 
-![The Zava Brew self-order kiosk](assets/zava-brew-kiosk.png)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/zava-brew-kiosk.png">
+  <img src="assets/zava-brew-kiosk.gif" alt="Placing an order at the Zava Brew self-order kiosk: adding coffees and an iced drink to the cart, then getting an order number">
+</picture>
 
 ## Labs
 

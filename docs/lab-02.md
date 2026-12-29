@@ -18,7 +18,7 @@ By the end of this lab, you'll be able to:
 ## Before you start
 
 - Complete the [Setup Instructions](./01-setup.md).
-- Open the **Actions** tab in your `zava-brew` fork on GitHub and enable workflows if prompted.
+- Open the **Actions** tab in your `ai-genius-copilot-app` fork on GitHub and enable workflows if prompted.
 - If Zava Brew is still running, stop it using `Ctrl+C` in the terminal.
 
 ---
@@ -48,7 +48,7 @@ Maria's documents are informal, and they disagree in places. Before you build an
 3. In the Copilot app sidebar, select **+** next to **Projects**.
 4. Open the **Library** tab in the right-hand panel.
 5. Select **Add** → **Add folder…** and choose the `zava-cafe-documents` folder.
-6. Under **Which repositories should this Project use?**, add your `zava-brew` fork.
+6. Under **Which repositories should this Project use?**, add your `ai-genius-copilot-app` fork.
 
 Your Library now contains Maria's documents:
 
