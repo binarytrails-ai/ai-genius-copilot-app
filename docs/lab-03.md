@@ -149,7 +149,7 @@ Keep this session open. The canvas uses it to start and monitor other agent sess
 
 For this lab, you'll build a small feature.
 
-1. In the canvas, find **Show the number of items in the cart** or any other issue and select **New session**. Copilot opens a session for the issue.
+1. In the canvas, find **Show the number of items in the cart** or any other issue and select **New session**.
 2. You can use the `/issue-fix` slash command to start fixing the issue.
 3. Return to the canvas session. The issue now shows the session's status.
 
