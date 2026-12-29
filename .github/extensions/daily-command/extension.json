@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "initialization": "module",
+  "canvases": [
+    {
+      "id": "daily-command",
+      "displayName": "Daily command",
+      "description": "Daily brief of prioritised issues and PRs, with buttons to launch and track agent sessions.",
+      "actions": [
+        {
+          "name": "get_brief",
+          "description": "Get today's brief (ranked PRs and issues, launched sessions) as Markdown."
+        },
+        {
+          "name": "update_session",
+          "description": "Record the status of an agent session launched from this canvas.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "key": { "type": "string", "pattern": "^(issue|pr)-[0-9]+$" },
+              "status": { "type": "string", "enum": ["working", "plan_ready", "needs_input", "idle", "done", "failed"] },
+              "sessionId": { "type": "string", "pattern": "^[A-Za-z0-9._:-]{1,128}$" },
+              "sessionName": { "type": "string", "maxLength": 100 },
+              "note": { "type": "string", "maxLength": 200 }
+            },
+            "required": ["key", "status"],
+            "additionalProperties": false
+          }
+        }
+      ]
+    }
+  ]
+}
