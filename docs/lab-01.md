@@ -226,20 +226,13 @@ Explore how these influence Copilot's work:
 
 ## Review session usage
 
-The Copilot app provides visibility into model usage and context consumption.
-
-Open the **usage control** next to **Send** to review:
-
-- AI credits and tokens consumed by the session.
-- Context window utilisation.
-
-You can also use the following commands:
+The Copilot app provides visibility into your plan usage and the session's context consumption. Type these slash commands in the prompt box:
 
 | Command | Purpose |
 |---|---|
-| `/usage` | View usage information and plan limits |
-| `/context` | Inspect the session's context utilisation |
-| `/chronicle cost-tips` | Get suggestions for reducing usage based on your workflow |
+| `/usage` | Open usage and rate-limit details for your plan |
+| `/context` | Show the current session's context usage details |
+| `/chronicle cost-tips` | Show suggestions to reduce token usage and cost |
 
 ## Go further
 
