@@ -12,7 +12,7 @@ Maria, the owner of the **Zava Brew** café, wants to replace her paper loyalty 
 By the end of this lab, you'll be able to:
 
 1. Create a structured brief from unstructured customer documents like emails, notes and transcripts.
-2. Give each project a focused goal so you can keep related tasks and results together
+2. Give each project a focused goal so you can keep related tasks and results together.
 3. Track and steer a session, then review, test and merge its work.
 
 ## Before you start
@@ -35,7 +35,7 @@ The right-hand panel has the following tabs:
 | **Library** | Keep the documents you add (**User**) and the files Copilot creates (**Agent**) |
 | **Automations** | View and manage recurring tasks, including pausing, rescheduling or deleting them |
 
-## 2.1: Turn the documents into a brief
+## 2.1 — Turn the documents into a brief
 
 Maria's documents are informal, and they disagree in places. Before you build anything, you'll have Copilot turn them into one structured brief.
 
@@ -103,7 +103,7 @@ Your Library now contains Maria's documents:
 > [!TIP]
 > If the brief isn't in the Library, ask Copilot where it saved the file. You can add it yourself with **Add**.
 
-## 2.2: Build the loyalty program using the project context
+## 2.2 — Build the loyalty program using the project context
 
 The whole program is too big to build in one go, and part of it is still undecided. In the meeting, the stakeholders suggest a way forward: "I'd get the stamps going first and do the free coffee after that." Maria agrees, so you'll build only the stamps.
 
@@ -165,6 +165,7 @@ Select **Run** to open the application in the browser canvas. Test the following
 | Order three drinks with the mobile number | The confirmation shows 3 stamps and a number ending in 678, never the full number |
 | Start a new order for one drink with the same number | The confirmation shows 4 stamps |
 | Order a drink without a number | The order is placed and no stamps are shown |
+| Enter `12345` as the mobile number and try to place the order | The order is not placed and an error explains that the number must be a valid `04` mobile number |
 
 ### Create and merge the pull request with Agent Merge
 
@@ -176,6 +177,15 @@ Select **Run** to open the application in the browser canvas. Test the following
 4. Monitor its progress in the session until the pull request is merged, and confirm that all required checks passed.
 
 Open the project again. The documents, brief, conversation and finished session are all still there, ready for the next part of the loyalty program.
+
+## Success criteria
+
+- [ ] You created a project containing the customer documents and your Zava Brew fork
+- [ ] The loyalty brief separates agreed rules, conflicts, open questions and out-of-scope items
+- [ ] The stamps feature collects optional mobile numbers and leaves out the free-drink reward
+- [ ] An invalid mobile number keeps the cart and does not save an order
+- [ ] You reviewed and tested the pull request before merging it
+- [ ] The project retains the documents, brief, conversation and finished session
 
 
 ## Go further
