@@ -73,11 +73,15 @@ But does this match what Maria requested?
 
 Let's use Copilot to compare the issue, customer documents, and existing implementation.
 
-1. Enter the following prompt in the project's conversation, but don't send it yet:
+1. Enter and send the following prompt in the project's conversation:
 
    ```text
-   Compare the "Choose your milk" issue with the customer documents
-   in this project's Library.
+   Compare the "Choose your milk" issue in my zava-brew fork with
+   these customer documents:
+   - owner-email.md
+   - meeting-notes.md
+   - menu-draft.csv
+   - TODO.txt
 
    1. Summarise what the issue requires.
    2. Compare those requirements with the customer documents.
@@ -93,23 +97,17 @@ Let's use Copilot to compare the issue, customer documents, and existing impleme
    Don't modify any code, documents, or issues.
    ```
 
-2. Add the relevant references to the end of your prompt:
-   - Type `#` and select the **Choose your milk** issue.
-   - Type `@` and select `owner-email.md`.
-   - Repeat for `meeting-notes.md`, `menu-draft.csv`, and `TODO.txt`.
+2. Review Copilot's findings and look for the one about milk pricing. Its position and wording will vary, but it should reflect the following:
 
-3. Send the prompt.
-
-4. Review Copilot's findings and compare them with the following information:
+   The GitHub issue specifies that all milk options are free, but the customer documents indicate additional charges for some alternatives. The documents also disagree on the price of oat milk.
 
    | Milk | What the documents say |
    |---|---|
    | Oat | Additional charge of 50c or 60c, depending on the source |
    | Soy | Additional charge of 60c |
 
-   The GitHub issue specifies that all milk options are free, but the customer documents indicate additional charges for some alternatives. The documents also disagree on the price of oat milk.
 
-5. Open the referenced documents in the **Library** and verify that Copilot has quoted it correctly. You can next create a new issue to address the changes needed for the milk requirements.
+3. Open the referenced documents in the **Library** and verify that Copilot has quoted it correctly. As a next step, you can create a new issue to address the changes needed for the milk requirements.
 
 ## 2.2: Create a project brief
 
@@ -124,10 +122,12 @@ You'll use this skill to create a brief that captures the requirements, decision
 2. In the same project conversation, enter:
 
    ```text
-   Use the /project-brief skill to create a brief for the
+   Use the project-brief skill to create a brief for the
    Zava Brew kiosk from the customer documents in this
    project's Library.
    ```
+
+   If Copilot can't find the skill, ask it to follow the instructions in `.github/skills/project-brief/SKILL.md` in your `zava-brew` fork.
 
 3. Open `project-brief.md` from the **Library**. Files created by Copilot appear under **All Files** → **Agent**.
 
@@ -145,11 +145,12 @@ In this exercise, you'll use Copilot to turn that discussion into actionable Git
 
 1. Below the project's prompt box, open the mode menu and set **Tool permissions** to **Always Ask**. Copilot will then ask for your approval before it creates each issue.
    
-2. Enter the following prompt, but don't send it yet:
+2. Enter and send the following prompt:
 
    ```text
    Draft GitHub issues for the loyalty program in my zava-brew
-   fork, based on loyalty-meeting-transcript.md.
+   fork, based on loyalty-meeting-transcript.md in this
+   project's Library.
 
    1. List the requirements agreed in the transcript. If a
       decision changes during the meeting, use the final one.
@@ -174,11 +175,7 @@ In this exercise, you'll use Copilot to turn that discussion into actionable Git
    Don't modify any code.
    ```
 
-3. At the end of the prompt, type `@` and select `loyalty-meeting-transcript.md`.
-   
-4. Send the prompt.
-   
-5. Review the draft issues against the transcript. Your issues may be split differently, but they should reflect the following:
+3. Review the draft issues against the transcript. Your issues may be split differently, but they should reflect the following:
 
    | Topic | What the transcript says | Timestamp |
    |---|---|---|
@@ -188,9 +185,9 @@ In this exercise, you'll use Copilot to turn that discussion into actionable Git
    | Using the reward | **Open question:** is it applied automatically, or does the customer choose when to use it? | 02:25–02:48 |
    | Eligible drinks | **Open question:** can the free coffee be any drink? | 02:42–02:48 |
 
-6. If Copilot has missed a requirement or answered an open question itself, ask it to revise the drafts.
+4. If Copilot has missed a requirement or answered an open question itself, ask it to revise the drafts.
    
-7. Once you're satisfied, send the following prompt:
+5. Once you're satisfied, send the following prompt:
 
    ```text
    Create these issues in my zava-brew fork, in the order shown.
@@ -198,7 +195,7 @@ In this exercise, you'll use Copilot to turn that discussion into actionable Git
    number.
    ```
 
-8. Open **Issues** in the sidebar and confirm that the issues were created.
+6. Open **Issues** in the sidebar and confirm that the issues were created.
 
 > [!TIP]
 > Copilot uses tools to work with services such as GitHub. To connect other systems, such as Jira or Confluence, add their **MCP servers** under **Customize**.
