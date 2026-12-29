@@ -217,18 +217,18 @@ For each session:
 > [!WARNING]
 > This part is a draft and may change. You can finish the lab without it.
 
-In Lab 2, an automation turned the café's feedback into issues. Now the backlog is growing. Which issue do you work on first?
+Your fork has a growing backlog of issues. Which issue do you work on first?
 
 In this lab you'll:
 
-1. Create a second automation that ranks the open issues and writes a plan.
+1. Create an automation that ranks the open issues and writes a plan.
 2. Start work on the top issue.
 
-The two automations have separate jobs. The first creates issues and never ranks them. This one ranks them and never changes them. That makes each one easier to check.
+The automation has one small job: it ranks the issues and never changes them. That makes it easier to check.
 
 ### Before you start the draft
 
-You need some open issues in your `zava-brew` fork, from [Lab 2](./lab-02.md) or from the [setup script](./01-setup.md).
+You need some open issues in your `zava-brew` fork, such as the ones from the [setup script](./01-setup.md).
 
 Choose where to keep your plan. It should be **outside** the repository, so that every session uses the same file. For example:
 
@@ -242,7 +242,7 @@ The prompts below say `<PLAN FILE>`. Replace it with your full path each time.
 1. In the sidebar, open **Automations** and select **Create automation** → **Create manually**.
 2. Name it `Kiosk triage`.
 3. Leave **Run in the cloud** off. Your plan is a file on your computer, and a cloud run can't reach it.
-4. Set the trigger to weekdays at 9:30 AM, after the feedback automation from Lab 2.
+4. Set the trigger to weekdays at 9:30 AM.
 5. Add this prompt, with your own path:
 
    ```text
@@ -269,7 +269,7 @@ Open the session the automation started. If it asks for permission to write the 
 Then check:
 
 - Are the reasons based on what the issues say?
-- Is the loyalty issue from Lab 2 under **Needs a decision**? Its open questions haven't been answered yet.
+- Are issues with unanswered questions under **Needs a decision**?
 - Did it leave the issues on GitHub unchanged?
 
 If the ranking isn't useful, edit the automation's prompt and select its play button to run it again.
@@ -284,7 +284,7 @@ If the ranking isn't useful, edit the automation's prompt and select its play bu
    Plan how to build this issue for the customer kiosk. Look at the code it affects, then give me your approach, the order you'd make the changes in, and how you'll test each acceptance criterion. If a decision would change the plan, ask me before you finish it.
    ```
 
-You're back at the start of the development loop: plan, build, test, review and merge. This time, the work was picked from real customer feedback.
+You're back at the start of the development loop: plan, build, test, review and merge. This time, the work was picked from a ranked backlog.
 
 ### Local or cloud?
 
@@ -303,7 +303,7 @@ You ran this automation **locally**. Here's how the two options compare:
 > [!CAUTION]
 > Give an automation the smallest job that's useful, and say what it must not change. Read its first few runs before you rely on it.
 
-When you've finished, pause or delete both automations if you don't want them to keep running.
+When you've finished, pause or delete the automation if you don't want it to keep running.
 
 ## Learn more
 
