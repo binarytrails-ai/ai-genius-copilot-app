@@ -1,6 +1,6 @@
 {
   "appHost": {
-    "path": "aspire-apphost/apphost.mts",
+    "path": "apphost.mts",
     "language": "typescript/nodejs"
   },
   "sdk": {
