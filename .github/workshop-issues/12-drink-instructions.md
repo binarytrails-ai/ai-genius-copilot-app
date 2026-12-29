@@ -34,4 +34,4 @@ Preset options, paid extras, instructions for the whole order, understanding wha
 
 ## Dependencies
 
-None, but it changes the same cart and order files as the milk, size and dine in issues, so build one at a time.
+None. It changes the same cart files as other kiosk issues, so build one at a time.

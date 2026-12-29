@@ -13,6 +13,8 @@ The café needs to know whether to reach for a ceramic cup or a takeaway cup bef
 - `src/api/src/db/migrations/`: a new numbered migration
 - `src/api/src/routes/orders.ts`: validate and save the choice
 - `src/client/src/features/cart/`: the choice in the cart and on the confirmation
+- `src/client/src/pages/Kiosk.tsx`: pass the choice to the confirmation
+- `e2e/`: choose an option in the existing order journeys
 
 ## Acceptance criteria
 
@@ -30,4 +32,4 @@ Table numbers, packaging charges and the barista board.
 
 ## Dependencies
 
-None, but it changes the same cart and order files as "Choose your milk", so build one after the other.
+None. It changes the same cart files as other kiosk issues, so build one at a time.

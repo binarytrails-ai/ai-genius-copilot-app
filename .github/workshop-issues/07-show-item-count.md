@@ -27,4 +27,4 @@ Changing the quantity controls, the order total and the confirmation.
 
 ## Dependencies
 
-None. It changes the same cart files as the other cart issues, so build one at a time.
+None. It changes the same cart files as other kiosk issues, so build one at a time.
