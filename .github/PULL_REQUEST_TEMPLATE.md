@@ -15,10 +15,6 @@ Closes #
 
 <!-- How did you verify the change? Include commands and results. -->
 
-## Screenshots
-
-<!-- Required for UI changes. Write "N/A" otherwise. -->
-
 ## Notes for reviewers
 
 <!-- Trade-offs, risks or areas to check. Write "N/A" if none. -->
