@@ -47,7 +47,7 @@ When working with an agent session, you can configure how Copilot approaches the
   - **Plan:** Generate and refine an plan before making changes.
   - **Autopilot:** Allow the agent to work through the task independently.
 - **Tool permissions** determine when approval is required
-  - **Always Ask:** Require approval for each action.
+  - **Ask every time:** Require approval for each action.
   - **Assisted:** Require approval for certain actions.
   - **Approve all:** Automatically approve all actions.
 - **Model** sets which AI model the session uses.
