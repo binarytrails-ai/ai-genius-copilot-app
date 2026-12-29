@@ -61,7 +61,7 @@ When working with an agent session, you can configure how Copilot approaches the
 ### Start the session
 
 1. In the sidebar, select **+** next to **Sessions**, then choose your `zava-brew` repository.
-2. Below the prompt box, select **New worktree**, using `main` as the base branch. If the app asks you to review the repository's configuration, accept it. It installs the dependencies of the repository in each new worktree.
+2. Below the prompt box, set **Environment** to **This computer** and **Workspace** to **New worktree**, using `main` as the base branch. If the app asks you to review the repository's configuration, accept it. It installs the dependencies of the repository in each new worktree.
 
 > [!TIP]
 > A **Git worktree** provides an isolated working directory and branch for each session. This allows multiple agents to work on the same repository without interfering with each other's changes.
@@ -127,7 +127,7 @@ The milk selection feature involves changes across the cart, shared types, API a
 1. In the sidebar, open **Issues**.
 2. Select **Choose your milk**.
 3. Select **New session**. The issue is already attached.
-4. Below the prompt box, select **New worktree**, using `main` as the base branch.
+4. Below the prompt box, set **Environment** to **This computer** and **Workspace** to **New worktree**, using `main` as the base branch.
 5. Set the mode to **Plan**.
 6. Enter the following prompt, replacing any text the app has already filled in:
 
