@@ -109,7 +109,9 @@ Let's use Copilot to explore the codebase and understand how the different parts
 
    If port 5173 is already in use, the kiosk will start on the next available port. Use the `Local:` address displayed in the terminal.
 
-5. Press `Ctrl+C` in the terminal to stop the application.
+   Press `Ctrl+C` in the terminal to stop the application.
+
+5. You can also start the app using the **Run** (play) button at the top right of a session in the Copilot app. Press `Stop` to stop the application.
 
 Prefer to use Aspire? See [Run Zava Brew with Aspire (Optional)](./02-run-with-aspire.md).
 
