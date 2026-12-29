@@ -25,6 +25,8 @@ By the end of this lab, you'll be able to:
 - Open the **Actions** tab in your `zava-brew` fork on GitHub and enable workflows if prompted.
 - If Zava Brew is still running from setup, stop it using `Ctrl+C` in the terminal.
 
+---
+
 ## Explore the Copilot app
 
 Before starting the exercises, take a few minutes to familiarise yourself with the app.
@@ -56,18 +58,21 @@ When working with an agent session, you can configure how Copilot approaches the
   - `@` to reference a file.
   - `/` to access available commands.
 
+---
+
 ## 1.1 — Implement menu search
 
 ### Start the session
 
-1. In the sidebar, select **+** next to **Sessions**, then choose your `zava-brew` repository.
-2. Below the prompt box, set **Environment** to **This computer** and **Workspace** to **New worktree**, using `main` as the base branch. If the app asks you to review the repository's configuration, accept it. It installs the dependencies of the repository in each new worktree.
+1. In the sidebar, select **+** next to **Sessions**, then choose **Add GitHub repository**.
+2. Search for `zava-brew` and select your fork, the one that starts with your GitHub username. The app opens a new session for the repository.
+3. Below the prompt box, set **Environment** to **This computer** and **Workspace** to **New worktree**, using `main` as the base branch. If the app asks you to review the repository's configuration, accept it.
 
 > [!TIP]
 > A **Git worktree** provides an isolated working directory and branch for each session. This allows multiple agents to work on the same repository without interfering with each other's changes.
 
-3. Open the mode menu and select **Interactive**. In the same menu, set **Tool permissions** to **Assisted**.
-4. Enter the following prompt:
+4. Open the mode menu and select **Interactive**. In the same menu, set **Tool permissions** to **Assisted**.
+5. Enter the following prompt:
 
    ```text
    Add a search field above the menu so customers can find a drink by name across all categories.
@@ -115,6 +120,8 @@ Perform the following checks:
 7. Once the checks pass, merge the pull request into your fork.
 
 For the next feature, you'll explore how **Agent Merge** can automate parts of this process.
+
+---
 
 ## 1.2 — Plan and build the milk feature
 
@@ -205,9 +212,9 @@ Use **Pick & Polish** to provide feedback directly on the milk selection interfa
 5. Enable **Agent Merge** and monitor its progress in the session.
 6. Once the pull request is merged, confirm that all required checks passed and the **Choose your milk** issue is closed.
 
+---
 
-
-### Explore the agent harness
+## Explore the agent harness
 
 The **agent harness** is the environment that supports an agent's work through context, instructions, tools, permissions and feedback. The Zava Brew repository includes the following components:
 
