@@ -27,4 +27,4 @@ Undo, removing a single line and clearing the cart automatically after a period 
 
 ## Dependencies
 
-None. It changes the same cart files as the other cart issues, so build one at a time.
+None. It changes the same cart files as other kiosk issues, so build one at a time.

@@ -26,4 +26,4 @@ GST, printed receipts, API changes and prices that change while a customer is or
 
 ## Dependencies
 
-None. The milk, size and dine in issues also change the confirmation, so avoid building them at the same time.
+None. It changes the same cart files as other kiosk issues, so build one at a time.
