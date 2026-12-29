@@ -12,7 +12,7 @@ Maria, the owner of the **Zava Brew** café, wants to replace her paper loyalty 
 By the end of this lab, you'll be able to:
 
 1. Create a structured brief from unstructured customer documents like emails, notes and transcripts.
-2. Give each project a focused goal so you can keep related tasks and results together
+2. Give each project a focused goal so you can keep related tasks and results together.
 3. Track and steer a session, then review, test and merge its work.
 
 ## Before you start
@@ -156,6 +156,7 @@ Select **Run** to open the application in the browser canvas. Test the following
 | Order three drinks with the mobile number | The confirmation shows 3 stamps and a number ending in 678, never the full number |
 | Start a new order for one drink with the same number | The confirmation shows 4 stamps |
 | Order a drink without a number | The order is placed and no stamps are shown |
+| Enter `12345` as the mobile number and try to place the order | The order is not placed and an error explains that the number must be a valid `04` mobile number |
 
 ### Create and merge the pull request
 
