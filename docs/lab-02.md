@@ -92,6 +92,8 @@ Your Library now contains Maria's documents:
    | Agreed rules | Reward | Collect eight stamps, then the next drink is free |
    | Agreed rules | Stamps | One stamp per drink, regardless of size or type |
    | Agreed rules | Joining | Enter an `04` mobile number, or skip it. No app or password |
+   | Agreed rules | Invalid number | Tell the customer so they can fix it |
+   | Agreed rules | Stamp count | Show it on the thank you page after they order |
    | Agreed rules | Privacy | Show only the last three digits of the number |
    | Conflicts | Reward | Maria's email says every 10th coffee is free. The transcript settles on eight stamps |
    | Open questions | Using the reward | Is it applied automatically, or does the customer choose when? |
@@ -113,16 +115,8 @@ The project already holds the brief and Maria's documents, so your prompt only n
 Customers should be able to collect loyalty stamps when they order.
 Build this using loyalty-brief.md in the Library.
 
-- Customers can enter an optional mobile number in the cart.
-- The confirmation page shows their new stamp total and only the last
-  three digits of the number.
-- An order without a number works as it does today.
-- If the number isn't a valid 04 mobile, explain the problem, keep the
-  cart and don't save the order.
-
-Leave out the free drink, the barista screen, and looking up stamps
-before ordering.
-
+Build only the stamps for now. Leave out the free drink, the barista
+screen, and looking up stamps before ordering.
 ```
 
 ### Follow and steer the session
@@ -166,16 +160,13 @@ Select **Run** to open the application in the browser canvas. Test the following
 | Start a new order for one drink with the same number | The confirmation shows 4 stamps |
 | Order a drink without a number | The order is placed and no stamps are shown |
 
-### Create and merge the pull request with Agent Merge
+### Create and merge the pull request
 
 1. Select **Create PR**, unless Copilot has already created the pull request. Confirm that the base repository is **your fork**.
 2. Review the pull request and confirm that the changes are ready for merging.
-3. Open **Agent Merge**, choose the actions it can perform, including merging the pull request, then enable it.
-
-   If **Agent Merge** isn't available in your plan, merge the pull request yourself once the checks pass.
+3. Open **Agent Merge**, choose the actions it can perform, including merging the pull request, then enable it. If **Agent Merge** isn't available in your plan, merge the pull request yourself once the checks pass.
 4. Monitor its progress in the session until the pull request is merged, and confirm that all required checks passed.
 
-Open the project again. The documents, brief, conversation and finished session are all still there, ready for the next part of the loyalty program.
 
 
 ## Go further
