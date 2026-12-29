@@ -1,32 +1,39 @@
 # Lab 3 — Automate Your Development Workflow
 
-In this lab, you'll create an automation to prioritise issues in your Zava Brew backlog. You'll then use a canvas to review the priorities, start work on an issue, and follow its progress through to a merged pull request.
+In this lab, you'll use **Automations** and **Canvas** in the GitHub Copilot app to manage the **Zava Brew** backlog.
+
+The backlog has more issues than you can work on at once. You'll create an automation that prioritises them, then use a canvas to start work on one and follow it through to a merged pull request.
 
 ## Learning objectives
 
 By the end of this lab, you'll be able to:
 
-1. Create an automation that runs on a schedule or on demand.
-2. Use a decision model to classify GitHub issues by priority.
-3. Use a canvas to visualise work and manage agent sessions.
+1. Classify GitHub issues by priority using a decision model.
+2. Create an automation that runs on a schedule or on demand.
+3. Use a canvas to review the backlog, start agent sessions and follow their progress.
 
 ## Before you start
 
 - Complete the [Setup Instructions](./01-setup.md).
 - Open the **Actions** tab in your `zava-brew` fork on GitHub and enable workflows if prompted.
 - If Zava Brew is still running, stop it using `Ctrl+C` in the terminal.
-- Install the [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli) and verify the installation with `copilot --version`. The automation uses it to classify issues.
+- Install the [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli) and verify the installation with `copilot --version`. The automation uses it to classify issues. If you already have it, run `copilot update`, as older versions don't support decision models.
 - Run `copilot` in a terminal. If prompted to sign in, enter `/login` and follow the instructions.
+
+> [!NOTE]
+> Decision models are in public preview, so the options and output may differ slightly from these instructions.
 
 ---
 
-## Automations
+## Explore automations and canvases
+
+### Automations
 
 An **automation** is a saved task that Copilot can run on a schedule or on demand. You can use automations for repetitive work, such as prioritising issues or generating regular reports.
 
-## Canvas
+### Canvases
 
-A **canvas** is an interactive panel that you and Copilot can both use to manage and visualize work together. You can create a custom canvas to suit your own requirements, such as a kanban board that matches how your team works.
+A **canvas** is an interactive panel that you and Copilot can both use to manage and visualise work together. Canvases open in the right-hand panel. You can create a custom canvas to suit your own requirements, such as a kanban board that matches how your team works.
 
 Custom canvases are stored as extensions:
 
@@ -37,11 +44,11 @@ Custom canvases are stored as extensions:
 
 ---
 
-## 3.1 — Classify Issues by Priority using a Decision Model
+## 3.1 — Classify an issue with a decision model
 
-A **decision model** answers a fixed question about some text. Instead of writing a reply, it picks one of your options and gives each one a probability.
+A **decision model** answers a fixed question about some text. Instead of writing a reply, it picks one of your options and gives each one a probability. Before you automate anything, you'll try it on a single issue.
 
-1. In a terminal, run the following command. It includes a description of an issue for the model to judge:
+1. Open a terminal in your `zava-brew` session by pressing ``Ctrl+` ``, then run the following command. It includes a description of an issue for the model to judge:
 
    ```bash
    copilot -p "Choose a priority for this coffee kiosk issue, judged by its effect on customers.
@@ -57,26 +64,26 @@ A **decision model** answers a fixed question about some text. Instead of writin
    unclear: not enough information to judge." --decision choice --choice p0 --choice p1 --choice p2 --choice p3 --choice unclear --output-format json
    ```
 
-2. Review the JSON response, which includes:
+2. Review the JSON response. The result is under `answer`:
 
-   | Value | Meaning |
+   | Field | Meaning |
    |---|---|
-   | `value` | The option it chose, most likely `p3` for this issue |
-   | `probabilities` | How likely the model thinks each option is, from 0 to 1 |
+   | `answer.value` | The option it chose, most likely `p3` for this issue |
+   | `answer.probabilities` | How likely the model thinks each option is, from 0 to 1 |
 
-## 3.2 — Automate the classification of issue priorities
+## 3.2 — Automate issue prioritisation
 
-Now that you've tested the decision model, let's use it in an automation to prioritise issues in your Zava Brew backlog.
+Now that you've tested the decision model, you'll use it in an automation to prioritise the issues in your Zava Brew backlog.
 
 The automation will find open issues without priority labels, classify them using the decision model, and apply labels when the probability meets the defined threshold.
 
 ### Create the automation
 
-1. In the sidebar, open **Automations** and select **New automation**.
-2. Select **Create manually** in the window that appears.
+1. In the sidebar, open **Automations** and select **Create automation**.
+2. Select **Create manually**.
 3. Name it `Classify Issues by Priority`.
 4. Leave **Run in the cloud** off.
-5. Set the schedule to weekdays at 9:00 AM.
+5. Set the **Trigger** to run daily at 9:00 AM.
 6. Enter the following prompt:
 
    ```text
@@ -105,9 +112,10 @@ The automation will find open issues without priority labels, classify them usin
 ### Check the results
 
 1. Open the run. If it asks for permission to run a command, check that the command uses **your fork**, then approve it.
-2. Review the priority labels on the issues and update them if required.
+2. When the run finishes, review the **Labelled** and **Needs a person** lists.
+3. Open the **Issues** tab in your fork and check the priority labels. Change any you disagree with, and add labels to the issues that need a person.
 
-### Local v Cloud automations
+### Local vs Cloud automation
 
 You've configured the automation to run **locally**. Here's how the two options compare:
 
@@ -121,36 +129,36 @@ You've configured the automation to run **locally**. Here's how the two options 
 
 ## 3.3 — Act on the priorities from a canvas
 
-Now that your issues have been prioritised, let's use the **Daily Command** canvas to review the backlog, start work on an issue, and track its progress.
-
-The canvas is available in `.github/extensions/daily-command/`.
+Now that your issues have priorities, you'll use the **Daily command** canvas to review the backlog, start work on an issue and track its progress. The canvas is already part of the repository, in `.github/extensions/daily-command/`.
 
 ### Open the canvas
 
-1. Start a new session in your `zava-brew` fork.
-2. Send the following prompt:
+1. In the sidebar, select **+** next to **Sessions** and start a new session in your `zava-brew` fork. If the app asks you to review the repository's configuration, accept it.
+2. Set the mode to **Interactive**, then send the following prompt:
 
    ```text
-   Open the Daily Command canvas. Don't modify any code or issues.
+   Open the Daily command canvas. Don't modify any code or issues.
    ```
 
-3. Check that the canvas displays issues from your fork.
+3. Check that the canvas lists the issues from your fork, with their priorities.
+4. Try the **Priority** and **Labels** filters to narrow the list.
 
 Keep this session open. The canvas uses it to start and monitor other agent sessions.
 
-### Start an issue
+### Start work on an issue
 
-For this lab, you'll build a smaller issue.
+For this lab, you'll build a small feature.
 
-1. Find **Show the number of items in the cart** or any other issue and select **New session**. Copilot opens a session for the issue.
-2. You can use `/issue-fix` slash command to start fixing the issue.
+1. In the canvas, find **Show the number of items in the cart** or any other issue and select **New session**. Copilot opens a session for the issue.
+2. You can use the `/issue-fix` slash command to start fixing the issue.
 3. Return to the canvas session. The issue now shows the session's status.
-   
+
 ### Review the changes
 
-1. When the session is ready for review, select **Open session** and review the files changed and the proposed solution.
-2. Ask for any changes needed.
-   
+1. In the canvas, select **Open session** for the issue.
+2. Once Copilot completes the implementation, open **Changes** to review the code.
+3. If something isn't right, provide feedback in the session and ask Copilot to address it.
+
 ### Test the application
 
 1. Select **Run** to open the application in the browser canvas. Test the issue you worked on to ensure it behaves as expected.
