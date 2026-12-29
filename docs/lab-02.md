@@ -35,6 +35,8 @@ The right-hand panel has the following tabs:
 | **Library** | Keep the documents you add (**User**) and the files Copilot creates (**Agent**) |
 | **Automations** | View and manage recurring tasks, including pausing, rescheduling or deleting them |
 
+---
+
 ## 2.1: Turn the documents into a brief
 
 Maria's documents are informal, and they disagree in places. Before you build anything, you'll have Copilot turn them into one structured brief.
@@ -56,6 +58,7 @@ Your Library now contains Maria's documents:
 | `meeting-notes.md` | Notes from a discussion with Maria and other stakeholders |
 | `TODO.txt` | Outstanding tasks and unanswered questions |
 | `loyalty-meeting-transcript.md` | Follow-up discussion about the loyalty program |
+| `cafe-feedback.md` | Problems noticed during the kiosk trial |
 
 ### Create the Loyalty Program Brief
 
@@ -102,9 +105,6 @@ Your Library now contains Maria's documents:
 
 4. If something is missing, or Copilot has settled an undecided point itself, ask it to correct the brief.
 
-> [!TIP]
-> If the brief isn't in the Library, ask Copilot where it saved the file. You can add it yourself with **Add**.
-
 ## 2.2: Build the loyalty program using the project context
 
 The whole program is too big to build in one go, and part of it is still undecided. In the meeting, the stakeholders suggest a way forward: "I'd get the stamps going first and do the free coffee after that." Maria agrees, so you'll build only the stamps.
@@ -129,8 +129,6 @@ Open the **Overview** tab to follow the work. The session moves between these gr
 | **Needs input** | The agent is waiting for a decision, a review or a permission |
 | **Open** | The work has an open pull request |
 | **Done** | The work is finished |
-
-Check **Needs input** regularly, because a session can't continue until you respond.
 
 You don't have to wait until the session finishes to give feedback. In the transcript, Maria says that people who don't want to give their number can skip it: "Don't make it a big thing."
 
@@ -167,10 +165,14 @@ Select **Run** to open the application in the browser canvas. Test the following
 3. Open **Agent Merge**, choose the actions it can perform, including merging the pull request, then enable it. If **Agent Merge** isn't available in your plan, merge the pull request yourself once the checks pass.
 4. Monitor its progress in the session until the pull request is merged, and confirm that all required checks passed.
 
-
-
 ## Go further
 
+
+- **Investigate customer feedback:** Ask Copilot to group the feedback in `cafe-feedback.md` into themes, check each item against the code and suggest what to fix first.
+- **Turn notes into actions:** Ask Copilot to turn `meeting-notes.md` into a decision log and a list of actions.
+
+> [!TIP]
+> Give each project one focused goal, and tell Copilot which Library files to use for each task.
 
 ## Learn more
 
