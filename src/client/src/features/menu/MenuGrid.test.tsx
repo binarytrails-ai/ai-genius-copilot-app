@@ -75,6 +75,39 @@ describe('MenuGrid', () => {
     expect(onAdd).toHaveBeenCalledWith(menu.coffee![0]);
   });
 
+  it('searches every category by name and restores the chosen tab when cleared', async () => {
+    const user = userEvent.setup();
+    const fetchMock = mockFetch(json(menu));
+    render(<MenuGrid />);
+    await screen.findByText('Flat white');
+    await user.click(screen.getByRole('tab', { name: 'Tea & more' }));
+
+    const search = screen.getByRole('searchbox');
+    const addNames = () =>
+      screen.queryAllByRole('button', { name: /^Add / }).map((button) => button.getAttribute('aria-label'));
+
+    await user.type(search, 'FLAT');
+    expect(addNames()).toEqual(['Add Flat white']);
+    expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent(/\b1\b/);
+
+    await user.click(screen.getByRole('button', { name: 'Clear search' }));
+    expect(search).toHaveValue('');
+    expect(search).toHaveFocus();
+    expect(screen.getByRole('tab', { name: 'Tea & more' })).toHaveAttribute('aria-selected', 'true');
+    expect(addNames()).toEqual(['Add Chai']);
+
+    await user.type(search, 'zzz');
+    expect(addNames()).toEqual([]);
+    expect(screen.getByRole('heading', { level: 2 })).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent(/\b0\b/);
+
+    await user.keyboard('{Escape}');
+    expect(search).toHaveValue('');
+    expect(screen.getByRole('tab', { name: 'Tea & more' })).toHaveAttribute('aria-selected', 'true');
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
   it('confirms an Add briefly without changing the button name', async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     try {
