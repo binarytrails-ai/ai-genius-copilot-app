@@ -81,6 +81,9 @@ The automation will find open issues without priority labels, classify them usin
 
 1. In the sidebar, open **Automations** and select **Create automation**.
 2. Select **Create manually**.
+
+   ![The New automation window, with Create manually at the bottom left](../docs/assets/lab-03/03-new-automation.png)
+
 3. Name it `Classify Issues by Priority`.
 4. Leave **Run in the cloud** off.
 5. Set the **Trigger** to run daily at 9:00 AM.
@@ -109,7 +112,7 @@ The automation will find open issues without priority labels, classify them usin
 7. Select your `ai-genius-copilot-app` fork as the repository.
 8. Open the dropdown next to **Create** and select **Create and run**.
 
-   ![The completed automation form with Create and run in the dropdown](../docs/assets/lab-03/01-create-automation.png)
+   ![The completed automation form, with the dropdown arrow next to Create at the bottom right](../docs/assets/lab-03/01-create-automation.png)
 
 ### Check the results
 

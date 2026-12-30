@@ -40,7 +40,7 @@ Before starting the exercises, take a few minutes to familiarise yourself with t
 | **Automations** | Configure agent tasks that run on a schedule or on demand |
 | **Customize** | Manage skills, MCP servers and other extensions |
 
-![The GitHub Copilot app, with the sidebar listing each area](../docs/assets/lab-01/01-app-overview.png)
+![The GitHub Copilot app, with the sidebar on the left and the prompt box in the main window](../docs/assets/lab-01/01-app-overview.png)
 
 ### Session controls
 
@@ -48,9 +48,9 @@ When working with an agent session, you can configure how Copilot approaches the
 
 - **Mode** determines how the agent works:
   - **Interactive:** Collaborate with the agent throughout implementation.
-  - **Plan:** Generate and refine an plan before making changes.
+  - **Plan:** Generate and refine a plan before making changes.
   - **Autopilot:** Allow the agent to work through the task independently.
-- **Tool permissions** determine when approval is required
+- **Tool permissions** determine when approval is required:
   - **Always Ask:** Require approval for each action.
   - **Assisted:** Automatically approve actions judged to be safe, and ask about the rest.
   - **Approve all:** Automatically approve all actions.
@@ -69,7 +69,9 @@ When working with an agent session, you can configure how Copilot approaches the
 ### Start the session
 
 1. In the sidebar, select **+** next to **Sessions** and start a new session in the `ai-genius-copilot-app` fork you added during setup.
-2. Below the prompt box, set **Environment** to **This computer** and **Workspace** to **New worktree**, using `main` as the base branch. If the app asks you to review the repository's configuration, accept it.
+2. Below the prompt box, select **Computer** as the place to run the session. Then open the **Worktree** menu, turn on **New worktree** and set **Branch** to `main`. If the app asks you to review the repository's configuration, accept it.
+
+   ![The Worktree menu below the prompt box, with New worktree turned on and Branch set to main](../docs/assets/lab-01/06-worktree.png)
 
 > [!TIP]
 > A **Git worktree** provides an isolated working directory and branch for each session. This allows multiple agents to work on the same repository without interfering with each other's changes.
@@ -137,7 +139,7 @@ The milk selection feature involves changes across the cart, shared types, API a
 1. In the sidebar, open **Issues**.
 2. Select **Choose your milk**.
 3. Select **New session** from the top menu. You can also right-click the issue and choose **New session**.  The issue will be attached to the new session. 
-4. Below the prompt box, set **Environment** to **This computer** and **Workspace** to **New worktree**, using `main` as the base branch.
+4. Below the prompt box, select **Computer** as the place to run the session. Then open the **Worktree** menu, turn on **New worktree** and set **Branch** to `main`.
 5. Set the mode to **Plan**.
 6. Enter the following prompt, replacing any text the app has already filled in:
 
@@ -169,6 +171,8 @@ Add a small milk carton icon beside the milk choice in the cart.
 
 Once you're satisfied with the plan, approve it and proceed with implementation.
 
+![The Review plan options, with Approve and implement this plan selected](../docs/assets/lab-01/05-review-plan.png)
+
 ### Review the changes
 
 Once Copilot completes the implementation, open **Changes** to review the code.
@@ -193,13 +197,15 @@ Use **Pick & Polish** to provide feedback directly on the milk selection interfa
 
 1. In the browser canvas, select **Pick & Polish**, then select the milk choice on a cart line.
 
-   ![The browser canvas with Pick & Polish on and the milk choice on a cart line selected](../docs/assets/lab-01/03-pick-and-polish.png)
+   ![The kiosk in the browser canvas, with Pick & Polish at the top right and a milk choice on the Flat White cart line](../docs/assets/lab-01/03-pick-and-polish.png)
 
 2. Enter:
 
    ```text
    Make the selected milk easier to see at a glance, and make each option easy to tap on a touch screen.
    ```
+
+   ![The prompt box, with the selected milk choice attached above the prompt text](../docs/assets/lab-01/07-pick-and-polish-prompt.png)
 
 3. Check the result in the browser.
 4. Open **Changes** to examine the updated code. If the milk choice already does this well, ask for another refinement based on your review.
@@ -216,7 +222,7 @@ Use **Pick & Polish** to provide feedback directly on the milk selection interfa
 
    If **Agent Merge** isn't available in your plan, skip steps 4 and 5 and merge the pull request yourself once the checks pass.
 
-   ![The Agent Merge options for a pull request](../docs/assets/lab-01/04-agent-merge.png)
+   ![The menu next to Create PR, with Agent merge as the first option](../docs/assets/lab-01/04-agent-merge.png)
 
 5. Enable **Agent Merge** and monitor its progress in the session.
 6. Once the pull request is merged, confirm that all required checks passed and the **Choose your milk** issue is closed.

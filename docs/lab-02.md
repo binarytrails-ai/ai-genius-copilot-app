@@ -46,11 +46,18 @@ Maria's documents are informal, and they disagree in places. Before you build an
 1. Download the [zava-cafe-documents](https://github.com/binarytrails-ai/ai-genius-artifacts/archive/refs/heads/main.zip) as a ZIP file. You can also [browse them on GitHub](https://github.com/binarytrails-ai/ai-genius-artifacts/tree/main/zava-cafe-documents).
 2. Extract the ZIP. The documents are in the `zava-cafe-documents` folder inside it.
 3. In the Copilot app sidebar, select **+** next to **Projects**.
-4. Open the **Library** tab in the right-hand panel.
-5. Select **Add** → **Add folder…** and choose the `zava-cafe-documents` folder.
-6. Under **Which repositories should this Project use?**, add your `ai-genius-copilot-app` fork.
+4. Select **Work with repositories**. Select your `ai-genius-copilot-app` fork, then select **Continue**.
 
-Your Library now contains Maria's documents:
+   ![The new project screen, with Work with repositories chosen and the ai-genius-copilot-app fork selected](../docs/assets/lab-02/03-add-project.png)
+
+5. When the project opens, select the **Library** tab in the right-hand panel.
+6. Select **+** → **Add folder** and choose the `zava-cafe-documents` folder.
+
+   ![The + menu in the Library, with Add folder highlighted](../docs/assets/lab-02/04-add-folder.png)
+
+   Your Library now contains Maria's documents:
+
+   ![The zava-cafe-documents folder open in the project, listing Maria's four documents](../docs/assets/lab-02/05-library-documents.png)
 
 | Document | Contents |
 |---|---|
@@ -87,8 +94,6 @@ Your Library now contains Maria's documents:
    ```
 
 2. Open the **Library** tab. `loyalty-brief.md` should appear as an **Agent** file, alongside Maria's documents, which are **User** files.
-
-   ![The project Library, with loyalty-brief.md as an Agent file and Maria's documents as User files](../docs/assets/lab-02/01-project-library.png)
 
 3. Open the brief and compare it with the documents. The wording will vary, but it should reflect the following:
 
@@ -132,6 +137,8 @@ Open the **Overview** tab to follow the work. The session moves between these gr
 | **Open** | The work has an open pull request |
 | **Done** | The work is finished |
 
+![The project Overview, with the loyalty stamps session under Needs input](../docs/assets/lab-02/06-overview-session.png)
+
 You don't have to wait until the session finishes to give feedback. In the transcript, Maria says that people who don't want to give their number can skip it: "Don't make it a big thing."
 
 While the session is working, select it in **Overview** and use **Steer this session** to send:
@@ -141,7 +148,7 @@ Make it obvious that the mobile number is optional. A customer who
 ignores it should be able to place an order without any extra steps.
 ```
 
-![The project Overview with a working session selected and Steer this session](../docs/assets/lab-02/02-steer-session.png)
+![The prompt box of a working session, showing Steer this session](../docs/assets/lab-02/02-steer-session.png)
 
 ### Review the changes
 
