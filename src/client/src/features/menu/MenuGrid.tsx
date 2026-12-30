@@ -1,5 +1,5 @@
 import { memo, useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
-import { MENU_CATEGORIES, searchMenu, type MenuCategory, type MenuItem, type MenuResponse } from '@zava-brew/shared';
+import { MENU_CATEGORIES, type MenuCategory, type MenuItem, type MenuResponse } from '@zava-brew/shared';
 import { fetchMenu } from '../../api/menu';
 import { CupMark } from '../../components/brand/CupMark';
 import { CheckIcon, ColdGlyph, CoffeeGlyph, PlusIcon, TeaGlyph } from '../../components/icons';
@@ -7,7 +7,6 @@ import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { Price } from '../../components/ui/Price';
 import { CoffeeIllustration, illustrationFor } from '../../illustrations';
-import { MenuSearch } from './MenuSearch';
 import './MenuGrid.css';
 
 const CATEGORY_NAMES: Record<MenuCategory, string> = {
@@ -66,40 +65,10 @@ function AddButton({ item, onAdd }: { item: MenuItem; onAdd?: (item: MenuItem) =
   );
 }
 
-function MenuItems({ items, onAdd }: { items: MenuItem[]; onAdd?: (item: MenuItem) => void }) {
-  return (
-    <ul className="menu-grid__items">
-      {items.map((item, index) => {
-        const Illustration = illustrationFor(item);
-        return (
-          <Card
-            as="li"
-            interactive
-            key={item.id}
-            className={`menu-card menu-card--${item.category}`}
-            style={{ '--i': index } as CSSProperties}
-          >
-            <div className="menu-card__art">
-              <Illustration />
-            </div>
-            <h3 className="menu-card__name">{item.name}</h3>
-            {item.description && <p className="menu-card__desc">{item.description}</p>}
-            <footer className="menu-card__footer">
-              <Price cents={item.priceCents} className="menu-card__price" />
-              <AddButton item={item} onAdd={onAdd} />
-            </footer>
-          </Card>
-        );
-      })}
-    </ul>
-  );
-}
-
 /** Memoised so cart changes in the page don't re-render every card; keep `onAdd` stable. */
 export const MenuGrid = memo(function MenuGrid({ onAdd }: MenuGridProps) {
   const [state, setState] = useState<State>({ status: 'loading' });
   const [active, setActive] = useState<MenuCategory | null>(null);
-  const [query, setQuery] = useState('');
   const tabRefs = useRef<Partial<Record<MenuCategory, HTMLButtonElement | null>>>({});
 
   const request = useRef<AbortController | null>(null);
@@ -170,9 +139,7 @@ export const MenuGrid = memo(function MenuGrid({ onAdd }: MenuGridProps) {
   }
 
   const current = active && categories.includes(active) ? active : categories[0]!;
-  // Searching leaves `active` alone, so clearing the field returns to the same category.
-  const searching = query.trim() !== '';
-  const results = searching ? searchMenu(state.menu, query) : [];
+  const items = state.menu[current] ?? [];
 
   const onKeyDown = (event: KeyboardEvent) => {
     const index = categories.indexOf(current);
@@ -199,58 +166,59 @@ export const MenuGrid = memo(function MenuGrid({ onAdd }: MenuGridProps) {
     tabRefs.current[target]?.focus();
   };
 
-  const tabs = (
-    <div role="tablist" aria-label="Menu categories" className="menu-grid__tabs" onKeyDown={onKeyDown}>
-      {categories.map((category) => {
-        const Glyph = CATEGORY_GLYPHS[category];
-        return (
-          <button
-            key={category}
-            ref={(el) => {
-              tabRefs.current[category] = el;
-            }}
-            role="tab"
-            type="button"
-            id={`tab-${category}`}
-            aria-selected={category === current}
-            aria-controls="menu-panel"
-            tabIndex={category === current ? 0 : -1}
-            className="menu-grid__tab"
-            onClick={() => setActive(category)}
-          >
-            <Glyph className="menu-grid__tab-glyph" />
-            {CATEGORY_NAMES[category]}
-          </button>
-        );
-      })}
-    </div>
-  );
-
   return (
     <div className="menu-grid">
-      <MenuSearch value={query} onChange={setQuery} />
-      {/* Always mounted, so screen readers hear the count change as the customer types. */}
-      <p className="visually-hidden" role="status">
-        {searching && (results.length === 1 ? '1 drink found' : `${results.length} drinks found`)}
-      </p>
+      <div role="tablist" aria-label="Menu categories" className="menu-grid__tabs" onKeyDown={onKeyDown}>
+        {categories.map((category) => {
+          const Glyph = CATEGORY_GLYPHS[category];
+          return (
+            <button
+              key={category}
+              ref={(el) => {
+                tabRefs.current[category] = el;
+              }}
+              role="tab"
+              type="button"
+              id={`tab-${category}`}
+              aria-selected={category === current}
+              aria-controls="menu-panel"
+              tabIndex={category === current ? 0 : -1}
+              className="menu-grid__tab"
+              onClick={() => setActive(category)}
+            >
+              <Glyph className="menu-grid__tab-glyph" />
+              {CATEGORY_NAMES[category]}
+            </button>
+          );
+        })}
+      </div>
 
-      {!searching ? (
-        <>
-          {tabs}
-          <div role="tabpanel" id="menu-panel" aria-labelledby={`tab-${current}`} tabIndex={0}>
-            <MenuItems key={current} items={state.menu[current] ?? []} onAdd={onAdd} />
-          </div>
-        </>
-      ) : results.length > 0 ? (
-        <MenuItems key="search" items={results} onAdd={onAdd} />
-      ) : (
-        <div className="menu-grid__message">
-          <CoffeeIllustration className="menu-grid__message-art" />
-          <h2>No drinks by that name</h2>
-          <p>Try another spelling, or clear the search to browse the menu.</p>
-        </div>
-      )}
+      <div role="tabpanel" id="menu-panel" aria-labelledby={`tab-${current}`} tabIndex={0}>
+        <ul className="menu-grid__items" key={current}>
+          {items.map((item, index) => {
+            const Illustration = illustrationFor(item);
+            return (
+              <Card
+                as="li"
+                interactive
+                key={item.id}
+                className={`menu-card menu-card--${item.category}`}
+                style={{ '--i': index } as CSSProperties}
+              >
+                <div className="menu-card__art">
+                  <Illustration />
+                </div>
+                <h3 className="menu-card__name">{item.name}</h3>
+                {item.description && <p className="menu-card__desc">{item.description}</p>}
+                <footer className="menu-card__footer">
+                  <Price cents={item.priceCents} className="menu-card__price" />
+                  <AddButton item={item} onAdd={onAdd} />
+                </footer>
+              </Card>
+            );
+          })}
+        </ul>
+      </div>
     </div>
   );
 });
-
