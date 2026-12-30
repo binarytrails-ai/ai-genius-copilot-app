@@ -40,6 +40,8 @@ Before starting the exercises, take a few minutes to familiarise yourself with t
 | **Automations** | Configure agent tasks that run on a schedule or on demand |
 | **Customize** | Manage skills, MCP servers and other extensions |
 
+![The GitHub Copilot app, with the sidebar listing each area](../docs/assets/lab-01/01-app-overview.png)
+
 ### Session controls
 
 When working with an agent session, you can configure how Copilot approaches the task.
@@ -50,7 +52,7 @@ When working with an agent session, you can configure how Copilot approaches the
   - **Autopilot:** Allow the agent to work through the task independently.
 - **Tool permissions** determine when approval is required
   - **Always Ask:** Require approval for each action.
-  - **Assisted:** Require approval for certain actions.
+  - **Assisted:** Automatically approve actions judged to be safe, and ask about the rest.
   - **Approve all:** Automatically approve all actions.
 - **Model** sets which AI model the session uses.
 - **Prompt box** shortcuts add context or run commands:
@@ -58,21 +60,22 @@ When working with an agent session, you can configure how Copilot approaches the
   - `@` to reference a file.
   - `/` to access available commands.
 
+![The prompt box with the mode menu open, showing the modes and tool permissions](../docs/assets/lab-01/02-session-controls.png)
+
 ---
 
 ## 1.1 — Implement menu search
 
 ### Start the session
 
-1. In the sidebar, select **+** next to **Sessions**, then choose **Add from GitHub**.
-2. Search for `ai-genius-copilot-app` and select your fork, the one that starts with your GitHub username. The app opens a new session for the repository.
-3. Below the prompt box, set **Environment** to **This computer** and **Workspace** to **New worktree**, using `main` as the base branch. If the app asks you to review the repository's configuration, accept it.
+1. In the sidebar, select **+** next to **Sessions** and start a new session in the `ai-genius-copilot-app` fork you added during setup.
+2. Below the prompt box, set **Environment** to **This computer** and **Workspace** to **New worktree**, using `main` as the base branch. If the app asks you to review the repository's configuration, accept it.
 
 > [!TIP]
 > A **Git worktree** provides an isolated working directory and branch for each session. This allows multiple agents to work on the same repository without interfering with each other's changes.
 
-4. Open the mode menu and select **Interactive**. In the same menu, set **Tool permissions** to **Assisted**.
-5. Enter the following prompt:
+3. Open the mode menu and select **Interactive**. In the same menu, set **Tool permissions** to **Assisted**. Assisted automatically approves actions it judges to be safe and asks you about the rest, so you stay in control without approving every step.
+4. Enter the following prompt:
 
    ```text
    Add a search field above the menu so customers can find a drink by name across all categories.
@@ -189,6 +192,9 @@ Select **Run** to open the application in the browser canvas, then test the foll
 Use **Pick & Polish** to provide feedback directly on the milk selection interface.
 
 1. In the browser canvas, select **Pick & Polish**, then select the milk choice on a cart line.
+
+   ![The browser canvas with Pick & Polish on and the milk choice on a cart line selected](../docs/assets/lab-01/03-pick-and-polish.png)
+
 2. Enter:
 
    ```text
@@ -209,6 +215,9 @@ Use **Pick & Polish** to provide feedback directly on the milk selection interfa
 4. Open **Agent Merge** and configure the actions it can perform, including fixing failed checks, addressing review comments, resolving conflicts and merging the pull request. 
 
    If **Agent Merge** isn't available in your plan, skip steps 4 and 5 and merge the pull request yourself once the checks pass.
+
+   ![The Agent Merge options for a pull request](../docs/assets/lab-01/04-agent-merge.png)
+
 5. Enable **Agent Merge** and monitor its progress in the session.
 6. Once the pull request is merged, confirm that all required checks passed and the **Choose your milk** issue is closed.
 

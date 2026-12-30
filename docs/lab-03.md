@@ -109,6 +109,8 @@ The automation will find open issues without priority labels, classify them usin
 7. Select your `ai-genius-copilot-app` fork as the repository.
 8. Open the dropdown next to **Create** and select **Create and run**.
 
+   ![The completed automation form with Create and run in the dropdown](../docs/assets/lab-03/01-create-automation.png)
+
 ### Check the results
 
 1. Open the run. If it asks for permission to run a command, check that the command uses **your fork**, then approve it.
@@ -141,6 +143,9 @@ Now that your issues have priorities, you'll use the **Daily command** canvas to
    ```
 
 3. Check that the canvas lists the issues from your fork, with their priorities.
+
+   ![The Daily command canvas listing issues with their priorities, filters and New session buttons](../docs/assets/lab-03/02-daily-command.png)
+
 4. Try the **Priority** and **Labels** filters to narrow the list.
 
 Keep this session open. The canvas uses it to start and monitor other agent sessions.

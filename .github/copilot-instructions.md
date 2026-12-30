@@ -43,7 +43,7 @@ Use Node 24 or later (see `.nvmrc`). If a command doesn't exist yet, the scaffol
 - Tests should break when behaviour changes, not when copy or the menu changes. In Vitest as well as Playwright, find elements by role and accessible name, and assert on structure, labels and numbers rather than headings, messages or other UI copy (match numbers with a regex if needed). In API tests, read item IDs and prices from the seeded database rather than hard-coding seed names, IDs, prices or the category list.
 - If you change the kiosk flow (menu, cart, placing an order, confirmation), also run `npm run test:e2e`.
 - Keep PRs small and focused on one issue. Reference it with `Closes #n`.
-- For UI work, include a screenshot of the result in the PR description.
+- For UI work, optionally include a screenshot of the result in the PR description.
 
 ## End-to-end tests (Playwright)
 

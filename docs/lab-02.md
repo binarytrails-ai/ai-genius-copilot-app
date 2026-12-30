@@ -87,6 +87,9 @@ Your Library now contains Maria's documents:
    ```
 
 2. Open the **Library** tab. `loyalty-brief.md` should appear as an **Agent** file, alongside Maria's documents, which are **User** files.
+
+   ![The project Library, with loyalty-brief.md as an Agent file and Maria's documents as User files](../docs/assets/lab-02/01-project-library.png)
+
 3. Open the brief and compare it with the documents. The wording will vary, but it should reflect the following:
 
    | Section | Topic | What the documents say |
@@ -137,6 +140,8 @@ While the session is working, select it in **Overview** and use **Steer this ses
 Make it obvious that the mobile number is optional. A customer who
 ignores it should be able to place an order without any extra steps.
 ```
+
+![The project Overview with a working session selected and Steer this session](../docs/assets/lab-02/02-steer-session.png)
 
 ### Review the changes
 

@@ -24,4 +24,5 @@ Closes #
 - [ ] Reviewed my own changes
 - [ ] Added or updated tests for behaviour changes
 - [ ] `npm run test:e2e` passes (kiosk flow changes; not run by CI)
+- [ ] For UI work, included a screenshot of the result in the PR description (optional)
 - [ ] Updated related documentation
