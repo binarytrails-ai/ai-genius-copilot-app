@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8">
+<title>Workshop learning path</title>
+<meta name="claude:search" content="A learning path map for a three-lab GitHub Copilot app workshop. One climbing line joins setup and three labs, with branches for what people build and learn in each. Below it are the work loop shared by every lab and a table of required tools and optional MCP servers. Also called a mindmap, roadmap or curriculum map.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--soft:#b9b9c0;--rule:#36373d;--band:#17181b;
+--blue:#00a4ef;--green:#7fba00;--red:#f25022;--yellow:#ffb900}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+section,header{padding:clamp(28px,4vw,56px) max(4vw,16px)}
+section>*,header>*{max-width:1240px;margin-inline:auto}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;margin-block:0 12px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin-block:0 12px}
+h3{font-size:clamp(19px,2.2vw,25px);line-height:1.15;margin:0 0 6px}
+p{margin-block:0}
+.lede{color:var(--soft)}.lede span{display:block;max-width:68ch}
+a{color:inherit;text-underline-offset:3px}a:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+
+/* The map: three columns on one climbing line */
+.map{--rise:44px;--w:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--rise);margin-top:36px;align-items:start}
+.lab{position:relative;padding-top:46px}
+.lab:nth-child(1){--c:var(--blue);margin-top:calc(var(--rise)*2)}
+.lab:nth-child(2){--c:var(--green);margin-top:var(--rise)}
+.lab:nth-child(3){--c:var(--red)}
+.lab::before{content:"";position:absolute;left:0;right:0;top:12px;height:var(--w);background:var(--c)}
+.dot{position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--bg);border:9px solid var(--c);z-index:1}
+.bend{position:absolute;left:calc(100% - 1px);top:calc(18px - var(--rise));width:calc(var(--rise) + 2px);height:var(--rise);overflow:visible}
+.bend line{stroke:var(--c);stroke-width:12;stroke-linecap:round}
+.role{color:var(--soft);margin-bottom:16px}
+.num{display:block;font-weight:600;color:var(--soft);font-size:15px}
+/* Branches */
+.tree{list-style:none;margin:0 0 0 17px;padding:0}
+.tree>li{position:relative;padding:0 0 20px 26px;border-left:3px solid var(--c)}
+.tree>li:last-child{border-color:transparent;padding-bottom:0}
+.tree>li::before{content:"";position:absolute;left:-3px;top:0;width:22px;height:13px;border:solid var(--c);border-width:0 0 3px 3px;border-bottom-left-radius:12px}
+.tree b{display:block}
+.tree ul{margin:4px 0 0;padding:0;list-style:none;font-size:15px;line-height:1.4}
+.tree ul li{padding:5px 0;border-top:1px solid var(--rule)}
+
+/* Shared loop */
+.loop{background:var(--band);color:#fff}
+.loop ol{list-style:none;padding:0;margin-block:24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.loop li{border-top:8px solid var(--yellow);padding:14px 16px 0 0}
+.loop b{display:block;font-size:20px;line-height:1.2;margin-bottom:4px}
+.loop p,.loop span{color:#c9c9cf}.loop p{max-width:1240px}
+
+table{border-collapse:collapse;width:100%;margin-top:20px}
+th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--rule)}
+thead th{border-bottom:3px solid var(--ink)}tbody th{font-weight:600}
+.mcp{margin-top:44px}.note{margin-top:20px;color:var(--soft)}
+code{font:.92em Consolas,monospace;overflow-wrap:anywhere}
+
+@media(max-width:640px){
+.map{grid-template-columns:minmax(0,1fr)}
+.map .lab{margin-top:0;padding:0 0 32px 52px}
+.lab::before{left:12px;right:auto;top:12px;bottom:-12px;width:12px;height:auto}
+.lab:last-child::before{display:none}.bend{display:none}
+.tree{margin-left:0}
+.loop ol{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}
+thead{display:none}tr{display:block;padding:12px 0;border-bottom:1px solid var(--rule)}
+th,td{display:block;border:0;padding:2px 0}td::before{content:attr(data-l) ": ";color:var(--soft)}
+}
+</style></head><body>
+<header>
+<h1>From one prompt to an automated backlog</h1>
+<p class="lede"><span>Each lab hands Copilot more: first a single task, then a goal with its documents, then the routine of deciding what to work on next.</span></p>
+<div class="map">
+<article class="lab"><i class="dot"></i><svg class="bend" viewBox="0 0 44 44" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="44" x2="44" y2="0"/></svg>
+<span class="num">Lab 1, beginner</span><h3>Explore the Copilot app</h3><p class="role">Learn to build and review code with Copilot.</p>
+<ul class="tree">
+<li><b>Build</b><ul><li>Build and improve kiosk features</li><li>Review and merge pull requests</li></ul></li>
+<li><b>Learn</b><ul><li>Agent sessions and worktrees</li><li>Planning and implementing changes</li><li>Interactive and Plan modes</li></ul></li>
+</ul></article>
+<article class="lab"><i class="dot"></i><svg class="bend" viewBox="0 0 44 44" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="44" x2="44" y2="0"/></svg>
+<span class="num">Lab 2, intermediate</span><h3>Work with project context</h3><p class="role">Give Copilot the right project context.</p>
+<ul class="tree">
+<li><b>Build</b><ul><li>Create a project brief from customer documents</li><li>Turn meeting transcripts into GitHub issues</li></ul></li>
+<li><b>Learn</b><ul><li>Projects and the Library</li><li>Analysing customer requirements</li><li>Steering a running session</li></ul></li>
+</ul></article>
+<article class="lab"><i class="dot"></i>
+<span class="num">Lab 3, intermediate</span><h3>Automate your workflow</h3><p class="role">Automate tasks and manage development work.</p>
+<ul class="tree">
+<li><b>Build</b><ul><li>Automate issue prioritisation</li><li>Start development from a canvas</li></ul></li>
+<li><b>Learn</b><ul><li>Decision models</li><li>Local and cloud automations</li><li>Managing work with a canvas</li></ul></li>
+</ul></article>
+</div>
+</header>
+
+<section class="loop"><h2>Every lab ends with the same loop</h2>
+<p>What changes is how the work starts. You stay responsible for checking it.</p>
+<ol><li><b>Describe</b><span>State the goal and its limits</span></li><li><b>Review</b><span>Read the changes and give feedback</span></li><li><b>Test</b><span>Run the kiosk and try it</span></li><li><b>Merge</b><span>Open a pull request and pass CI</span></li></ol>
+</section>
+
+<section><h2>No extra MCP server is required</h2>
+<p class="lede"><span>The labs run on the Copilot app, GitHub and a local copy of the kiosk.</span></p>
+<table><thead><tr><th>Lab</th><th>Required</th><th>Already provided</th></tr></thead><tbody>
+<tr><th>All labs</th><td data-l="Required">Copilot app, Git, GitHub CLI, Node.js 24 or later, VS Code</td><td data-l="Provided">Repository instructions, skills, CI workflow</td></tr>
+<tr><th>Lab 1</th><td data-l="Required">Workshop issues created during setup</td><td data-l="Provided">Browser canvas</td></tr>
+<tr><th>Lab 2</th><td data-l="Required">The <code>zava-cafe-documents</code> folder</td><td data-l="Provided">Project Library, which acts as the knowledge base</td></tr>
+<tr><th>Lab 3</th><td data-l="Required">Copilot CLI, signed in and up to date</td><td data-l="Provided">Daily command canvas</td></tr>
+</tbody></table>
+<h2 class="mcp">Optional MCP servers for a “Go further” step</h2>
+<table><thead><tr><th>Server</th><th>Best fit</th><th>What it adds</th></tr></thead><tbody>
+<tr><th><a href="https://github.com/microsoft/playwright-mcp">Playwright</a></th><td data-l="Best fit">Lab 1</td><td data-l="Adds">The agent can click through the kiosk and check its own work</td></tr>
+<tr><th><a href="https://github.com/MicrosoftDocs/mcp">Microsoft Learn</a></th><td data-l="Best fit">Lab 2</td><td data-l="Adds">Official documentation as live knowledge, to contrast with files in the Library</td></tr>
+<tr><th><a href="https://github.com/github/github-mcp-server">GitHub</a></th><td data-l="Best fit">Lab 3</td><td data-l="Adds">Structured access to issues and pull requests, as an alternative to <code>gh</code> commands</td></tr>
+</tbody></table>
+<p class="note">Try one server at most. Each adds setup, permissions and context for people to manage.</p>
+</section>
+</body></html>

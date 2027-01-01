@@ -22,7 +22,7 @@
                 <img src="assets/ai-genius-logo-dark.png" alt="Microsoft AI Genius" class="hero-logo logo-dark">
                 <img src="assets/ai-genius-logo-light.png" alt="Microsoft AI Genius" class="hero-logo logo-light">
                 <h1>From Natural Language to Real Action with the <span class="accent">GitHub Copilot App</span></h1>
-                <p class="hero-subtitle">Move beyond AI conversations and learn how to put GitHub Copilot agents to work. Through hands-on labs, explore how to plan tasks, guide agent execution, and review results using natural language.</p>
+                <p class="hero-subtitle">Go beyond AI conversations and put GitHub Copilot agents to work. Through hands-on labs, learn to build features, work with project context, and automate development workflows using natural language.</p>
                 <div class="hero-cta">
                     <a href="step.html?step=00-intro" class="btn btn-primary">Get Started</a>
                     <a href="https://github.com/binarytrails-ai/ai-genius-copilot-app" class="btn btn-secondary" target="_blank"><svg class="btn-icon" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>View on GitHub</a>
@@ -36,44 +36,119 @@
         <div class="container">
             <h2 class="section-title">Labs</h2>
             <!-- <p class="section-subtitle">Grow a React todo app from a basic list into something smarter, one plain-language request at a time. Each lab builds on the last.</p> -->
+            <div class="lab-path">
+                <article class="lab-stop">
+                    <span class="lab-dot" aria-hidden="true"></span>
+                    <svg class="lab-bend" viewBox="0 0 44 44" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="44" x2="44" y2="0"/></svg>
+                    <p class="lab-level">Lab 1, beginner</p>
+                    <h3><a href="step.html?step=lab-01">Explore the Copilot app</a></h3>
+                    <p class="lab-desc">Learn to build and review code with Copilot.</p>
+                    <ul class="lab-tree">
+                        <li>
+                            <strong>Build</strong>
+                            <ul>
+                                <li>Build and improve kiosk features</li>
+                                <li>Review and merge pull requests</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Learn</strong>
+                            <ul>
+                                <li>Agent sessions and worktrees</li>
+                                <li>Planning and implementing changes</li>
+                                <li>Interactive and Plan modes</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </article>
+                <article class="lab-stop">
+                    <span class="lab-dot" aria-hidden="true"></span>
+                    <svg class="lab-bend" viewBox="0 0 44 44" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="44" x2="44" y2="0"/></svg>
+                    <p class="lab-level">Lab 2, intermediate</p>
+                    <h3><a href="step.html?step=lab-02">Work with project context</a></h3>
+                    <p class="lab-desc">Give Copilot the right project context.</p>
+                    <ul class="lab-tree">
+                        <li>
+                            <strong>Build</strong>
+                            <ul>
+                                <li>Create a project brief from customer documents</li>
+                                <li>Turn meeting transcripts into GitHub issues</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Learn</strong>
+                            <ul>
+                                <li>Projects and the Library</li>
+                                <li>Analysing customer requirements</li>
+                                <li>Steering a running session</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </article>
+                <article class="lab-stop">
+                    <span class="lab-dot" aria-hidden="true"></span>
+                    <p class="lab-level">Lab 3, intermediate</p>
+                    <h3><a href="step.html?step=lab-03">Automate your workflow</a></h3>
+                    <p class="lab-desc">Automate tasks and manage development work.</p>
+                    <ul class="lab-tree">
+                        <li>
+                            <strong>Build</strong>
+                            <ul>
+                                <li>Automate issue prioritisation</li>
+                                <li>Start development from a canvas</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Learn</strong>
+                            <ul>
+                                <li>Decision models</li>
+                                <li>Local and cloud automations</li>
+                                <li>Managing work with a canvas</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </article>
+            </div>
+            <!-- Previous lab cards. To restore, uncomment this block and change "[hidden: ... :hidden]" back to HTML comments.
             <div class="workshop-grid">
                 <a href="step.html?step=lab-01" class="workshop-card">
                     <span class="card-badge">🧭 Lab 1 · Beginner</span>
                     <div class="card-title">Explore the GitHub Copilot App</div>
                     <p class="card-desc">Take a menu search from prompt to merged pull request. Then plan a bigger feature, refine it in the browser and let Agent Merge land it.</p>
-                    <!-- <div class="card-meta">
+                    [hidden: <div class="card-meta">
                         <div class="card-tags">
                             <span class="card-tag">Plan mode</span>
                             <span class="card-tag">Pull requests</span>
                         </div>
                         <span class="card-arrow" aria-hidden="true">→</span>
-                    </div> -->
+                    </div> :hidden]
                 </a>
                 <a href="step.html?step=lab-02" class="workshop-card accent-green">
                     <span class="card-badge">📚 Lab 2 · Intermediate</span>
                     <div class="card-title">Work with Project Context</div>
                     <p class="card-desc">Turn a café owner's documents into a loyalty feature. Keep the context, sessions and results together in one project, and steer the work as it happens.</p>
-                    <!-- <div class="card-meta">
+                    [hidden: <div class="card-meta">
                         <div class="card-tags">
                             <span class="card-tag">Projects</span>
                             <span class="card-tag">Library</span>
                         </div>
                         <span class="card-arrow" aria-hidden="true">→</span>
-                    </div> -->
+                    </div> :hidden]
                 </a>
                 <a href="step.html?step=lab-03" class="workshop-card accent-yellow">
                     <span class="card-badge">⚙️ Lab 3 · Intermediate</span>
                     <div class="card-title">Automate Your Development Workflow</div>
                     <p class="card-desc">Create an automation that prioritises your backlog with a decision model. Then use a canvas to start the most important work and follow it to a merged pull request.</p>
-                    <!-- <div class="card-meta">
+                    [hidden: <div class="card-meta">
                         <div class="card-tags">
                             <span class="card-tag">Automations</span>
                             <span class="card-tag">Canvas</span>
                         </div>
                         <span class="card-arrow" aria-hidden="true">→</span>
-                    </div> -->
+                    </div> :hidden]
                 </a>
             </div>
+            -->
         </div>
     </section>
 

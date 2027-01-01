@@ -48,9 +48,7 @@ The application also includes a barista board for staff to manage and fulfil ord
 
 ## Labs
 
-The labs are designed to build progressively, starting with the basics of using the GitHub Copilot app and moving towards more advanced development workflows and automation.
-
-Along the way, you'll explore different patterns for working with AI agents, from understanding a project and planning changes to implementing features, reviewing results, and setting up automation.
+The labs build on each other, starting with the basics of the GitHub Copilot app and progressing to working with project context and automating development workflows. You'll explore different ways to work with AI agents through hands-on exercises.
 
 The workflows demonstrated are just one possible approach. How you choose to use these capabilities will depend on your team's practices, your organisation's development processes, and what works best for you.
 
