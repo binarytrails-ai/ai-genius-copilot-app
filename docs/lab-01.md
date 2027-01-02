@@ -245,13 +245,16 @@ In this exercise, you'll assign an issue to a cloud session, guide Copilot as it
 1. In the sidebar, select **+** next to **Sessions** and start a new session in your `ai-genius-copilot-app` fork.
 2. Below the prompt box, select **Cloud** instead of **Computer**, and confirm that the branch is set to `main`. You cannot change where a session runs after it starts.
 3. Set the mode to **Interactive** and **Tool permissions** to **Assisted**, so Copilot asks you when an action needs approval.
-4. Enter the following prompt, but don't send it yet:
+4. In the prompt box, type `Fix this issue:` followed by `#`. The `#` symbol references an issue, so Copilot can read its details without you describing the task again.
+5. Start typing `page not found`, then select **Add a friendly page not found screen** from the list. Your prompt should look similar to this:
 
    ```text
-   Fix this issue:
+   Fix this issue: #8 Add a friendly page not found screen
    ```
 
-5. At the end of the prompt, type `#` and select **Add a friendly page not found screen** to attach the issue. Then send the message.
+   The issue number may be different in your fork.
+
+6. Send the message.
 
 ### Follow the cloud session
 
