@@ -244,7 +244,7 @@ In this exercise, you'll assign an issue to a cloud session, guide Copilot as it
 
 1. In the sidebar, select **+** next to **Sessions** and start a new session in your `ai-genius-copilot-app` fork.
 2. Below the prompt box, select **Cloud** instead of **Computer**, and confirm that the branch is set to `main`. You cannot change where a session runs after it starts.
-3. Set the mode to **Autopilot** so Copilot can work independently.
+3. Set the mode to **Interactive** and **Tool permissions** to **Assisted**, so Copilot asks you when an action needs approval.
 4. Enter the following prompt, but don't send it yet:
 
    ```text
@@ -263,7 +263,7 @@ In this exercise, you'll assign an issue to a cloud session, guide Copilot as it
    ```
 
 3. Close the GitHub Copilot app, wait a minute or two, and reopen it.
-4. Return to the cloud session and check its progress. Notice that Copilot can continue working even while the app is closed.
+4. Return to the cloud session and check its progress. Copilot can continue working while the app is closed, but it waits for you if it needs approval. Respond to any requests.
 5. Wait for the session to finish before you continue.
 
 ### Review the changes
@@ -276,7 +276,8 @@ Once Copilot completes the implementation, open **Changes** to review the code.
 ### Test the application
 
 Select the **Run** button at the top right. The kiosk opens in the browser canvas when it's ready.
-When you enter an invalid address, the "page not found" screen should appear with a link back to the kiosk.
+
+Add `/invalid` to the end of the kiosk's address, for example `http://localhost:5173/invalid`. The "page not found" screen should appear with a link back to the kiosk.
 
 ### Create and merge the pull request
 
