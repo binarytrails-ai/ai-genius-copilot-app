@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "hooks": {
+    "agentStop": [
+      {
+        "type": "command",
+        "command": "node .github/hooks/quality-check.mjs",
+        "cwd": ".",
+        "timeoutSec": 120
+      }
+    ]
+  }
+}
