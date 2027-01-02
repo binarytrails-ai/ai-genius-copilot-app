@@ -8,6 +8,7 @@ You'll implement and review the following feature requests while exploring how C
 |---|---|
 | **Menu search** | Find a drink by name across all menu categories, without knowing which tab it's on |
 | [Choose your milk](https://github.com/binarytrails-ai/ai-genius-copilot-app/blob/main/.github/workshop-issues/01-choose-your-milk.md) | Pick a milk for each coffee in the cart, and save the choice with the order |
+| [Page not found screen](https://github.com/binarytrails-ai/ai-genius-copilot-app/blob/main/.github/workshop-issues/08-page-not-found.md) | Show a friendly screen for addresses the app doesn't recognise, built in a cloud session |
 
 ## Learning objectives
 
@@ -18,6 +19,7 @@ By the end of this lab, you'll be able to:
 3. Use Plan mode to review and refine an implementation approach.
 4. Review, test and refine agent-generated changes.
 5. Create and merge pull requests using Agent Merge.
+6. Choose between running a session on your computer and in the cloud.
 
 ## Before you start
 
@@ -229,6 +231,54 @@ Use **Pick & Polish** to provide feedback directly on the milk selection interfa
 
 ---
 
+## 1.3 — Run a session in the cloud
+
+So far, you've run both sessions on your computer. GitHub Copilot can also run sessions in the cloud, using an isolated Linux environment hosted by GitHub. You can still monitor and steer these sessions from the Copilot app, but they don't use your computer's resources and can continue working even when the app is closed.
+
+In this exercise, you'll assign an issue to a cloud session, guide Copilot as it works, and check its progress after reconnecting.
+
+> [!IMPORTANT]
+> Cloud sessions depend on your GitHub Copilot plan and your organisation's policies, and may incur additional charges. If the **Cloud** option isn't available, skip to the next section.
+
+### Start a cloud session
+
+1. In the sidebar, open **Issues** and select **Add a friendly page not found screen**.
+2. Select **New session** from the top menu. The issue will automatically be attached to the new session.
+3. Below the prompt box, select **Cloud** instead of **Computer**, and confirm that the branch is set to `main`. You cannot change where a session runs after it starts.
+4. Set the mode to **Autopilot** so Copilot can work independently.
+5. Enter `/issue-fix` in the prompt box, unless it's already populated, and send the message. Since the issue is attached, you don't need to describe the task again.
+
+### Follow the cloud session
+
+1. Find your cloud session in the sidebar, alongside the sessions running on your computer.
+2. While Copilot is working, send the following message to refine the implementation:
+
+   ```text
+   Keep the message on the new screen short, and make the link back to the kiosk the most prominent thing on it.
+   ```
+
+3. Close the GitHub Copilot app, wait a minute or two, and reopen it.
+4. Return to the cloud session and check its progress. Notice that Copilot can continue working even while the app is closed.
+5. Wait for the session to finish before you continue.
+
+### Review the changes
+
+Once Copilot completes the implementation, open **Changes** to review the code.
+
+1. Examine the changes and confirm they align with the feature requirements.
+2. If you identify an issue, provide feedback in the session and ask Copilot to address it.
+
+### Test the application
+
+Select the **Run** button at the top right. The kiosk opens in the browser canvas when it's ready.
+When you enter an invalid address, the "page not found" screen should appear with a link back to the kiosk.
+
+### Create and merge the pull request
+
+Merge the pull request once all checks pass using the steps described earlier in this lab.
+
+---
+
 ## Explore the agent harness
 
 The **agent harness** is the environment that supports an agent's work through context, instructions, tools, permissions and feedback. The Zava Brew repository includes the following components:
@@ -239,6 +289,7 @@ The **agent harness** is the environment that supports an agent's work through c
 | **Skills** | `.github/skills/` | Provide task-specific guidance and workflows |
 | **Custom agents** | `.github/agents/` | Define specialist agents with their own instructions and boundaries |
 | **CI workflow** | `.github/workflows/ci.yml` | Automatically validate pull requests |
+| **Cloud agent setup** | `.github/workflows/copilot-setup-steps.yml` | Prepare the environment for sessions that run on GitHub Actions |
 | **Tool permissions** | Session controls | Control which agent actions require approval |
 
 Explore how these influence Copilot's work:
@@ -261,10 +312,12 @@ The Copilot app provides visibility into your plan usage and the session's conte
 ## Go further
 
 - **Implement another issue:** Browse the issues in your `ai-genius-copilot-app` fork and pick one to work on.
-- **Explore code review capabilities:** Use `/review` or `/security-review` (public preview) to review changes in an agent session.
+- **Explore code review capabilities:** Use `/review` or `/security-review` to review changes in an agent session.
 
 ## Learn more
 
 - [Working with agent sessions](https://docs.github.com/en/copilot/how-tos/github-copilot-app/agent-sessions)
+- [About cloud sandboxes](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes)
+- [Configure the environment for agents on GitHub Actions](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/customize-the-agent-environment)
 - [Managing issues and pull requests](https://docs.github.com/en/copilot/how-tos/github-copilot-app/managing-issues-and-pull-requests)
 - [Getting a second opinion](https://docs.github.com/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/getting-a-second-opinion)

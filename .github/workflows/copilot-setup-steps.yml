@@ -1,0 +1,30 @@
+name: Copilot Setup Steps
+
+# Prepares the environment for Copilot sessions that run on GitHub Actions.
+# Sessions that run in a cloud sandbox ("Cloud" in the Copilot app) don't use this file.
+# Copilot only uses it once it's on the default branch.
+
+# Also run it when it changes, or by hand from the Actions tab, to check that it works.
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/copilot-setup-steps.yml]
+  pull_request:
+    paths: [.github/workflows/copilot-setup-steps.yml]
+
+jobs:
+  # Copilot looks for this exact job name.
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # The browser for the end-to-end tests (npm run test:e2e).
+      - run: npx playwright install --with-deps chromium
