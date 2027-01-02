@@ -141,7 +141,7 @@ The milk selection feature involves changes across the cart, shared types, API a
 1. In the sidebar, open **Issues**.
 2. Select **Choose your milk**.
 3. Select **New session** from the top menu. You can also right-click the issue and choose **New session**.  The issue will be attached to the new session. 
-4. Below the prompt box, select **Computer** as the place to run the session. Then open the **Worktree** menu, turn on **New worktree** and set **Branch** to `main`.
+4. Below the prompt box, open the **Worktree** menu, turn on **New worktree** and set **Branch** to `main`.
 5. Set the mode to **Plan**.
 6. Enter the following prompt, replacing any text the app has already filled in:
 
@@ -242,11 +242,16 @@ In this exercise, you'll assign an issue to a cloud session, guide Copilot as it
 
 ### Start a cloud session
 
-1. In the sidebar, open **Issues** and select **Add a friendly page not found screen**.
-2. Select **New session** from the top menu. The issue will automatically be attached to the new session.
-3. Below the prompt box, select **Cloud** instead of **Computer**, and confirm that the branch is set to `main`. You cannot change where a session runs after it starts.
-4. Set the mode to **Autopilot** so Copilot can work independently.
-5. Enter `/issue-fix` in the prompt box, unless it's already populated, and send the message. Since the issue is attached, you don't need to describe the task again.
+1. In the sidebar, select **+** next to **Sessions** and start a new session in your `ai-genius-copilot-app` fork.
+2. Below the prompt box, select **Cloud** instead of **Computer**, and confirm that the branch is set to `main`. You cannot change where a session runs after it starts.
+3. Set the mode to **Autopilot** so Copilot can work independently.
+4. Enter the following prompt, but don't send it yet:
+
+   ```text
+   Fix this issue:
+   ```
+
+5. At the end of the prompt, type `#` and select **Add a friendly page not found screen** to attach the issue. Then send the message.
 
 ### Follow the cloud session
 
